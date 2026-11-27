@@ -47,12 +47,12 @@ def _():
         ("Ayrılma", "`/dragon leave` ile etkinlikten çıkarsın. Sunucudan çıkıp geri girersen etkinliğe otomatik dönersin ve hasar istatistiklerin korunur."),
     ]))
     b += sec("Ödüller", table(["Sonuç", "Ödül"], [
-        ["1. sıra", "50.000 Shard, 15 Kırmızı Shard, 25 Ruh Küpü, 1 Vahim anahtarı"],
-        ["2. sıra", "30.000 Shard, 10 Kırmızı Shard, 15 Ruh Küpü, 1 Efsane anahtarı"],
-        ["3. sıra", "20.000 Shard, 5 Kırmızı Shard, 10 Ruh Küpü, 1 Yüce anahtarı"],
+        ["1. sıra", "50.000 Shard, 15 Kırmızı Shard, 25 Ruh Küpü, 1 Meyve PlumKasa anahtarı"],
+        ["2. sıra", "30.000 Shard, 10 Kırmızı Shard, 15 Ruh Küpü, 1 Çiçek PlumKasa anahtarı"],
+        ["3. sıra", "20.000 Shard, 5 Kırmızı Shard, 10 Ruh Küpü, 1 Tomurcuk PlumKasa anahtarı"],
         ["Katılan diğer herkes", "5.000 Shard, 2 Kırmızı Shard"],
         ["Ejderhaya her son vuruş", "2.500 Shard"],
-        ["Ejderhayı öldüren son vuruş", "10.000 Shard, 1 Yüce anahtarı"],
+        ["Ejderhayı öldüren son vuruş", "10.000 Shard, 1 Tomurcuk PlumKasa anahtarı"],
     ]))
     b += callout("note", "Ruh küpü", "Ender Ejderhası öldüğünde ayrıca **50 ruh küpü** düşer (%100 şans). Rütbe çarpanın bunu artırır. [Ruh Küpü](../ruh-kupu/)")
     b += callout("tip", None, "Katılan herkes ödül aldığı için, sıralamada olmasan da etkinliğe girip hasar vermen giriş ücretinden kârlıdır.")
@@ -102,9 +102,9 @@ def _():
     ]))
     b += sec("Ödül sınıfları", p("Kutu açılırken önce bir **sınıf** çekilir, sonra o sınıftan bir ödül düşer. İpucundaki “ağırlık” tek başına sınıfı belli etmez.") + table(["Sınıf", "Şans", "Ödüller"], [
         ["Sopa", "%40", "AFK Anahtarı · 64 Ekmek · 5 Kırmızı Shard · **Mezatın Sopası** (içinde ne olduğunu anlatan şaka eşya)"],
-        ["Orta", "%40", "2 Yüce (Elite) Anahtarı · İnek Spawner · **Tavuk Spawner** · 20 Kırmızı Shard · Farmer Minion"],
-        ["İyi", "%17", "Lethal Anahtarı · 2 Legend Anahtarı · 50 Kırmızı Shard · 3 İnek Spawner · **Blaze Spawner** · **Enderman Spawner**"],
-        ["Efsane", "%3", "3 Lethal Anahtarı + 100 Kırmızı Shard · 250 Kırmızı Shard · **Demir Golem Spawner**"],
+        ["Orta", "%40", "2 Tomurcuk PlumKasa Anahtarı · İnek Spawner · **Tavuk Spawner** · 20 Kırmızı Shard · Farmer Minion"],
+        ["İyi", "%17", "Meyve PlumKasa Anahtarı · 2 Çiçek PlumKasa Anahtarı · 50 Kırmızı Shard · 3 İnek Spawner · **Blaze Spawner** · **Enderman Spawner**"],
+        ["Efsane", "%3", "3 Meyve PlumKasa Anahtarı + 100 Kırmızı Shard · 250 Kırmızı Shard · **Demir Golem Spawner**"],
     ], num=(1,)))
     b += callout("warn", "Dikkat", "Ödülün değeri her zaman verdiğin Shard'a eşit olmaz. Sopa çıkabilir. Mezat bir şans oyunudur; yalnızca kaybetmeyi göze aldığın kadarını ver.")
     b += callout("note", None, "Mezatın saatleri ve kutu sayısı yöneticiler tarafından değiştirilebilir; güncel durum için `/mezat` yaz.")
@@ -125,8 +125,8 @@ def _():
         ["Normal", "%40"], ["Bal topuyla yavaşlamış", "%60"], ["Tuzakta", "%85"],
     ], num=(1,)) + p("Ağ boş çıkarsa tavşan başka bir noktaya ışınlanır. Av alanı spawn çevresindeki **25 blokluk** bölgedir."))
     b += sec("Ödül", p("Yakalayan oyuncu **250.000 Shard** ve aşağıdaki ödüllerden **biri**ni alır:") + ul([
-        "1 Lethal Anahtarı",
-        "2 Legend Anahtarı",
+        "1 Meyve PlumKasa Anahtarı",
+        "2 Çiçek PlumKasa Anahtarı",
         "50 Kırmızı Shard",
         "2 İnek Spawner",
     ]))

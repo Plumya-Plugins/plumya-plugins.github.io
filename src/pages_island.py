@@ -11,14 +11,11 @@ def page(slug, title, desc):
 
 
 @page("ada", "Ada Sistemi",
-      "Ada kurma, ada tipleri, üyeler, banka, sıralama ve ada görevleri.")
+      "Ada kurma, üyeler, banka, sıralama ve ada görevleri.")
 def _():
     b = lead("Her oyuncunun kendi adası vardır. Adanı `/is` komutuyla yönetirsin. Takma adlar: `/island`, `/islands`.")
-    b += sec("Ada tipleri", table(["Tip", "Açıklama"], [
-        ["Normal Ada", "Klasik başlangıç adası."],
-        ["Çöl Adası", "Çöl temalı ada."],
-        ["Miselyum Adası", "Mantar biyomlu ada."],
-    ]) + p("`/is create` yazınca üçünden birini seçersin."))
+    b += sec("Ada kurma", p("Sunucuda tek tip ada vardır: **Normal Ada**, ağaçlı sade bir ada ve altında kazacak bir alan. `/is create` yazınca ada kurma menüsü açılır; **Normal Ada**'ya tıklayınca adan hazırlanır.") +
+             p("Her ada kendine ait ayrı bir dünyada durur. Adana ilk ışınlandığında dünya yüklendiği için çok kısa bir bekleme olabilir. Adanın sınırı ekranda renkli bir **dünya sınırı** olarak görünür; `/is toggle border` ile açıp kapatabilirsin."))
     b += sec("Sınırlar", kv([
         ("Üye sınırı", "Başlangıçta **4** kişi. [Yükseltmelerle](../ada-yukseltmeleri/) 8, 16 ve 32 olur."),
         ("Warp sayısı", "**3** ada warpı."),
@@ -28,7 +25,7 @@ def _():
         ("En büyük ada boyutu", "**200** blok."),
     ]))
     b += sec("Sık kullanılan komutlar", table(["Komut", "Ne yapar"], [
-        ["`/is create`", "Ada kurar."],
+        ["`/is create`", "Ada kurma menüsünü açar."],
         ["`/is go`", "Adana ışınlar."],
         ["`/is upgrade`", "Yükseltme menüsü."],
         ["`/is missions`", "Ada görevleri."],
@@ -196,52 +193,52 @@ _REQ = {'11': '32 taş kaz',
     '64': '500.000 blok kaz, ada seviyesi 500.000'}
 _FREE = {'11': '/ah müzayede erişimi, 2.500 Shard, 250 XP',
     '12': 'Ana menü erişimi, 10.000 Shard, 500 XP, Nether portal seti',
-    '13': '1x Madenci minyonu, 1x Yüce sandık anahtarı, 1x Efsane sandık anahtarı, 15.000 Shard, 1.000 XP, 6x ender incisi',
-    '14': '1x Efsane sandık anahtarı, 25.000 Shard, 1.000 XP, 50 Kırmızı Shard, 3x elmas',
-    '21': '/ah ilan limiti +1, 1x Çiftçi minyonu, 1x Yüce sandık anahtarı, 1x Zindan anahtarı, 30.000 Shard, 1.000 XP',
-    '22': '1x Madenci minyonu, 1x Yüce sandık anahtarı, 2x özel büyü kitabı, 40.000 Shard, 2.000 XP',
-    '23': '1x Yüce sandık anahtarı, 2x özel büyü kitabı, 1x Zindan anahtarı, 50.000 Shard',
-    '24': '1x Zombi spawner, 1x Yüce sandık anahtarı, 2x özel büyü kitabı, 75.000 Shard',
-    '31': '1x Zombi spawner, 1x Yüce sandık anahtarı, 100.000 Shard',
-    '32': '1x Blaze spawner, 2x Yüce sandık anahtarı, 1x özel büyü kitabı, 120.000 Shard, 10.000 XP',
-    '33': '1x Efsane sandık anahtarı, 4x özel büyü kitabı, 300 Ruh Küpü, 150.000 Shard, 20.000 XP',
-    '34': '1x Yüce sandık anahtarı, 4x özel büyü kitabı, 500 Ruh Küpü, 200.000 Shard, 30.000 XP',
+    '13': '1x Madenci minyonu, 1x Tomurcuk PlumKasa anahtarı, 1x Çiçek PlumKasa anahtarı, 15.000 Shard, 1.000 XP, 6x ender incisi',
+    '14': '1x Çiçek PlumKasa anahtarı, 25.000 Shard, 1.000 XP, 50 Kırmızı Shard, 3x elmas',
+    '21': '/ah ilan limiti +1, 1x Çiftçi minyonu, 1x Tomurcuk PlumKasa anahtarı, 1x Zindan anahtarı, 30.000 Shard, 1.000 XP',
+    '22': '1x Madenci minyonu, 1x Tomurcuk PlumKasa anahtarı, 2x özel büyü kitabı, 40.000 Shard, 2.000 XP',
+    '23': '1x Tomurcuk PlumKasa anahtarı, 2x özel büyü kitabı, 1x Zindan anahtarı, 50.000 Shard',
+    '24': '1x Zombi spawner, 1x Tomurcuk PlumKasa anahtarı, 2x özel büyü kitabı, 75.000 Shard',
+    '31': '1x Zombi spawner, 1x Tomurcuk PlumKasa anahtarı, 100.000 Shard',
+    '32': '1x Blaze spawner, 2x Tomurcuk PlumKasa anahtarı, 1x özel büyü kitabı, 120.000 Shard, 10.000 XP',
+    '33': '1x Çiçek PlumKasa anahtarı, 4x özel büyü kitabı, 300 Ruh Küpü, 150.000 Shard, 20.000 XP',
+    '34': '1x Tomurcuk PlumKasa anahtarı, 4x özel büyü kitabı, 500 Ruh Küpü, 200.000 Shard, 30.000 XP',
     '41': '300 Kırmızı Shard, 300 Ruh Küpü, 250.000 Shard, 40.000 XP',
-    '42': '1x Avcı minyonu, 3x Zindan anahtarı, 1x Efsane sandık anahtarı, 300.000 Shard',
+    '42': '1x Avcı minyonu, 3x Zindan anahtarı, 1x Çiçek PlumKasa anahtarı, 300.000 Shard',
     '43': '1x Balıkçı minyonu, 2x Zindan anahtarı, 350.000 Shard',
-    '44': '1x Toplayıcı minyonu, 1x Zindan anahtarı, 1x Efsane sandık anahtarı, 400.000 Shard',
-    '51': '1x özel büyü kitabı, 1x Efsane sandık anahtarı, 500.000 Shard',
+    '44': '1x Toplayıcı minyonu, 1x Zindan anahtarı, 1x Çiçek PlumKasa anahtarı, 400.000 Shard',
+    '51': '1x özel büyü kitabı, 1x Çiçek PlumKasa anahtarı, 500.000 Shard',
     '52': '4x özel büyü kitabı, 600.000 Shard, 100.000 XP',
-    '53': '6x özel büyü kitabı, 1x Vahim sandık anahtarı, 750.000 Shard',
-    '54': '8x özel büyü kitabı, 1x Vahim sandık anahtarı, 500 Kırmızı Shard, 1.000.000 Shard',
-    '61': '1x Vahim sandık anahtarı, 500 Kırmızı Shard, 1.500.000 Shard',
-    '62': '1x Vahim sandık anahtarı, 750 Kırmızı Shard, 2.000.000 Shard',
-    '63': '1x Vahim sandık anahtarı, 1.000 Kırmızı Shard, 1.000 Ruh Küpü, 2.500.000 Shard',
-    '64': '2x Vahim sandık anahtarı, 2.000 Kırmızı Shard, 2.000 Ruh Küpü, 5.000.000 Shard'}
+    '53': '6x özel büyü kitabı, 1x Meyve PlumKasa anahtarı, 750.000 Shard',
+    '54': '8x özel büyü kitabı, 1x Meyve PlumKasa anahtarı, 500 Kırmızı Shard, 1.000.000 Shard',
+    '61': '1x Meyve PlumKasa anahtarı, 500 Kırmızı Shard, 1.500.000 Shard',
+    '62': '1x Meyve PlumKasa anahtarı, 750 Kırmızı Shard, 2.000.000 Shard',
+    '63': '1x Meyve PlumKasa anahtarı, 1.000 Kırmızı Shard, 1.000 Ruh Küpü, 2.500.000 Shard',
+    '64': '2x Meyve PlumKasa anahtarı, 2.000 Kırmızı Shard, 2.000 Ruh Küpü, 5.000.000 Shard'}
 _PREM = {'11': '2x AFK sandık anahtarı, 10 Kırmızı Shard, 5.000 Shard',
-    '12': '1x Yüce sandık anahtarı, 15 Kırmızı Shard, 15.000 Shard',
-    '13': '1x Efsane sandık anahtarı, 20 Kırmızı Shard, 25.000 Shard',
-    '14': '1x Efsane sandık anahtarı, 50 Ruh Küpü, 30 Kırmızı Shard, 40.000 Shard',
-    '21': '2x Yüce sandık anahtarı, 40 Kırmızı Shard, 50.000 Shard',
-    '22': '1x Efsane sandık anahtarı, 2x özel büyü kitabı, 75.000 Shard',
+    '12': '1x Tomurcuk PlumKasa anahtarı, 15 Kırmızı Shard, 15.000 Shard',
+    '13': '1x Çiçek PlumKasa anahtarı, 20 Kırmızı Shard, 25.000 Shard',
+    '14': '1x Çiçek PlumKasa anahtarı, 50 Ruh Küpü, 30 Kırmızı Shard, 40.000 Shard',
+    '21': '2x Tomurcuk PlumKasa anahtarı, 40 Kırmızı Shard, 50.000 Shard',
+    '22': '1x Çiçek PlumKasa anahtarı, 2x özel büyü kitabı, 75.000 Shard',
     '23': '1x Oduncu minyonu, 50 Kırmızı Shard, 100.000 Shard',
-    '24': '1x Blaze spawner, 1x Efsane sandık anahtarı, 100 Ruh Küpü, 150.000 Shard',
-    '31': '2x Efsane sandık anahtarı, 75 Kırmızı Shard, 200.000 Shard',
+    '24': '1x Blaze spawner, 1x Çiçek PlumKasa anahtarı, 100 Ruh Küpü, 150.000 Shard',
+    '31': '2x Çiçek PlumKasa anahtarı, 75 Kırmızı Shard, 200.000 Shard',
     '32': '3x özel büyü kitabı, 200 Ruh Küpü, 250.000 Shard',
     '33': '1x Demir Golem spawner, 100 Kırmızı Shard, 300.000 Shard',
-    '34': '1x Vahim sandık anahtarı, 300 Ruh Küpü, 400.000 Shard',
-    '41': '2x Efsane sandık anahtarı, 150 Kırmızı Shard, 500.000 Shard',
+    '34': '1x Meyve PlumKasa anahtarı, 300 Ruh Küpü, 400.000 Shard',
+    '41': '2x Çiçek PlumKasa anahtarı, 150 Kırmızı Shard, 500.000 Shard',
     '42': '3x Zindan anahtarı, 400 Ruh Küpü, 600.000 Shard',
     '43': '1x Satıcı minyonu, 200 Kırmızı Shard, 700.000 Shard',
-    '44': '1x Vahim sandık anahtarı, 4x özel büyü kitabı, 800.000 Shard',
-    '51': '1x Vahim sandık anahtarı, 250 Kırmızı Shard, 1.000.000 Shard',
+    '44': '1x Meyve PlumKasa anahtarı, 4x özel büyü kitabı, 800.000 Shard',
+    '51': '1x Meyve PlumKasa anahtarı, 250 Kırmızı Shard, 1.000.000 Shard',
     '52': '5x özel büyü kitabı, 600 Ruh Küpü, 1.250.000 Shard',
     '53': '2x Blaze spawner, 300 Kırmızı Shard, 1.500.000 Shard',
-    '54': '2x Vahim sandık anahtarı, 1.000 Ruh Küpü, 2.000.000 Shard',
-    '61': '2x Vahim sandık anahtarı, 500 Kırmızı Shard, 3.000.000 Shard',
+    '54': '2x Meyve PlumKasa anahtarı, 1.000 Ruh Küpü, 2.000.000 Shard',
+    '61': '2x Meyve PlumKasa anahtarı, 500 Kırmızı Shard, 3.000.000 Shard',
     '62': '1x Zanaatkâr minyonu, 1.500 Ruh Küpü, 4.000.000 Shard',
-    '63': '3x Vahim sandık anahtarı, 750 Kırmızı Shard, 5.000.000 Shard',
-    '64': '5x Vahim sandık anahtarı, 3.000 Ruh Küpü, 1.500 Kırmızı Shard, 7.500.000 Shard'}
+    '63': '3x Meyve PlumKasa anahtarı, 750 Kırmızı Shard, 5.000.000 Shard',
+    '64': '5x Meyve PlumKasa anahtarı, 3.000 Ruh Küpü, 1.500 Kırmızı Shard, 7.500.000 Shard'}
 
 
 @page("skyblock-pass", "Skyblock Pass",

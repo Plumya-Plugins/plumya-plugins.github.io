@@ -11,52 +11,75 @@ def page(slug, title, desc):
 
 
 @page("zindanlar", "Zindanlar",
-      "Anahtar üretimi, parti, zorluklar, kurallar ve sandık ganimetleri.")
+      "Sonu olmayan zindan kulesi: anahtarla giriş, her 10 seviyede Taş Golem, kişiye özel sandıklar ve sıralama.")
 def _():
-    b = lead("Zindan, partinle gireceğin özel bir haritadır. Çekirdek, anahtar ve ekipman malzemesi buradan çıkar. Girişe `/warp dungeon` ile gidersin.")
-    b += stats([("1–4", "Parti boyutu"), ("30 dk", "Koşu süresi"), ("3", "Zorluk"), ("5", "Aynı anda zindan")])
-    b += sec("Anahtar ve zorluk", p("Zindana girmek için bir **zindan anahtarı** gerekir. Anahtarın türü zorluğu belirler. Zindan menüsünde düz **Zindan Anahtarı**'nı daha güçlü bir anahtara çevirirsin:") + table(["Anahtar", "Maliyet", "Zorluk"], [
-        ["Kolay Zindan Anahtarı", "1 Zindan Anahtarı", badge("Kolay", "easy")],
-        ["Orta Zindan Anahtarı", "3 Zindan Anahtarı", badge("Orta", "medium")],
-        ["Zor Zindan Anahtarı", "5 Zindan Anahtarı", badge("Zor", "hard")],
-    ]) + p("Zindan Anahtarı; zindan sandıklarından, bazı kasalardan ve Skyblock Pass'ten gelir."))
-    b += sec("Zindana giriş", steps([
-        ("Parti kur", "`/party invite <oyuncu>` ile arkadaşlarını davet et. Tek başına da girebilirsin (en az 1 kişi). En fazla **4** kişi olur."),
-        ("Anahtarı hazırla", "Partide **en az bir kişide** anahtar olmalı."),
-        ("Hazır ol", "Lider zindanı başlatır. Herkes **60 saniye** içinde “Hazır” demelidir (`/dungeon ready`)."),
-        ("Geri sayım", "Herkes hazırsa **3 saniye** sonra zindana girersin."),
+    b = lead("Zindan, partinle ya da tek başına çıktığın **sonu olmayan bir kuledir**. Her seviye bir kattır; katı temizleyince merdivenle yukarı çıkarsın. **Her 10 seviyede bir Taş Golem** seni bekler. Ne kadar yükselirsen sıralamada o kadar üstte olursun.")
+    b += stats([("∞", "Seviye"), ("10", "Patron aralığı"), ("1–4", "Parti boyutu"), ("3", "Başlangıç canı")])
+    b += sec("Giriş", steps([
+        ("Anahtarı al", "Girmek için envanterinde **1 Zindan Anahtarı** olmalı. Anahtar kasalardan, Skyblock Pass'ten ve zindan ödüllerinden gelir."),
+        ("Menüyü aç", "`/dungeon` (ya da `/warp` menüsündeki zindan düğmesi) zindan menüsünü açar."),
+        ("Parti kur (isteğe bağlı)", "Menüden parti menüsüne geçebilir ya da **Lonca ile Gir** düğmesiyle çevrimiçi lonca üyelerini partine davet edebilirsin. Bkz. [Parti](../parti/)."),
+        ("Zindana Katıl", "**Zindana Katıl**'a tıkla. Anahtar **parti liderinden** düşer; partideki herkes birlikte ışınlanır. Zindan açılamazsa anahtar geri verilir."),
     ]))
-    b += callout("warn", "Sadece lider", "Zindanı yalnızca **parti lideri** başlatabilir.")
+    b += callout("warn", "Sadece lider", "Partideysen zindanı yalnızca **parti lideri** başlatabilir. Anahtar da yalnızca liderde gerekir.")
+    b += sec("Zindan menüsü", table(["Düğme", "Ne yapar"], [
+        ["Zindana Katıl", "1 anahtar harcayıp zindanı başlatır. Envanterindeki anahtar sayısını ve en iyi seviyeni gösterir."],
+        ["Parti", "Parti menüsünü açar."],
+        ["Lonca ile Gir", "Çevrimiçi lonca üyelerini partine davet eder."],
+        ["Zindan Ödülleri", "Neler kazanabileceğini sohbette listeler."],
+        ["Zindan Sıralaması", "İlk 5'i gösterir; tıklayınca ilk 10 açılır."],
+    ]))
+    b += sec("Kule nasıl ilerler", kv([
+        ("Seviye", "Her kat bir seviyedir. Kattaki bütün yaratıkları öldürünce **demir parmaklıklı kapı açılır** ve merdivenle bir üst kata çıkarsın. Işınlanma yoktur."),
+        ("Yaratıklar", "Yaratıklar katın her yerinde dalgalar hâlinde doğar. Sağ üstteki çubuk kalan yaratık sayısını gösterir."),
+        ("Patron", "10, 20, 30… seviyelerde **Taş Golem** çıkar. Canı yarıya inince **öfkelenir**; arada yardımcı yaratıklar da çağırır."),
+        ("Yeni kule", "Patron ölünce **60 saniyelik mola** başlar: sandıklarını aç. Mola bitince rastgele yeni bir kule yükselir ve seviye kaldığı yerden devam eder (11, 12…). Her patrondan sonra herkese **+1 can** gelir."),
+        ("Zorluk", "Her 10 seviyede yaratıkların canı **%35**, hasarı **%20** artar ve her katta **3 yaratık daha** çıkar. Taş Golem'in canı **%60**, hasarı **%20** artar. Üst sınır yoktur."),
+        ("Parti büyüklüğü", "Kalabalık partide yaratık sayısı (kişi başı **%30**) ve patron canı (kişi başı **%75**) artar."),
+    ]))
     b += sec("Kurallar", kv([
-        ("Süre", "Bir koşu **30 dakikadır**. Bitmesine 60 saniye kala uyarı gelir."),
-        ("Ölürsen", "Zindandan çıkarılırsın. **180 saniye** içinde geri dönebilirsin; zindan o arada bittiyse ya da koşu sona erdiyse dönemezsin."),
+        ("Can", "Herkesin **3 canı** vardır. Ölünce katın başında yeniden doğarsın; canın biterse zindandan çıkarsın."),
+        ("Süre", "Bir seviye **15 dakika** içinde temizlenmezse zindan biter."),
+        ("Bitiş", "Herkes çıkınca ya da canlar bitince zindan kapanır. Açmadığın sandıklar envanterine eklenir ve ulaştığın seviye sıralamaya yazılır."),
         ("Bloklar", "Blok **kıramaz** ve **yerleştiremezsin**."),
-        ("Yasaklar", "PvP, ender incisi, chorus meyvesi, kova ve doğal yaratık doğması kapalı."),
-        ("Komutlar", "Yalnızca `/party`, `/msg`, `/tell`, `/w`, `/r` ve çıkış komutları çalışır."),
-        ("Çıkış", "`/dungeon leave` ya da `/leave`."),
+        ("Yasaklar", "Ender incisi, chorus meyvesi ve ışınlanma kapalı."),
+        ("Komutlar", "Yalnızca `/dungeon`, `/party`, `/msg`, `/tell`, `/w`, `/r` ve `/help` çalışır."),
+        ("Çıkış", "`/dungeon leave`."),
     ]))
-    b += sec("Zindanın içi", p("Üç zorluk aynı haritayı kullanır. Yaratıkları öldürdükçe kapılar açılır ve yeni bölümlere geçersin. Her anahtar seni ayrı bir kanada götürür; moblar oyuncular yaklaşınca doğar.") +
-             p("Haritada sandıklar vardır. Sandıklar **herkese ayrı** açılır: her oyuncu kendi ganimetini alır, birbirinizinkini kapamazsınız."))
-    b += sec("Kanatlar", table(["Zorluk", "Toplam yaratık", "Odalar"], [
-        [badge("Kolay", "easy"), "20", "3 Zombi → 3 İskelet + 3 Zombi → 3, 4, 4 Wither İskeleti (3 oda). Son odadan sonra çıkış."],
-        [badge("Orta", "medium"), "32", "12 İskelet → 8 Vindicator → 3 Vindicator → 8 Vindicator → **Taş Golem** (boss)."],
-        [badge("Zor", "hard"), "59", "6 Hoglin → 6 Piglin Brute → 26 Vindicator (büyük salon) → 10 Wither İskeleti → 8 İskelet → **3 Taş Golem** (boss odası)."],
-    ], num=(1,)) + p("Kapılar, o bölümdeki yaratıkların hepsi öldürülünce açılır. Kolay kanat ısınma, zor kanat gerçek bir sınavdır."))
-    b += sec("Zindan yaratıkları", p("Zindandaki bütün yaratıklar **özel modellerle** görünür. Can ve hasarları oyunun yaratıklarıyla aynıdır; sadece görünüşleri ve saldırı animasyonları farklıdır.") + table(["Yaratık", "Zindandaki adı", "Can", "Nerede"], [
-        ["Zombi", "**Çürümüş Zindan Bekçisi**", "20", "Kolay kanat girişi"],
-        ["İskelet", "**İskelet Okçu**", "20", "Her üç kanat"],
-        ["Wither İskeleti", "**Kara Şövalye**", "20", "Kolay kanadın ana yaratığı, zor kanat"],
-        ["Vindicator", "**Zindan Muhafızı**", "24", "Orta ve zor kanat (en kalabalık yaratık)"],
-        ["Hoglin", "**Yaban Canavarı**", "40", "Zor kanadın ilk odası"],
-        ["Piglin Brute", "**Altın Gladyatör**", "50", "Zor kanadın ikinci odası"],
-        ["Ravager", "**Taş Golem**", "100", "Orta ve zor kanadın **boss**'u"],
-    ], num=(2,)) + callout("warn", "Taş Golem", "Taş Golem zindanın en büyük yaratığıdır. Canı yarıya inince **öfkelenir**; partinle birlikte saldır, yalnız girme."))
-    b += sec("Sandıklar ve ganimet", table(["Sandık", "Eşya sayısı", "İçinden çıkabilecekler"], [
-        ["Normal", "1–5", "Zümrüt, elmas, altın, demir ve bakır külçesi, kömür, pişmiş domuz ve sığır eti, altın elma, domuz/inek yumurtası"],
-        ["Havalı", "1–5", "Altın, elmas, lapis, zümrüt, netherite parçası, Breeze çubuğu, domuz/inek yumurtası"],
-        ["**Süper**", "1–3", "**Karanlık Çekirdek**, **Yeşil Çekirdek**, **Alev Çekirdeği**, netherite parçası (1–2), **Zindan Anahtarı**"],
-    ], num=(1,)))
-    b += callout("tip", "Çekirdek avı", "Demirci için çekirdek lazım ve sadece **süper sandıklardan** gelir. Zindandaki sandıkların hepsini aç.")
+    b += sec("Kuleler", p("Her girişte (ve her patrondan sonra) üç kuleden biri rastgele seçilir. Katların her biri farklı bir oda temasındadır: hücreler, mahzen, yıkık kütüphane, cephanelik, maden, ritüel salonu, harabe, hazine odası ve kemik salonu.") + table(["Kule", "Görünüm"], [
+        ["**Antik Kale**", "Taş tuğla, yosun ve çatlaklar, kitaplıklar, meşale ve fenerler"],
+        ["**Nether Kalesi**", "Nether tuğlası ve karataş, lav kazanları, ruh fenerleri"],
+        ["**Buz Kulesi**", "Sıkıştırılmış buz ve kuvars, sarkan buz sivrileri, kar"],
+    ]))
+    b += sec("Zindan yaratıkları", p("Yaratıkların hepsi **özel modellerle** görünür. Derine indikçe daha güçlü yaratıklar karışır.") + table(["Yaratık", "Zindandaki adı", "Hangi katlarda"], [
+        ["Zombi", "**Çürümüş Zindan Bekçisi**", "1–4"],
+        ["İskelet", "**İskelet Okçu**", "1–5"],
+        ["Vindicator", "**Zindan Muhafızı**", "3–6"],
+        ["Wither İskeleti", "**Kara Şövalye**", "5–9"],
+        ["Hoglin", "**Yaban Canavarı**", "6–9"],
+        ["Piglin Brute", "**Altın Gladyatör**", "7–9"],
+        ["Ravager", "**Taş Golem** (patron)", "10, 20, 30…"],
+    ]) + p("Kat numaraları her 10 seviyede baştan sayılır: 11. seviye 1. kat gibidir ama yaratıklar daha güçlüdür."))
+    b += sec("Ödüller", p("Her katı temizleyince katta bir **ender sandığı** belirir. Sandık **herkese ayrıdır**: her oyuncu kendi ödülünü alır.") + table(["Ödül", "Ne zaman"], [
+        ["Shard, altın elma, XP", "Her kat (miktar kat ilerledikçe artar)"],
+        ["Ruh Küpü, Kırmızı Shard, demir ve altın külçesi", "Her kat, şansa bağlı"],
+        ["Elmas, zümrüt", "3. kattan itibaren"],
+        ["Lapis, ender incisi", "4. kattan itibaren"],
+        ["Netherite parçası, yankı kırığı", "6. kattan itibaren"],
+        ["Büyülü altın elma, netherite külçesi", "8. kattan itibaren"],
+        ["**Alev Çekirdeği**", "2. kattan itibaren, şans kat ilerledikçe artar"],
+        ["**Yeşil Çekirdek**", "4. kattan itibaren"],
+        ["**Karanlık Çekirdek**", "6. kattan itibaren"],
+        ["Tomurcuk / Çiçek / Meyve PlumKasa anahtarı", "Tomurcuk her kat, Çiçek 5., Meyve 8. kattan itibaren"],
+    ]) + callout("tip", "Patron ödülü", "Taş Golem'i yenince **üç çekirdek de garantidir** (Karanlık Çekirdek iki tane) ve büyük Shard ödülü gelir. Her 10 seviyede Shard ödülü **%50** büyür."))
+    b += sec("Sıralama", p("Zindanda ulaştığın **en yüksek seviye** kaydedilir. `/dungeon top` ilk 10'u, kendi en iyi seviyeni ve sıranı gösterir. Sıralama zindan menüsünde de var.") + table(["Komut", "Ne yapar"], [
+        ["`/dungeon`", "Zindan menüsü"],
+        ["`/dungeon start`", "Menüsüz zindan başlatır (anahtar gerekir)"],
+        ["`/dungeon top`", "Sıralama (ilk 10)"],
+        ["`/dungeon info`", "Kuleler; zindandaysan seviyen ve kalan canın"],
+        ["`/dungeon guild`", "Lonca üyelerini partine davet eder"],
+        ["`/dungeon leave`", "Zindandan çıkar"],
+    ]))
     b += p("Çekirdeklerle ne dövebileceğini [Demirci](../demirci/) sayfasında gör.")
     return b
 
@@ -115,12 +138,11 @@ def _():
     ], num=(2, 3)))
     b += p("Hepsinin tarifi: [Demirci](../demirci/).")
     b += sec("Anahtarlar", table(["Anahtar", "Ne açar", "Nerede"], [
-        ["Zindan Anahtarı", "Daha güçlü zindan anahtarlarına dönüşür", "`/warp dungeon`"],
-        ["Kolay / Orta / Zor Zindan Anahtarı", "Zindana giriş (zorluğu belirler)", "`/warp dungeon`"],
+        ["Zindan Anahtarı", "Zindana giriş (1 anahtar, parti lideri harcar)", "`/dungeon`"],
         ["AFK Sandık Anahtarı", "AFK kasası", "`/warp crates`"],
-        ["Yüce Sandık Anahtarı", "Yüce kasa", "`/warp crates`"],
-        ["Efsane Sandık Anahtarı", "Efsane kasa", "`/warp crates`"],
-        ["Vahim Sandık Anahtarı", "Vahim kasa", "`/warp crates`"],
+        ["Tomurcuk PlumKasa Anahtarı", "Tomurcuk PlumKasa", "`/warp crates`"],
+        ["Çiçek PlumKasa Anahtarı", "Çiçek PlumKasa", "`/warp crates`"],
+        ["Meyve PlumKasa Anahtarı", "Meyve PlumKasa", "`/warp crates`"],
     ]))
     b += sec("Çekirdekler", table(["Çekirdek", "Kullanım"], [
         ["Karanlık Çekirdek", "Eşya dövmek, `/forge`"],
@@ -155,19 +177,19 @@ def _():
 
 
 @page("kasalar", "Kasalar ve Anahtarlar",
-      "4 kasa: Yüce, Efsane, Vahim ve AFK kasası. Hangi anahtar hangi kasayı açar.")
+      "4 PlumKasa: Tomurcuk, Çiçek, Meyve ve AFK. Hangi anahtar hangi kasayı açar.")
 def _():
     b = lead("Kasalar `/warp crates` alanında durur. Ödüllerini `/cratesui` ya da `/menu` → **Kasa Listesi** ile önizlersin. Kasayı, kasanın **anahtarı** ile açarsın.")
     b += table(["Kasa", "Anahtar", "Ödül sayısı"], [
-        [f"Yüce Kasa {badge('Yüce', 'elite')}", "Yüce Sandık Anahtarı", "19"],
-        [f"Efsane Kasa {badge('Efsane', 'legend')}", "Efsane Sandık Anahtarı", "17"],
-        [f"Vahim Kasa {badge('Vahim', 'lethal')}", "Vahim Sandık Anahtarı", "7"],
+        [f"Tomurcuk PlumKasa {badge('Tomurcuk', 'elite')}", "Tomurcuk PlumKasa Anahtarı", "19"],
+        [f"Çiçek PlumKasa {badge('Çiçek', 'legend')}", "Çiçek PlumKasa Anahtarı", "17"],
+        [f"Meyve PlumKasa {badge('Meyve', 'lethal')}", "Meyve PlumKasa Anahtarı", "7"],
         ["AFK Kasası", "AFK Sandık Anahtarı", "31"],
     ], num=(2,))
     b += callout("note", None, "Kasaların içinden başka kasa anahtarları ve **Zindan Anahtarı** da çıkabilir; yani bir kasa seni bir üstünü açmaya taşıyabilir.")
     b += sec("Anahtar nereden gelir", ul([
-        "[Skyblock Pass](../skyblock-pass/) adımlarından ve premium bonuslarından (AFK, Yüce, Efsane, Vahim anahtarları)",
-        "[Ejderha etkinliği](../ejderha/) sıralamasından (Yüce, Efsane, Vahim anahtarları)",
+        "[Skyblock Pass](../skyblock-pass/) adımlarından ve premium bonuslarından (AFK, Tomurcuk, Çiçek, Meyve PlumKasa anahtarları)",
+        "[Ejderha etkinliği](../ejderha/) sıralamasından (Tomurcuk, Çiçek, Meyve PlumKasa anahtarları)",
         "Diğer kasalardan (bir kasa başka bir kasanın anahtarını verebilir)",
     ]))
     b += sec("AFK Kasası", p("**AFK Sandık Anahtarı** ile açılır. 31 ödüllü en geniş kasadır: elmas, altın, demir, obsidyen ve anahtarlar çıkar. AFK anahtarı [Skyblock Pass](../skyblock-pass/) premium bonuslarından da çıkar."))
@@ -177,13 +199,13 @@ def _():
 @page("kitler", "Kitler",
       "Yemek, Başlangıç ve rütbe kitleri: içerikleri ve bekleme süreleri.")
 def _():
-    b = lead("`/kits` menüsünden kitlerini alırsın. İlk sayfada **Yemek**, **Başlangıç** ve **Yüce** kitleri durur; **İleri** ile **Efsane** ve **Vahim** kitlerine geçersin. Doğrudan almak için `/kit <ad>`.")
+    b = lead("`/kits` menüsünden kitlerini alırsın. İlk sayfada **Yemek**, **Başlangıç** ve **VIP** kitleri durur; **İleri** ile **MVIP** ve **PVIP** kitlerine geçersin. Doğrudan almak için `/kit <ad>`.")
     b += table(["Kit", "Bekleme", "İçerik"], [
         ["Yemek", "30 dakika", "16 pişmiş domuz eti, 8 ekmek"],
         ["Başlangıç (`newbie`)", "7 gün", "Taş kılıç, demir kazma, zincir zırh seti, su ve lav kovası, 8 ekmek"],
-        [f"Yüce (`elite`) {badge('Yüce', 'elite')}", "7 gün", "Demir zırh seti (Koruma I, Kırılmazlık II), Verim III · Servet I · Kırılmazlık III demir kazma, 3 altın elma, 1 elmas"],
-        [f"Efsane (`legend`) {badge('Efsane', 'legend')}", "7 gün", "Elmas zırh seti (Koruma I, Kırılmazlık II), elmas balta, Verim II · Servet II elmas kazma, 1 netherite parçası, 3 elmas"],
-        [f"Vahim (`lethal`) {badge('Vahim', 'lethal')}", "7 gün", "Elmas zırh seti (Koruma II, Kırılmazlık II), Verim IV · Servet II netherite kazma, 8 altın elma, 3 netherite parçası, 5 elmas"],
+        [f"VIP (`vip`) {badge('VIP', 'elite')}", "7 gün", "Demir zırh seti (Koruma I, Kırılmazlık II), Verim III · Servet I · Kırılmazlık III demir kazma, 3 altın elma, 1 elmas"],
+        [f"MVIP (`mvip`) {badge('MVIP', 'legend')}", "7 gün", "Elmas zırh seti (Koruma I, Kırılmazlık II), elmas balta, Verim II · Servet II elmas kazma, 1 netherite parçası, 3 elmas"],
+        [f"PVIP (`pvip`) {badge('PVIP', 'lethal')}", "7 gün", "Elmas zırh seti (Koruma II, Kırılmazlık II), Verim IV · Servet II netherite kazma, 8 altın elma, 3 netherite parçası, 5 elmas"],
     ])
-    b += callout("info", "Rütbe kiti", "Yüce, Efsane ve Vahim kitleri ilgili rütbeyi gerektirir. [Rütbeler](../rutbeler/)")
+    b += callout("info", "Rütbe kiti", "VIP, MVIP ve PVIP kitleri ilgili rütbeyi gerektirir. [Rütbeler](../rutbeler/)")
     return b

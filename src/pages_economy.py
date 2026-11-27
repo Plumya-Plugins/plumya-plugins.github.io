@@ -68,9 +68,9 @@ def _():
     ], num=(1, 2)))
     b += sec("Rütbe çarpanı", table(["Rütbe", "Çarpan"], [
         ["Tutorial (başlangıç)", "x1"],
-        [badge("Yüce", "elite"), "x2"],
-        [badge("Efsane", "legend"), "x3"],
-        [badge("Vahim", "lethal"), "x4"],
+        [badge("VIP", "elite"), "x2"],
+        [badge("MVIP", "legend"), "x3"],
+        [badge("PVIP", "lethal"), "x4"],
     ]) + p("Çarpan, düşen ruh küpü miktarına uygulanır. Ölünce ruh küpü **kaybetmezsin**."))
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
         ["`/soul amount [oyuncu]`", "Bakiyeni ya da başka oyuncunun bakiyesini gösterir."],
@@ -155,7 +155,7 @@ def _():
         ["`/ah sell <fiyat> [para birimi] [adet]`", "Elindeki eşyayı satışa koyar."],
         ["`/ah bid <fiyat> [adet]`", "Teklif verir."],
         ["`/ah search <arama>`", "İlanlarda arar."],
-    ]) + callout("note", "Slot sınırı", "Aynı anda koyabileceğin ilan sayısı rütbene bağlıdır: Yüce **4**, Efsane **6**, Vahim **8**. Ayrıntı: [Rütbeler](../rutbeler/)."))
+    ]) + callout("note", "Slot sınırı", "Aynı anda koyabileceğin ilan sayısı rütbene bağlıdır: VIP **4**, MVIP **6**, PVIP **8**. Ayrıntı: [Rütbeler](../rutbeler/)."))
     b += sec("Takas", p("`/trade <oyuncu>` ya da karşı oyuncuya **Shift + sağ tık** ile takas isteği gönderirsin.") + kv([
         ("İstek süresi", "**60 saniye** içinde kabul edilmezse düşer."),
         ("Mesafe", "İki oyuncu en fazla **10 blok** uzakta olmalı."),

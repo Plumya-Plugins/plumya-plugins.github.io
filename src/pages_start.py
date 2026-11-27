@@ -18,14 +18,14 @@ def _():
         ("Spawn'a geliyorsun", "Girişte spawn noktasına ışınlanırsın. Her zaman geri dönmek için `/spawn` yaz."),
         ("`/menu` ile ana panele bak", "Tüm sistemlere tek ekrandan ulaşırsın: ada yöneticisi, kasa listesi, rütbe paneli, kit yöneticisi, özel büyüler, mağaza, günlük görevler ve oyuncu ayarları."),
         ("Kitini al", "`/kits` menüsünden **Yemek** ve **Başlangıç** kitlerini al. Yemek kiti 30 dakikada bir, diğerleri haftada bir alınır. Ayrıntı: [Kitler](../kitler/)."),
-        ("Adanı kur", "`/is create` yaz, ada tipini seç: **Normal Ada**, **Çöl Adası** ya da **Miselyum Adası**. Sonra `/is go` ile adana dönebilirsin."),
+        ("Adanı kur", "`/is create` yaz ve açılan menüden **Normal Ada**'ya tıkla. Sonra `/is go` ile adana dönebilirsin."),
         ("Günlük görevleri aç", "`/dq` ile bugünün üç görevini gör. Her görev Shard ve **Kırmızı Shard** verir. Ayrıntı: [Günlük Görevler](../gunluk-gorevler/)."),
     ]))
     b += sec("Sonraki adımlar", steps([
         ("Bir meslek seç", "`/jobs` ile meslek seç. Aynı anda **3** meslek yapabilirsin. Ayrıntı: [Meslekler](../meslekler/)."),
         ("Cevher üretecini yükselt", "Taş üretecin sadece taş vermez. Shard vererek kömür, demir, elmas gibi cevherlerin çıkma şansını artırırsın. Ayrıntı: [Cevher Üreteci](../cevher-ureteci/)."),
         ("Skyblock Pass'i takip et", "Pass 6 sayfa, 24 adımdan oluşan bir rehber gibidir; adımlar anahtar, Shard, minion ve tecrübe verir. Premium Pass ile her adımda ek bonus alırsın. Ayrıntı: [Skyblock Pass](../skyblock-pass/)."),
-        ("Zindana gir", "`/warp dungeon` ile zindan alanına git. Parti kur, anahtarı al, gir. Ayrıntı: [Zindanlar](../zindanlar/)."),
+        ("Zindana gir", "`/dungeon` ile zindan menüsünü aç. Bir Zindan Anahtarı ile tek başına ya da partinle sonsuz kuleye çık. Ayrıntı: [Zindanlar](../zindanlar/)."),
         ("Demirhanede döv", "Zindanlardan çıkan çekirdekleri `/forge` ile silaha çevir. Ayrıntı: [Demirci](../demirci/)."),
     ]))
     b += callout("tip", "En hızlı yol",
@@ -56,7 +56,7 @@ def _():
         ["`/language` · `/lang`", "Sunucu mesajlarını hangi dilde göreceğini seçer."],
     ]))
     b += sec("Ada", table(["Komut", "Ne yapar"], [
-        ["`/is create`", "Ada kurar (ada tipini sen seçersin)."],
+        ["`/is create`", "Ada kurma menüsünü açar."],
         ["`/is go`", "Adana ışınlar."],
         ["`/is upgrade`", "Ada yükseltmeleri menüsü."],
         ["`/is missions`", "Ada görevleri."],
@@ -98,7 +98,7 @@ def _():
         ["`/party leave`", "Partiden ayrılır."],
         ["`/party kick <oyuncu>`", "Lider olarak üyeyi atar."],
         ["`/party chat`", "Parti sohbetine geçer."],
-        ["`/party ready` · `/dungeon ready`", "Zindana girerken hazır olduğunu bildirir."],
+        ["`/dungeon` · `/dungeon top`", "Zindan menüsü ve zindan sıralaması."],
         ["`/dungeon leave` · `/leave`", "Zindandan çıkar."],
     ]))
     b += callout("warn", "Zindanın içinde",
@@ -123,7 +123,7 @@ def _():
     b += p("Ana panelin üstünde oyuncu bilgin görünür: adın, seviyen, ruh küpü, Kırmızı Shard ve Shard bakiyen.")
     b += sec("Warplar", table(["Warp", "Komut", "Ne var"], [
         ["Spawn", "`/warp spawn`", "Sunucunun merkezi."],
-        ["Zindan", "`/warp dungeon`", "Zindan girişi ve anahtar üretimi. [Zindanlar](../zindanlar/)"],
+        ["Zindan", "`/dungeon`", "Zindan menüsü: anahtarla giriş, parti, sıralama. [Zindanlar](../zindanlar/)"],
         ["Kasa", "`/warp crates`", "Kasaların bulunduğu alan. [Kasalar](../kasalar/)"],
         ["Büyü", "`/warp enchant`", "Büyü alanı. [Büyüler](../buyuler/)"],
         ["Balık", "`/warp fish`", "Balık tutma alanı."],
@@ -178,11 +178,11 @@ def _():
         ["×50 Ruh Küpü", "100", "1 saat 40 dakika"],
         ["25.000 Shard", "100", "1 saat 40 dakika"],
         ["×10 Kırmızı Shard", "150", "2 saat 30 dakika"],
-        ["Yüce Anahtar", "200", "3 saat 20 dakika"],
+        ["Tomurcuk PlumKasa Anahtarı", "200", "3 saat 20 dakika"],
         ["İnek Spawner", "300", "5 saat"],
         ["Farmer Minion", "400", "6 saat 40 dakika"],
-        ["Efsane Anahtar", "600", "10 saat"],
-        ["Vahim Anahtar", "1.500", "25 saat"],
+        ["Çiçek PlumKasa Anahtarı", "600", "10 saat"],
+        ["Meyve PlumKasa Anahtarı", "1.500", "25 saat"],
     ], num=(1,)), anchor="afk-marketi")
     b += callout("note", None, "Hareket etmek, sohbete yazmak ya da bir şeye tıklamak AFK modunu bitirir. AFK olman seni oyundan atmaz.")
     return b
@@ -198,17 +198,17 @@ def _():
         ("Ruh küpü nedir, nereden gelir?",
          "Yaratık öldürünce şansa bağlı düşen özel para birimidir. Rütbe çarpanı vardır (x1 – x4). Minion, spawner ve büyü almak için harcanır. Ayrıntı: [Ruh Küpü](../ruh-kupu/)."),
         ("Zindan anahtarı nereden alınır?",
-         "Zindan sandıklarından, kasalardan ve Skyblock Pass adımlarından **Zindan Anahtarı** gelir. Zindan menüsünde 1, 3 ya da 5 tanesini kolay, orta ya da zor zindan anahtarına çevirirsin. Ayrıntı: [Zindanlar](../zindanlar/)."),
+         "Kasalardan ve Skyblock Pass adımlarından **Zindan Anahtarı** gelir. Her girişte 1 anahtar harcanır (partide lider öder); zorluk seçimi yoktur, kule yükseldikçe zorlaşır. Ayrıntı: [Zindanlar](../zindanlar/)."),
         ("Çekirdekleri nereden bulurum?",
-         "Alev, Yeşil ve Karanlık çekirdekler zindanın **süper sandıklarından** düşer. Demirhanede silah dövmek için gerekir."),
+         "Alev, Yeşil ve Karanlık çekirdekler zindanın kat sandıklarından düşer; derin katlarda şans artar, Taş Golem'i yenince üçü de garantidir. Demirhanede silah dövmek için gerekir."),
         ("Zindanda öldüm, ne olur?",
-         "Zindandan çıkarılırsın. 3 dakika (180 sn) içinde geri dönebilirsin; sen yokken zindan bittiyse ya da süresi dolduysa dönemezsin. Bir koşunun toplam süresi **30 dakikadır**."),
+         "Katın başında yeniden doğarsın. Herkesin **3 canı** vardır (her patrondan sonra +1); canın biterse zindandan çıkarsın. Bir seviyeyi **15 dakikada** temizlemen gerekir."),
         ("Bir partiye kaç kişi girebilir?",
-         "En fazla **4** kişi. Zindana giren partide anahtar en az bir kişide olmalı ve herkes hazır olmalı."),
+         "En fazla **4** kişi. Zindanı parti lideri başlatır ve anahtarı o harcar."),
         ("Kitimi neden alamıyorum?",
          "Bekleme süresi dolmamıştır: Yemek kiti 30 dakika, diğer kitler 7 gün. [Kitler](../kitler/)."),
         ("Rütbe nasıl alınır?",
-         "Rütbeler mağaza sitesinden satın alınır. Yüce, Efsane ve Vahim rütbeleri kit, açık artırma slotu ve ruh küpü çarpanı verir. [Rütbeler](../rutbeler/)."),
+         "Rütbeler mağaza sitesinden satın alınır. VIP, MVIP ve PVIP rütbeleri kit, açık artırma slotu ve ruh küpü çarpanı verir. [Rütbeler](../rutbeler/)."),
         ("Adama kaç kişi ekleyebilirim?",
          "Başlangıçta **4** kişi. Üye sınırı yükseltmesiyle 8, 16 ve 32'ye çıkar. [Ada Yükseltmeleri](../ada-yukseltmeleri/)."),
         ("Meteor ve ejderha ne zaman?",

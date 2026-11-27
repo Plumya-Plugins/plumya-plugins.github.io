@@ -11,11 +11,11 @@ def page(slug, title, desc):
 
 
 @page("rutbeler", "Rütbeler",
-      "Yüce, Efsane ve Vahim rütbeleri: kit, açık artırma slotu ve ruh küpü çarpanı.")
+      "VIP, MVIP ve PVIP rütbeleri: kit, açık artırma slotu ve ruh küpü çarpanı.")
 def _():
     b = lead("Üç ücretli rütbe vardır. Rütbeler mağaza sitesinden alınır. `/rank` ile avantajları oyun içinde de görürsün. Rütbesiz başlangıç düzeyi **Tutorial**'dır.")
-    b += table(["", badge('Yüce', 'elite'), badge('Efsane', 'legend'), badge('Vahim', 'lethal')], [
-        ["Kit erişimi", "`elite`", "`legend`", "`lethal`"],
+    b += table(["", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
+        ["Kit erişimi", "`vip`", "`mvip`", "`pvip`"],
         ["Açık artırma slotu", "4", "6", "8"],
         ["Ruh küpü çarpanı", "x2", "x3", "x4"],
     ])
@@ -44,15 +44,20 @@ def _():
         ["`/party accept`", "Daveti kabul eder."],
         ["`/party leave`", "Partiden ayrılır."],
         ["`/party kick <oyuncu>`", "Üyeyi partiden atar (lider)."],
+        ["`/party decline`", "Daveti reddeder."],
+        ["`/party promote <oyuncu>`", "Liderliği devreder (lider)."],
+        ["`/party disband`", "Partiyi dağıtır (lider)."],
+        ["`/party rename`", "Partiye ad verir (lider, adı sohbete yazarsın)."],
         ["`/party chat`", "Parti sohbeti. Mesajlar `[Parti]` ile görünür."],
-        ["`/party ready`", "Zindana girerken hazır olduğunu bildirir."],
+        ["`/party list`", "Partideki üyeleri listeler."],
+        ["`/party guild`", "Çevrimiçi lonca üyelerini partine davet eder."],
     ]))
     b += kv([
         ("Davet süresi", "Davet **60 saniye** geçerlidir."),
         ("Lider", "Lider ayrılırsa liderlik otomatik olarak başka bir üyeye geçer."),
         ("Dağılma", "Parti yeterli üye kalmayınca dağılır."),
     ])
-    b += callout("tip", None, "Partindeki herkesin zindana girmesi için sadece **birinde** anahtar olması yeter. [Zindanlar](../zindanlar/)")
+    b += callout("tip", None, "Zindana partiyle girerken **1 anahtarı sadece lider** harcar. [Zindanlar](../zindanlar/)")
     return b
 
 
@@ -103,8 +108,8 @@ def _():
         + table(["Ödüller sekmesi", "Fiyat", "Günlük sınır"], [
             ["1.000 Exp", "16 Demir Coin", "—"], ["10.000 Shard", "10 Altın Coin", "—"], ["25 Ruh Küpü", "15 Altın Coin", "—"],
             ["50 Ruh Küpü", "28 Altın Coin", "—"], ["AFK Anahtarı", "12 Altın Coin", "5"], ["5 Kırmızı Shard", "10 Zümrüt Coin", "—"],
-            ["Rastgele Büyü Kitabı", "10 Zümrüt Coin", "—"], ["İnek Spawner", "20 Zümrüt Coin", "1"], ["Yüce Anahtar", "10 Elmas Coin", "2"],
-            ["Farmer Minion", "24 Elmas Coin", "1"], ["Efsane Anahtar", "30 Elmas Coin", "1"], ["Vahim Anahtar", "64 Elmas Coin", "1"],
+            ["Rastgele Büyü Kitabı", "10 Zümrüt Coin", "—"], ["İnek Spawner", "20 Zümrüt Coin", "1"], ["Tomurcuk PlumKasa Anahtarı", "10 Elmas Coin", "2"],
+            ["Farmer Minion", "24 Elmas Coin", "1"], ["Çiçek PlumKasa Anahtarı", "30 Elmas Coin", "1"], ["Meyve PlumKasa Anahtarı", "64 Elmas Coin", "1"],
         ]), anchor="farm-marketi")
     b += callout("note", None, "Farm coinleri ayrı bir birimdir; Shard, Kırmızı Shard, Ay Jetonu ya da ruh küpü ile karıştırma. [Para Birimleri](../para-birimleri/)")
     return b
