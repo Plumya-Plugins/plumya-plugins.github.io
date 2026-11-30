@@ -169,7 +169,7 @@ def _():
       "Spawn'da duran dev kayaya vur, canını bitir; en çok hasar veren ilk 3 kişi ödül kazanır.")
 def _():
     b = lead("Spawn'da **Kayrak Taşı** denen dev kayalar durur. Hepsi birlikte vurur, canı bitince kaya parçalanır ve **en çok hasar veren 3 oyuncu** ödül kazanır. Kaya bir süre sonra **farklı bir renkle** yeniden doğar.")
-    b += stats([("3 000", "Kaya canı"), ("İlk 3", "Ödül alan"), ("2 dk", "Yeniden doğuş"), ("6", "Kaya çeşidi")])
+    b += stats([("3 000", "Kaya canı"), ("İlk 3", "Eşya ödülü"), ("2 dk", "Yeniden doğuş"), ("6", "Kaya çeşidi")])
     b += sec("Nasıl oynanır", steps([
         ("Kayaya yaklaş", "Spawn'daki kayaların yanına git. **6 blok** yakınından vurabilirsin."),
         ("Vur", "Kayaya **sol tıkla** vur. En çok hasarı **kazma** verir; elle vurmak ve diğer aletler çok daha az hasar verir."),
@@ -180,16 +180,16 @@ def _():
         ["Ahşap kazma", "1"], ["Taş kazma", "1,5"], ["Demir ve altın kazma", "2"], ["Elmas kazma", "3"], ["Netherite kazma", "4"], ["Eli boş / kazma dışı alet", "0,5 ve altı"],
     ], num=(1,)) + p("Her **Verimlilik** seviyesi vuruşa **+0,5** hasar ekler. Vuruşların yaklaşık **%10**'u **kritik** olur ve 1,5 kat vurur. Saniyede en fazla 5 vuruş sayılır."))
     b += sec("Kayanın hâlleri", p("Kayanın üstünde **adı, rengi, canı, can çubuğu** ve o an **en çok hasar veren 3 oyuncu** yazar. Canı **%75, %50 ve %25**'e düşünce kaya çatlar, üst kısımları kopar ve sallanır. Son vuruşta **parçalanır**, parçalar etrafa saçılır.") + table(["Çeşit", "Özellik"], [
-        ["Mor, Kızıl ve Buz Kayrak", "Normal can ve ödül"],
-        ["Gül Kayrak", "Biraz daha çok can, biraz daha çok Shard"],
-        ["Zümrüt Kayrak", "Daha çok can, daha çok Shard"],
-        ["**Altın Kayrak** (nadir)", "En çok can, **Shard ödülü 2,5 kat**"],
+        ["Mor, Kızıl ve Buz Kayrak", "Normal can"],
+        ["Gül Kayrak", "Biraz daha çok can"],
+        ["Zümrüt Kayrak", "Daha çok can"],
+        ["**Altın Kayrak** (nadir)", "En çok can"],
     ]))
-    b += sec("Ödüller", table(["Sıra", "Ödül"], [
-        ["**1.**", "100.000 Shard · Legend Anahtarı"],
-        ["**2.**", "60.000 Shard · Lethal Anahtarı"],
-        ["**3.**", "30.000 Shard · 50 Puan"],
-    ], num=(0,)) + p("Shard miktarı kayanın çeşidine göre artabilir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
-    b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca can da ödül de büyüktür.")
+    b += sec("Ödüller", p("Ödül **para değil, eşyadır**. İlk 3'e girenlere birkaç tur rastgele eşya verilir; çoğu ucuz malzemedir (kırık taş, toprak, çürük et, kemik, sopa, çakmaktaşı...), ara sıra kömür, ekmek, kızıltaş, lapis ve nadiren demir külçesi de çıkar.") + table(["Sıra", "Çekilen eşya sayısı"], [
+        ["**1.**", "5 tur"],
+        ["**2.**", "4 tur"],
+        ["**3.**", "3 tur"],
+    ], num=(0,)) + p("Eşyalar doğrudan envanterine girer; yer yoksa ayağının dibine düşer. Ödül çıktığında **çevrimiçi** olman gerekir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
+    b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca canı çok büyüktür.")
     b += callout("note", None, "Kayaların sayısı, canı, ödülleri ve yeniden doğuş süresi yöneticiler tarafından değiştirilebilir.")
     return b
