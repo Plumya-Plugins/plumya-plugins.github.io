@@ -36,6 +36,7 @@ def _():
         ("Kapalı Kutu Mezatı", "İçi bilinmeyen kutuları açık artırmada kap.", "../mezat/", "Şans"),
         ("Altın Tavşan Avı", "Av araçlarını al, tavşanı yakala.", "../altin-tavsan/", "Etkinlik"),
         ("Para Ağacı", "Fidan al, her gün sula, altın meyve hasat et.", "../para-agaci/", "Yatırım"),
+        ("Kayrak Taşı", "Spawn'daki dev kayaya vur, ilk 3'e gir.", "../kayrak-tasi/", "Etkinlik"),
     ], cols=2))
     b += sec("Kırmızı Shard", p("**Shard**'tan ayrı, ikinci bir para birimidir. Skor tablonda ve **Kırmızı Shard Sıralaması**'nda görünür. Demirhanede çekirdeklerle birlikte harcanır. Oyuncular arasında transfer edilmez.") + table(["Kaynak", "Miktar"], [
         ["Kolay / orta / zor günlük görev", "2 / 5 / 7"],
