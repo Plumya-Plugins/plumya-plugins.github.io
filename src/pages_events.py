@@ -185,11 +185,14 @@ def _():
         ["Zümrüt Kayrak", "Daha çok can"],
         ["**Altın Kayrak** (nadir)", "En çok can"],
     ]))
-    b += sec("Ödüller", p("Ödül **para değil, eşyadır**. İlk 3'e girenlere birkaç tur rastgele eşya verilir; çoğu ucuz malzemedir (kırık taş, toprak, çürük et, kemik, sopa, çakmaktaşı...), ara sıra kömür, ekmek, kızıltaş, lapis ve nadiren demir külçesi de çıkar.") + table(["Sıra", "Çekilen eşya sayısı"], [
-        ["**1.**", "5 tur"],
-        ["**2.**", "4 tur"],
-        ["**3.**", "3 tur"],
-    ], num=(0,)) + p("Eşyalar doğrudan envanterine girer; yer yoksa ayağının dibine düşer. Ödül çıktığında **çevrimiçi** olman gerekir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
-    b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca canı çok büyüktür.")
+    b += sec("Ödüller", p("Ödül **para değil, eşyadır**. İlk 3'e girenlere birkaç tur rastgele eşya verilir:") + table(["Sıra", "Çekilen eşya sayısı"], [
+        ["**1.**", "5 tur"], ["**2.**", "4 tur"], ["**3.**", "3 tur"],
+    ], num=(0,)) + table(["Ödül türü", "Neler çıkar", "Şans"], [
+        ["Çer çöp", "Kırık taş, çürük et, kemik, sopa, çakmaktaşı, kömür, ekmek", "Sık"],
+        ["Maden", "Kızıltaş, lapis, demir, altın, zümrüt, **elmas**, altın elma", "Orta"],
+        ["Kasa anahtarı", "AFK Anahtarı, Tomurcuk, Çiçek, Meyve PlumKasa Anahtarı", "Nadir"],
+        ["**Spawner**", "İnek, Tavuk, **Blaze**, **Enderman** Spawner", "Çok nadir"],
+    ], num=()) + p("Eşyalar doğrudan envanterine girer; yer yoksa ayağının dibine düşer. Ödül çıktığında **çevrimiçi** olman gerekir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
+    b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca canı çok büyüktür; ilk 3'e girmek için en iyi kazmanı kullan.")
     b += callout("note", None, "Kayaların sayısı, canı, ödülleri ve yeniden doğuş süresi yöneticiler tarafından değiştirilebilir.")
     return b
