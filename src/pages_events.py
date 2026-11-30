@@ -186,9 +186,9 @@ def _():
         ["**Altın Kayrak** (nadir)", "En çok can, **Shard ödülü 2,5 kat**"],
     ]))
     b += sec("Ödüller", table(["Sıra", "Ödül"], [
-        ["**1.**", "500.000 Shard · Legend Anahtarı"],
-        ["**2.**", "300.000 Shard · Lethal Anahtarı"],
-        ["**3.**", "150.000 Shard · 50 Puan"],
+        ["**1.**", "100.000 Shard · Legend Anahtarı"],
+        ["**2.**", "60.000 Shard · Lethal Anahtarı"],
+        ["**3.**", "30.000 Shard · 50 Puan"],
     ], num=(0,)) + p("Shard miktarı kayanın çeşidine göre artabilir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
         ["`/kayrak`", "Kayaların canını ve yeniden doğuş süresini gösterir."],
