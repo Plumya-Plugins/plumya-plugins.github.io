@@ -190,9 +190,6 @@ def _():
         ["**2.**", "60.000 Shard · Lethal Anahtarı"],
         ["**3.**", "30.000 Shard · 50 Puan"],
     ], num=(0,)) + p("Shard miktarı kayanın çeşidine göre artabilir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
-    b += sec("Komutlar", table(["Komut", "Ne yapar"], [
-        ["`/kayrak`", "Kayaların canını ve yeniden doğuş süresini gösterir."],
-    ]))
     b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca can da ödül de büyüktür.")
     b += callout("note", None, "Kayaların sayısı, canı, ödülleri ve yeniden doğuş süresi yöneticiler tarafından değiştirilebilir.")
     return b

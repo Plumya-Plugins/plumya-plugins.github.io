@@ -89,7 +89,6 @@ def _():
         ["`/mezat` · `/mezat <tutar>`", "Kapalı kutu mezatında durumu gösterir, teklif verir. Ayrıntı: [Mezat](../mezat/)."],
         ["`/tavsan` · `/tavsan al <ag|bal|tuzak> [adet]`", "Altın tavşan avı durumu ve av araçları. Ayrıntı: [Altın Tavşan](../altin-tavsan/)."],
         ["`/agac` · `/agac al`", "Para ağacı menüsü, fidan alma. Ayrıntı: [Para Ağacı](../para-agaci/)."],
-        ["`/kayrak`", "Kayrak Taşı'nın canı ve yeniden doğuş süresi. Ayrıntı: [Kayrak Taşı](../kayrak-tasi/)."],
     ]))
     b += sec("Zindan ve parti", table(["Komut", "Ne yapar"], [
         ["`/dungeon` · `/dungeons`", "Zindan menüsü."],
