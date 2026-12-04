@@ -10,6 +10,31 @@ def page(slug, title, desc):
     return deco
 
 
+@page("etkinlik-takvimi", "Etkinlik Takvimi",
+      "Tüm etkinliklerin gün ve saatleri, spawn panosu, /takvim menüsü ve Ada Etkinliği.")
+def _():
+    b = lead("Sıradaki etkinliği ve ne kadar kaldığını **spawn'daki Etkinlik Takvimi panosundan** ya da `/takvim` komutuyla görürsün.")
+    b += sec("Pano ve menü", kv([
+        ("Spawn panosu", "Sıradaki etkinliği, canlı geri sayımı ve ondan sonraki etkinlikleri gösterir. Tıklayınca menü açılır."),
+        ("Menü", "`/takvim` yaz. Bir etkinliğin simgesine tıklarsan komutu çalışır; alttaki sırada 7 günlük program vardır."),
+    ]))
+    b += sec("Program", table(["Etkinlik", "Zaman (GMT+3)", "Komut"], [
+        ["[Meteor](../meteor/)", "Her gün 12:00, 18:30, 21:00", "`/spawn`"],
+        ["[Ejderha](../ejderha/)", "Her gün 01:15, 12:05, 20:00", "`/dragon join`"],
+        ["Ada Etkinliği", "Her gün 16:00, 18:00, 23:00", "`/adaetkinlik katil`"],
+        ["[Mezat](../mezat/)", "Çarşamba ve Cumartesi 21:00", "`/mezat`"],
+        ["[Piyango](../piyango/)", "Pazar 21:00", "`/piyango`"],
+        ["[Altın Tavşan](../altin-tavsan/)", "3 günde bir, 19:00–23:00 arası sürpriz saat", "`/tavsan`"],
+    ]))
+    b += sec("Ada Etkinliği", p("Arenaya ışınlanır, sandıklardaki eşyalarla hayatta kalmaya çalışırsın.") + kv([
+        ("Katılım", "Katılım açıkken `/adaetkinlik katil` yaz. Katılım 5 dakika açık kalır."),
+        ("Kişi sayısı", "En az 2, en fazla 5 oyuncu. Sunucuda 3 kişiden az oyuncu varsa o saatteki etkinlik atlanır."),
+        ("Süre", "Katılım tamamlanınca 5 dakikalık geri sayım, ardından arenada 5 dakika."),
+    ]))
+    b += callout("note", None, "Saatler yöneticiler tarafından değiştirilebilir; güncel program için `/takvim` yaz.")
+    return b
+
+
 @page("meteor", "Meteor Yağmuru",
       "Günde 3 kez spawn bölgesine düşen meteor: saatler, uyarılar ve ödül havuzu.")
 def _():

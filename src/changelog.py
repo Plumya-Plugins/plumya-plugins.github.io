@@ -6,6 +6,7 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "4 Aralık 2026", "title": "Etkinlik Takvimi", "desc": "Spawn panosu ve /takvim menüsü; Ada Etkinliği saati 20:00 yerine 18:00", "href": "etkinlik-takvimi/"},
     {"date": "30 Kasım 2026", "title": "Kayrak Taşı", "desc": "Spawn'da dev kayalara vur; canı bitince en çok hasar veren ilk 3 oyuncu ödül alır, kaya farklı bir renkle yeniden doğar", "href": "kayrak-tasi/"},
     {"date": "27 Kasım 2026", "title": "Sonsuz Zindan Kulesi", "desc": "Zindan artık sonu olmayan bir kule: Zindan Anahtarı ile giriş, her 10 seviyede Taş Golem, çekirdek ödülleri ve /dungeon top sıralaması", "href": "zindanlar/"},
     {"date": "21 Kasım 2026", "title": "Lonca Bayrağı", "desc": "Lonca pelerininin yerine, loncanın flamasından gelen ve oyuncuyu takip eden bayrak geldi; /bayrak ile aç/kapat", "href": "lonca/"},
