@@ -159,6 +159,7 @@ def _():
     ]))
     b += callout("warn", "Kullanıcı adının yazımı", "Kullanıcı adın büyük/küçük harfiyle kayıtlıdır. **Xeppto** olarak kayıtlıysan **xeppto** yazarak giremezsin; doğru yazımı sana söylenir.")
     b += callout("info", "Şifreni değiştirmek ya da unutmak", "Şifre değiştirme ve sıfırlama oyunda değil, **sitemizde** yapılır. Sitede değiştirdiğin şifre oyunda anında geçerli olur.")
+    b += sec("Desteklenen sürümler", callout("note", None, "Sunucuya **Java 1.21.4 - 26.3** arası sürümlerle girebilirsin. En sorunsuz deneyim için güncel sürümü öneririz."))
     return b
 
 
@@ -201,7 +202,7 @@ def _():
         ("Zindan anahtarı nereden alınır?",
          "Kasalardan ve Skyblock Pass adımlarından **Zindan Anahtarı** gelir. Her girişte 1 anahtar harcanır (partide lider öder); zorluk seçimi yoktur, kule yükseldikçe zorlaşır. Ayrıntı: [Zindanlar](../zindanlar/)."),
         ("Çekirdekleri nereden bulurum?",
-         "Alev, Yeşil ve Karanlık çekirdekler zindanın kat sandıklarından düşer; derin katlarda şans artar, Taş Golem'i yenince üçü de garantidir. Demirhanede silah dövmek için gerekir."),
+         "Alev, Yeşil ve Karanlık çekirdekler zindanın kat sandıklarından düşer; derin katlarda şans artar, zindan patronunu yenince üçü de garantidir. Demirhanede silah dövmek için gerekir."),
         ("Zindanda öldüm, ne olur?",
          "Katın başında yeniden doğarsın. Herkesin **3 canı** vardır (her patrondan sonra +1); canın biterse zindandan çıkarsın. Bir seviyeyi **15 dakikada** temizlemen gerekir."),
         ("Bir partiye kaç kişi girebilir?",

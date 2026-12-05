@@ -93,6 +93,7 @@ def _():
 def _():
     b = lead("Lav ile suyun buluştuğu yerde oluşan taş üreteci artık cevher de verir. `/generator` (kısa: `/gen`) menüsünden seviyeni Shard ile yükseltirsin. Oranlar yüzdedir.")
     b += callout("info", None, "Üreteç; **Cobblestone**, **Stone** ve **Basalt** oluşumlarında çalışır. Yükseltmek için bir adada olman gerekir.")
+    b += callout("note", "Nether ve End kapalı", "Sunucuda Nether ve End dünyaları açık değildir. Netherrack, Nether cevherleri ve End taşı gibi bloklar **kendi adanda**, aşağıdaki Nether ve End üreteçlerinden çıkar.")
     b += sec("Overworld", table(["Seviye", "Fiyat", "Çıkanlar"], [
         ["1", "—", "Taş %100"],
         ["2", "1.000", "Taş %85 · Kömür %15"],
@@ -192,7 +193,7 @@ _REQ = {'11': '32 taş kaz',
     '63': '400.000 blok kaz, ada seviyesi 400.000',
     '64': '500.000 blok kaz, ada seviyesi 500.000'}
 _FREE = {'11': '/ah müzayede erişimi, 2.500 Shard, 250 XP',
-    '12': 'Ana menü erişimi, 10.000 Shard, 500 XP, Nether portal seti',
+    '12': 'Ana menü erişimi, 10.000 Shard, 500 XP, 4 altın elma',
     '13': '1x Madenci minyonu, 1x Tomurcuk PlumKasa anahtarı, 1x Çiçek PlumKasa anahtarı, 15.000 Shard, 1.000 XP, 6x ender incisi',
     '14': '1x Çiçek PlumKasa anahtarı, 25.000 Shard, 1.000 XP, 50 Kırmızı Shard, 3x elmas',
     '21': '/ah ilan limiti +1, 1x Çiftçi minyonu, 1x Tomurcuk PlumKasa anahtarı, 1x Zindan anahtarı, 30.000 Shard, 1.000 XP',

@@ -29,20 +29,20 @@ def _():
         "Jeneratöründe demir cevheri kır",
     ]))
     b += sec("Orta görevler", ul([
-        "10 enderman, 6 phantom, 3 cadı ya da 3 hoglin öldür",
+        "10 enderman, 6 phantom, 3 cadı ya da 10 iskelet öldür",
         "3 kömür bloğu ya da 6 altın elma üret",
         "Fırında altın ve demir külçesi erit",
         "32 nether kuvarsı, 64 netherrack kaz; jeneratöründe ancient debris kır",
         "3 balon balığı ye",
     ]))
     b += sec("Zor görevler", ul([
-        "Nether'da 8 ancient debris kaz",
+        "Nether jeneratöründe 8 ancient debris kaz",
         "Bir wither yap ve öldür",
         "4 end kristali üret",
         "End jeneratöründe 10 zümrüt ya da 10 elmas cevheri kaz",
         "1 elmas bloğu ya da 1 zümrüt bloğu yerleştir",
     ]))
-    b += callout("tip", "Jeneratör görevleri", "“Jeneratöründe …” yazan görevler [Cevher Üreteci](../cevher-ureteci/) ister. Üretecini yükseltmeden ancient debris ve End cevherleri çıkmaz.")
+    b += callout("tip", "Jeneratör görevleri", "“Jeneratöründe …” yazan görevler [Cevher Üreteci](../cevher-ureteci/) ister. Üretecini yükseltmeden ancient debris ve End cevherleri çıkmaz. Sunucuda Nether ve End dünyaları kapalıdır; Nether ve End blokları Nether/End jeneratörlerinden çıkar.")
     b += callout("info", "Kırmızı Shard nedir?", "Kırmızı Shard, demirhanede silah dövmek için kullanılan birimdir. Ayrıntı: [Para Birimleri](../para-birimleri/).")
     return b
 

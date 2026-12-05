@@ -11,4 +11,4 @@ DISCORD_URL = None                        # örn: "https://discord.plumya.net"
 
 from changelog import CHANGELOG
 LAST_UPDATE = CHANGELOG[0]["date"]          # sitenin altındaki ve ana sayfadaki "Son güncelleme"
-SERVER_VERSION = "Minecraft 26.2"
+SERVER_VERSION = "Minecraft 1.21.4 - 26.3"
