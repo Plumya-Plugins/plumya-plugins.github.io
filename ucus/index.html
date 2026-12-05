@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uçuş · Plumya Skyblock Wiki</title>
+<meta name="description" content="/fly ile adalarda süreli uçuş; /flymenu ile süre, hız ve efekt.">
+<meta name="theme-color" content="#201618">
+<meta property="og:title" content="Uçuş · Plumya Skyblock Wiki">
+<meta property="og:description" content="/fly ile adalarda süreli uçuş; /flymenu ile süre, hız ve efekt.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wiki.plumya.net/logo.png">
+<link rel="canonical" href="https://wiki.plumya.net/ucus/">
+<link rel="icon" type="image/png" href="../assets/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sidenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../"><img src="../assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">Plumya Skyblock<small>Wiki</small></span></a>
+  <div class="topbar-space"></div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Wiki'de ara…" autocomplete="off" aria-label="Wiki'de ara" aria-expanded="false" aria-controls="results">
+    <kbd aria-hidden="true">/</kbd>
+    <div class="results" id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidenav" id="sidenav" aria-label="Wiki menüsü"><div class="nav-group"><ul><li><a href="../">Anasayfa</a></li></ul></div><div class="nav-group"><h2>Başlangıç</h2><ul><li><a href="../baslangic/">Yeni Başlayanlar Rehberi</a></li><li><a href="../giris-kayit/">Giriş ve Kayıt</a></li><li><a href="../kurallar/">Kurallar ve Hile Koruması</a></li><li><a href="../komutlar/">Komut Listesi</a></li><li><a href="../menu-ve-warplar/">Menü ve Warplar</a></li><li><a href="../afk/">AFK Sistemi</a></li><li><a href="../sss/">Sıkça Sorulan Sorular</a></li></ul></div><div class="nav-group"><h2>Ada</h2><ul><li><a href="../ada/">Ada Sistemi</a></li><li><a href="../ucus/" aria-current="page">Uçuş</a></li><li><a href="../liman/">Liman</a></li><li><a href="../ada-yukseltmeleri/">Ada Yükseltmeleri</a></li><li><a href="../cevher-ureteci/">Cevher Üreteci</a></li><li><a href="../ada-reklamlari/">Ada Reklamları</a></li><li><a href="../ciftci/">Çiftçi</a></li><li><a href="../skyblock-pass/">Skyblock Pass</a></li></ul></div><div class="nav-group"><h2>Gelişim</h2><ul><li><a href="../gunluk-gorevler/">Günlük Görevler</a></li><li><a href="../meslekler/">Meslekler</a></li><li><a href="../beceriler/">Beceriler</a></li><li><a href="../madencilik-sansi/">Madencilik Şansı</a></li><li><a href="../maden/">Maden</a></li></ul></div><div class="nav-group"><h2>Ekonomi</h2><ul><li><a href="../para-birimleri/">Para Birimleri</a></li><li><a href="../ruh-kupu/">Ruh Küpü</a></li><li><a href="../magazalar/">Mağazalar</a></li><li><a href="../piyasa/">Piyasa ve Dinamik Fiyatlar</a></li><li><a href="../acik-artirma-takas/">Açık Artırma ve Takas</a></li></ul></div><div class="nav-group"><h2>Zindan &amp; Ekipman</h2><ul><li><a href="../zindanlar/">Zindanlar</a></li><li><a href="../demirci/">Demirci</a></li><li><a href="../ozel-esyalar/">Özel Eşyalar</a></li><li><a href="../buyuler/">Büyüler</a></li><li><a href="../kasalar/">Kasalar ve Anahtarlar</a></li><li><a href="../kitler/">Kitler</a></li></ul></div><div class="nav-group"><h2>Etkinlikler</h2><ul><li><a href="../etkinlik-takvimi/">Etkinlik Takvimi</a></li><li><a href="../meteor/">Meteor Yağmuru</a></li><li><a href="../ejderha/">Ejderha Etkinliği</a></li><li><a href="../piyango/">Haftalık Piyango</a></li><li><a href="../mezat/">Kapalı Kutu Mezatı</a></li><li><a href="../altin-tavsan/">Altın Tavşan Avı</a></li><li><a href="../para-agaci/">Para Ağacı</a></li><li><a href="../kayrak-tasi/">Kayrak Taşı</a></li></ul></div><div class="nav-group"><h2>Topluluk</h2><ul><li><a href="../rutbeler/">Rütbeler</a></li><li><a href="../lonca/">Lonca</a></li><li><a href="../parti/">Parti</a></li><li><a href="../rapor/">Rapor Sistemi</a></li><li><a href="../minionlar-spawnerlar/">Minionlar ve Spawnerlar</a></li><li><a href="../cift-bolgesi/">Çiftlik Bölgesi</a></li></ul></div></nav>
+<div class="scrim"></div>
+<div><div class="page"><main class="content" id="main"><nav class="crumbs" aria-label="Konum"><a href="../">Anasayfa</a><span class="sep">/</span><span>Ada</span></nav><header class="page-head"><p class="eyebrow">Ada</p><h1>Uçuş</h1><p class="page-desc">/fly ile adalarda süreli uçuş; /flymenu ile süre, hız ve efekt.</p></header>
+<p class="lead"><code class="cmd" title="Kopyalamak için tıkla">/fly</code> uçuşu açıp kapatır. Uçuş <strong>yalnızca adalarda</strong> çalışır; başkasının adasında ziyaretçiyken de uçabilirsin. İlk girişinde <strong>10 dakika</strong> hediye süren olur.</p>
+<h2 id="sure"><a class="anchor" href="#sure" aria-label="Bağlantı">#</a>Süre</h2>
+<p>Süre yalnız havadayken azalır. Yeni süreyi <code class="cmd" title="Kopyalamak için tıkla">/flymenu</code> içindeki <strong>Süre Mağazası</strong>&#x27;ndan Shard ile alırsın. Kalan süreni <code class="cmd" title="Kopyalamak için tıkla">/fly sure</code> gösterir.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Süre</th><th scope="col" class=num>Fiyat (Shard)</th></tr></thead><tbody><tr><td>10 dakika</td><td class=num>10.000</td></tr><tr><td>30 dakika</td><td class=num>25.000</td></tr><tr><td>1 saat</td><td class=num>45.000</td></tr><tr><td>3 saat</td><td class=num>120.000</td></tr><tr><td>1 gün</td><td class=num>750.000</td></tr></tbody></table></div>
+<h2 id="hiz"><a class="anchor" href="#hiz" aria-label="Bağlantı">#</a>Hız</h2>
+<p>Menüden ya da <code class="cmd" title="Kopyalamak için tıkla">/fly hiz &lt;1-3&gt;</code> ile seçilir.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hız</th><th scope="col">Kimlere açık</th></tr></thead><tbody><tr><td>Normal</td><td>Herkes</td></tr><tr><td>Hızlı</td><td>VIP ve üstü</td></tr><tr><td>Turbo</td><td>MVIP ve üstü</td></tr></tbody></table></div>
+<aside class="callout info" role="note"><div class="callout-title">Sınırsız uçuş</div><div class="callout-body"><strong>PVIP</strong> ve <strong>Zümrüt II</strong> oyuncuların uçuş süresi sınırsızdır.</div></aside>
+<h2 id="efektler"><a class="anchor" href="#efektler" aria-label="Bağlantı">#</a>Efektler</h2>
+<p>Uçarken arkanda iz bırakır: Kiraz Yaprağı, Kalp, Kar Tanesi, Alev, Ruh Alevi, Nota, Bulut, Havai Fişek, Büyü, Portal, Mercan Tozu. Her efekt <strong>25 Kredi</strong>, bir kez alınır ve kalıcıdır. Başkalarının efektlerini menüden gizleyebilirsin.</p>
+<h2 id="kurallar"><a class="anchor" href="#kurallar" aria-label="Bağlantı">#</a>Kurallar</h2>
+<dl class="kv"><div><dt>Adadan çıkınca</dt><dd>Uçuş duraklar.</dd></div><div><dt>Savaş</dt><dd>Savaşta uçuş kapanır; kısa bir süre tekrar açılamaz.</dd></div><div><dt>Hareketsizlik</dt><dd>3 dakika kıpırdamazsan uçuş kapanır.</dd></div></dl>
+<nav class="pager" aria-label="Sayfalar"><a class="prev" href="../ada/"><small>← Önceki</small><b>Ada Sistemi</b></a><a class="next" href="../liman/"><small>Sonraki →</small><b>Liman</b></a></nav></main><aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ul><li class="l2"><a href="#sure">Süre</a></li><li class="l2"><a href="#hiz">Hız</a></li><li class="l2"><a href="#efektler">Efektler</a></li><li class="l2"><a href="#kurallar">Kurallar</a></li></ul></aside></div><footer class="foot"><span>Plumya Skyblock Wiki · <a href="https://plumya.net" rel="noopener">plumya.net</a></span><span>Minecraft 1.21.4 - 26.3 · Son güncelleme: 5 Aralık 2026</span></footer>
+</div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

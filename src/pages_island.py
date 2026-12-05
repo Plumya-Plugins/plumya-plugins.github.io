@@ -16,13 +16,20 @@ def _():
     b = lead("Her oyuncunun kendi adası vardır. Adanı `/is` komutuyla yönetirsin. Takma adlar: `/island`, `/islands`.")
     b += sec("Ada kurma", p("Sunucuda tek tip ada vardır: **Normal Ada**, ağaçlı sade bir ada ve altında kazacak bir alan. `/is create` yazınca ada kurma menüsü açılır; **Normal Ada**'ya tıklayınca adan hazırlanır.") +
              p("Her ada kendine ait ayrı bir dünyada durur. Adana ilk ışınlandığında dünya yüklendiği için çok kısa bir bekleme olabilir. Adanın sınırı ekranda renkli bir **dünya sınırı** olarak görünür; `/is toggle border` ile açıp kapatabilirsin."))
+    b += sec("Ada kurulurken", p("Yeni ada kurduğunda bloklar gözünün önünde uçarak yerine oturur. Beklemek istemezsen **eğilerek** geçebilirsin."))
+    b += sec("Ada gemisi", p("Adanın boş bir yerine küçük bir iskele ve **gemi** kurulur; kuruluşu bir kez izlersin. Yeni oyuncularda bu, rehber bitince (ya da atlanınca) olur. Gemiye **sağ tıklayınca** [limanına](../liman/) yelken açarsın.") +
+             kv([("Köprü", "Gemiye giden yolu kendin yaparsın."), ("İskele", "İskelenin blokları kırılabilir; gemi kırılamaz."),
+                 ("Yer yoksa", "Aynı yükseklikte yaklaşık **13 × 25** blokluk boşluk açman yeterli.")]))
+    b += sec("Ağaç kesme", p("Elinde **balta** varken bir ağacın en alttaki kütüğünü kırarsan bütün gövde yukarıdan aşağı devrilir, yapraklar da dökülür. Tek tek kesmek istersen **eğilerek** kır.") +
+             kv([("Balta", "Her kütük baltayı aşındırır. Balta yetmeyecekse uyarı alırsın ve balta kırılmadan kesim durur."),
+                 ("Yapılar", "Yakınında doğal yaprak olmayan kütük yapıları devrilmez.")]))
     b += sec("Sınırlar", kv([
         ("Üye sınırı", "Başlangıçta **4** kişi. [Yükseltmelerle](../ada-yukseltmeleri/) 8, 16 ve 32 olur."),
         ("Warp sayısı", "**3** ada warpı."),
         ("Ortak çalışan (coop)", "**8** kişi."),
         ("Huni (hopper) sınırı", "**8** adet. Yükseltmeyle 64'e çıkar."),
         ("Vagon sınırı", "**4** adet. Yükseltmeyle 32'ye çıkar."),
-        ("En büyük ada boyutu", "**200** blok."),
+        ("Ada sınırı", "Başlangıçta **100 × 100**; [yükseltmelerle](../ada-yukseltmeleri/) **300 × 300**'e kadar."),
     ]))
     b += sec("Sık kullanılan komutlar", table(["Komut", "Ne yapar"], [
         ["`/is create`", "Ada kurma menüsünü açar."],
@@ -53,9 +60,9 @@ def _():
 def _():
     b = lead("`/is upgrade` menüsünden yükseltmeleri **Shard** ile alırsın. Her yükseltme 4 seviyedir; tabloda bir seviyenin altında yazan fiyat, bir **sonraki** seviyeye geçmenin bedelidir.")
     b += sec("Sınır büyüklüğü", table(["Geçiş", "Yeni ada sınırı", "Fiyat"], [
-        ["Seviye 1 → 2", "100 × 100 blok", "30.000"],
-        ["Seviye 2 → 3", "150 × 150 blok", "80.000"],
-        ["Seviye 3 → 4", "250 × 250 blok", "150.000"],
+        ["Seviye 1 → 2", "150 × 150 blok", "30.000"],
+        ["Seviye 2 → 3", "200 × 200 blok", "80.000"],
+        ["Seviye 3 → 4", "300 × 300 blok", "150.000"],
     ], num=(2,)))
     b += sec("Üye sınırı", table(["Geçiş", "Üye sayısı", "Fiyat"], [
         ["Başlangıç", "4", "—"],
@@ -265,4 +272,22 @@ def _():
     b += sec("Sayfa 5 — Usta seviyesi", _pass_table(5))
     b += sec("Sayfa 6 — Maraton", _pass_table(6))
     b += callout("note", "Ödüller hakkında", "**Kırmızı Shard** demirhanede harcanan birimdir; ayrıntı: [Para Birimleri](../para-birimleri/). Anahtarların hangi kasayı açtığı: [Kasalar ve Anahtarlar](../kasalar/). Özel büyü kitapları rastgele bir özel büyü içerir: [Büyüler](../buyuler/).")
+    return b
+
+
+@page("ucus", "Uçuş",
+      "/fly ile adalarda süreli uçuş; /flymenu ile süre, hız ve efekt.")
+def _():
+    b = lead("`/fly` uçuşu açıp kapatır. Uçuş **yalnızca adalarda** çalışır; başkasının adasında ziyaretçiyken de uçabilirsin. İlk girişinde **10 dakika** hediye süren olur.")
+    b += sec("Süre", p("Süre yalnız havadayken azalır. Yeni süreyi `/flymenu` içindeki **Süre Mağazası**'ndan Shard ile alırsın. Kalan süreni `/fly sure` gösterir.") +
+             table(["Süre", "Fiyat (Shard)"], [["10 dakika", "10.000"], ["30 dakika", "25.000"], ["1 saat", "45.000"], ["3 saat", "120.000"], ["1 gün", "750.000"]], num=(1,)))
+    b += sec("Hız", p("Menüden ya da `/fly hiz <1-3>` ile seçilir.") +
+             table(["Hız", "Kimlere açık"], [["Normal", "Herkes"], ["Hızlı", "VIP ve üstü"], ["Turbo", "MVIP ve üstü"]]))
+    b += callout("info", "Sınırsız uçuş", "**PVIP** ve **Zümrüt II** oyuncuların uçuş süresi sınırsızdır.")
+    b += sec("Efektler", p("Uçarken arkanda iz bırakır: Kiraz Yaprağı, Kalp, Kar Tanesi, Alev, Ruh Alevi, Nota, Bulut, Havai Fişek, Büyü, Portal, Mercan Tozu. Her efekt **25 Kredi**, bir kez alınır ve kalıcıdır. Başkalarının efektlerini menüden gizleyebilirsin."))
+    b += sec("Kurallar", kv([
+        ("Adadan çıkınca", "Uçuş duraklar."),
+        ("Savaş", "Savaşta uçuş kapanır; kısa bir süre tekrar açılamaz."),
+        ("Hareketsizlik", "3 dakika kıpırdamazsan uçuş kapanır."),
+    ]))
     return b

@@ -156,7 +156,7 @@ def _():
         ["`/ah sell <fiyat> [para birimi] [adet]`", "Elindeki eşyayı satışa koyar."],
         ["`/ah bid <fiyat> [adet]`", "Teklif verir."],
         ["`/ah search <arama>`", "İlanlarda arar."],
-    ]) + callout("note", "Slot sınırı", "Aynı anda koyabileceğin ilan sayısı rütbene bağlıdır: VIP **4**, MVIP **6**, PVIP **8**. Ayrıntı: [Rütbeler](../rutbeler/)."))
+    ]) + callout("note", "Slot sınırı", "Aynı anda koyabileceğin ilan sayısı rütbene bağlıdır: rütbesiz **2**, VIP **4**, MVIP **6**, PVIP **8**. [Liman rütbesi](../liman/) Elmas I ve üstü **5** ilan verir (hangisi büyükse o geçerli). Ayrıntı: [Rütbeler](../rutbeler/)."))
     b += sec("Takas", p("`/trade <oyuncu>` ya da karşı oyuncuya **Shift + sağ tık** ile takas isteği gönderirsin.") + kv([
         ("İstek süresi", "**60 saniye** içinde kabul edilmezse düşer."),
         ("Mesafe", "İki oyuncu en fazla **10 blok** uzakta olmalı."),

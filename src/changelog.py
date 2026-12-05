@@ -6,8 +6,12 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "5 Aralık 2026", "title": "Uçuş Sistemi", "desc": "/fly ile adalarda uçuş; süre mağazası, hız ve efektler", "href": "ucus/"},
+    {"date": "5 Aralık 2026", "title": "Hile İncelemesi ve Ağaç Kesme", "desc": "Tekrar izleyip oy ver; ağacı dibinden baltayla devir", "href": "rapor/"},
     {"date": "5 Aralık 2026", "title": "Yeni Sürüm Desteği", "desc": "Sunucuya artık Java 1.21.4 - 26.3 arası sürümlerle girilebiliyor", "href": "giris-kayit/"},
     {"date": "5 Aralık 2026", "title": "Yeni Zindanlar ve Dev Patronlar", "desc": "Üç zindanın katları baştan yapıldı; Buz Ejderhası, Kadim Hidra ve Cehennem Ejderi geldi; üst katlara yürüyerek devam edilir", "href": "zindanlar/"},
+    {"date": "5 Aralık 2026", "title": "Liman ve Ada Gemisi", "desc": "Adandaki gemiyle kendi limanına yelken aç; liman rütbeleri, 3x3 çalışan istasyonlar, yeni ada kuruluş gösterisi", "href": "liman/"},
+    {"date": "5 Aralık 2026", "title": "Maden ve Farm Çapaları", "desc": "Farm portalından madene girip cevher kaz; çiftlik bölgesine özel gelişen çapalar", "href": "maden/"},
     {"date": "4 Aralık 2026", "title": "Etkinlik Takvimi", "desc": "Spawn panosu ve /takvim menüsü; Ada Etkinliği saati 20:00 yerine 18:00", "href": "etkinlik-takvimi/"},
     {"date": "30 Kasım 2026", "title": "Kayrak Taşı", "desc": "Spawn'da dev kayalara vur; canı bitince en çok hasar veren ilk 3 oyuncu ödül alır, kaya farklı bir renkle yeniden doğar", "href": "kayrak-tasi/"},
     {"date": "27 Kasım 2026", "title": "Sonsuz Zindan Kulesi", "desc": "Zindan artık sonu olmayan bir kule: Zindan Anahtarı ile giriş, her 10 seviyede Taş Golem, çekirdek ödülleri ve /dungeon top sıralaması", "href": "zindanlar/"},

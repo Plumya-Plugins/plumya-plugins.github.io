@@ -40,6 +40,8 @@ def _():
     b += sec("Genel", table(["Komut", "Ne yapar"], [
         ["`/menu`", "Ana paneli açar."],
         ["`/spawn`", "Spawn noktasına ışınlar."],
+        ["`/fly` · `/flymenu`", "Adalarda uçuş ve uçuş mağazası. Ayrıntı: [Uçuş](../ucus/)."],
+        ["`/yenilikler`", "Son güncellemeleri anlatan kitabı açar."],
         ["`/warp` · `/warps`", "Warp menüsünü açar. `/warp <ad>` ile doğrudan ışınlanırsın. Liste: [Menü ve Warplar](../menu-ve-warplar/)."],
         ["`/shop`", "Mağaza listesini açar."],
         ["`/sell` · `/sat`", "Satış menüsünü açar. Satmak istediğin eşyaları menüye koy ve menüyü kapat (Esc), eşyalar anlık piyasa fiyatından satılır. Ayrıntı: [Piyasa](../piyasa/)."],
@@ -122,6 +124,8 @@ def _():
         ["Oyuncu Ayarları", "Skor tablosu, özel mesajlar, ışınlanma istekleri", "[Komutlar](../komutlar/)"],
     ]))
     b += p("Ana panelin üstünde oyuncu bilgin görünür: adın, seviyen, ruh küpü, Kırmızı Shard ve Shard bakiyen.")
+    b += sec("Oyuncu ayarları", p("**Oyuncu Ayarları** menüsünün ikinci sayfasından hile inceleme bildirimlerini ve ışınlanma animasyonunu açıp kapatabilirsin."))
+    b += sec("Destek talepleri", p("[plumya.net/support](https://www.plumya.net/support) üzerinden açtığın talep cevaplandığında, oyundaysan sohbette bildirim alırsın. Site adın oyundaki adınla aynı olmalıdır."))
     b += sec("Warplar", table(["Warp", "Komut", "Ne var"], [
         ["Spawn", "`/warp spawn`", "Sunucunun merkezi."],
         ["Zindan", "`/dungeon`", "Zindan menüsü: anahtarla giriş, parti, sıralama. [Zindanlar](../zindanlar/)"],
