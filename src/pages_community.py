@@ -25,7 +25,60 @@ def _():
         ("Daha çok ilan", "Açık artırmada aynı anda 4, 6 ya da 8 ilan. [Açık Artırma](../acik-artirma-takas/)", None, "Ekonomi"),
         ("Ruh küpü hızlanması", "Yaratıklardan düşen ruh küpü 2 – 4 kat. [Ruh Küpü](../ruh-kupu/)", None, "Ekonomi"),
     ], cols=3))
+    b += callout("tip", "Liman rütbeleri", "Oynayarak kazanılan Bakır, Demir, Altın, Elmas ve Zümrüt kademeleri [Liman](../liman/) sayfasındadır.")
     b += callout("note", None, "Rütbe alımı için mağaza sitesine bak. Bu sayfa avantajları listeler, fiyat içermez.")
+    return b
+
+
+@page("liman", "Liman",
+      "Skyport: kendi limanında üret, sat, limanı büyüt ve liman rütbeleri kazan.")
+def _():
+    b = lead("Her oyuncunun kendi **limanı** vardır. Ham maddeyi işlersin, müşterilere **Akçe** karşılığı satarsın, limanı büyütürsün.")
+    b += sec("Gidiş ve dönüş", kv([
+        ("Gidiş", "Adandaki [ada gemisine](../ada/) sağ tıkla. `/liman` ışınlamaz; limandayken işletme menüsünü açar."),
+        ("Adaya dönüş", "Limandaki **Ada Kaptanı**."),
+        ("Ortak kasaba", "Limandaki **Kayıkçı** tekneyle götürür (liman seviyesi 2)."),
+    ]))
+    b += sec("Başlangıç", p("**Muhtar** ile konuş; eğitim seni buğday → un → ekmek → ilk satış → Kâhya adımlarından geçirir. Kâhya üretimi senin yerine yapar."))
+    b += sec("Üretim yolları", table(["Yol", "Açılış (liman seviyesi)", "İstasyonlar"], [
+        ["Ekmek", "1", "Değirmen Taşı → Taş Fırın"],
+        ["Balık", "2", "Tuzlama Kazanı → Füme Ocağı"],
+        ["Kereste", "3", "Hızar → Marangoz Tezgâhı"],
+        ["Demir", "4", "Madenci → Demirci"],
+    ]) + p("İstasyonlar 3 × 3 büyüklüğündedir ve üretim sırasında çalışırken görünür. Tıkla: menü. Çömelip tıkla: elle üretim."))
+    b += sec("Komutlar", table(["Komut", "Ne yapar"], [
+        ["`/liman`", "İşletme menüsü."], ["`/liman ambar`", "Depo."], ["`/liman kahya`", "Kâhya."],
+        ["`/liman proje`", "Liman geliştirme projesi."], ["`/liman siparis`", "Siparişler."],
+        ["`/liman sefer`", "Liman rütbesi ve Yeni Sefer."], ["`/liman kit`", "Haftalık liman kiti."],
+    ]))
+    b += sec("Yeni Sefer ve liman rütbeleri", p("Limanı **fulleyince** (liman seviyesi 4, tüccar seviyesi 10, bütün istasyonlar 5/5, ambar 8/8, Kâhya iş gücü 16) `/liman sefer` ile yeni sefere çıkabilirsin. Rütbe atlarsın; limanın sıfırdan başlar.") +
+             callout("warn", "Sıfırlanır", "Liman ve tüccar seviyesi, yükseltmeler, Kâhya, Akçe, ambar, süren işler ve siparişler silinir. Ada, envanter ve Shard etkilenmez.") +
+             table(["Rütbe", "Satış kazancı", "Zorluk", "Yeni ayrıcalık", "Bir kerelik ödül"], [
+                 ["Bakır I", "+%10", "x1,25", "/craft, Çiftçi parlaması", "2 AFK anahtarı"],
+                 ["Bakır II", "+%20", "x1,5", "/ec, Çiftçi görünümü", "1 Tomurcuk anahtarı"],
+                 ["Demir I", "+%30", "x1,8", "4 meslek, Çiftçi XP toplayıcı", "Demir coin yığını"],
+                 ["Demir II", "+%40", "x2,15", "6 minion", "2 Tomurcuk anahtarı"],
+                 ["Altın I", "+%50", "x2,55", "/feed, Çiftçi vergisi -%10", "Altın coin yığını"],
+                 ["Altın II", "+%60", "x3", "5 ev", "1 Çiçek anahtarı"],
+                 ["Elmas I", "+%70", "x3,5", "Çiftçi otomatik satış, 5 ilan", "Zümrüt coin yığını"],
+                 ["Elmas II", "+%80", "x4,1", "7 minion, 3 çiftçi", "2 Çiçek anahtarı"],
+                 ["Zümrüt I", "+%90", "x4,8", "/anvil, /hat, Çiftçi vergisi -%20", "Elmas coin yığını"],
+                 ["Zümrüt II", "+%100", "x5,6", "En yüksek rütbe", "1 Meyve anahtarı, özel dekor"],
+             ]) + p("Ayrıcalıklar birikir. Haftalık liman kiti rütbeyle birlikte büyür."))
+    return b
+
+
+@page("maden", "Maden",
+      "/maden: kazmanla cevher kaz, maden coini topla, kazmanı geliştir.")
+def _():
+    b = lead("`/maden` ile madene gidersin. İlk kazmanı **Madenci Ustası** verir. Madende normal kazma ve el işe yaramaz.")
+    b += kv([
+        ("Cevherler", "Kömür, demir, altın, elmas, zümrüt. Kazılan cevher 20–40 saniyede yenilenir."),
+        ("Coin", "Her cevher kendi maden coinini düşürür."),
+        ("Seviye kilidi", "Kazma seviyesi 1 kömür, 2 demir, 3 altın, 4 elmas, 5 zümrüt açar."),
+        ("Geliştirme", "**Çömelip sağ tık**: hız, bereket, çifte cevher, hazine."),
+        ("Market", "Madendeki satıcıdan Usta Kazması, XP, Shard, Ruh Küpü ve anahtarlar alınır. Fiyatlar deste (16 coin) üzerindendir."),
+    ])
     return b
 
 
@@ -111,6 +164,10 @@ def _():
             ["Rastgele Büyü Kitabı", "10 Zümrüt Coin", "—"], ["İnek Spawner", "20 Zümrüt Coin", "1"], ["Tomurcuk PlumKasa Anahtarı", "10 Elmas Coin", "2"],
             ["Farmer Minion", "24 Elmas Coin", "1"], ["Çiçek PlumKasa Anahtarı", "30 Elmas Coin", "1"], ["Meyve PlumKasa Anahtarı", "64 Elmas Coin", "1"],
         ]), anchor="farm-marketi")
+    b += sec("Farm çapaları", p("Verimli Çapa ve Çiftçi Çapası **yalnız çiftlik bölgesinde** çalışır ve kullandıkça gelişir. **Çömelip sağ tıklayınca** geliştirme menüsü açılır.") + kv([
+        ("Seviye", "Hasat sayısı ve farm coiniyle yükselir (en çok 5)."),
+        ("Geliştirmeler", "Alan, Bereket, Çifte hasat ve Hazine (AFK anahtarı bulma şansı)."),
+    ]), anchor="capalar")
     b += callout("note", None, "Farm coinleri ayrı bir birimdir; Shard, Kırmızı Shard, Ay Jetonu ya da ruh küpü ile karıştırma. [Para Birimleri](../para-birimleri/)")
     return b
 

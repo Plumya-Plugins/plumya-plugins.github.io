@@ -16,13 +16,17 @@ def _():
     b = lead("Her oyuncunun kendi adası vardır. Adanı `/is` komutuyla yönetirsin. Takma adlar: `/island`, `/islands`.")
     b += sec("Ada kurma", p("Sunucuda tek tip ada vardır: **Normal Ada**, ağaçlı sade bir ada ve altında kazacak bir alan. `/is create` yazınca ada kurma menüsü açılır; **Normal Ada**'ya tıklayınca adan hazırlanır.") +
              p("Her ada kendine ait ayrı bir dünyada durur. Adana ilk ışınlandığında dünya yüklendiği için çok kısa bir bekleme olabilir. Adanın sınırı ekranda renkli bir **dünya sınırı** olarak görünür; `/is toggle border` ile açıp kapatabilirsin."))
+    b += sec("Ada kurulurken", p("Yeni ada kurduğunda bloklar gözünün önünde uçarak yerine oturur. Beklemek istemezsen **eğilerek** geçebilirsin."))
+    b += sec("Ada gemisi", p("Adanın boş bir yerine küçük bir iskele ve **gemi** kurulur; kuruluşu bir kez izlersin. Yeni oyuncularda bu, rehber bitince (ya da atlanınca) olur. Gemiye **sağ tıklayınca** [limanına](../liman/) yelken açarsın.") +
+             kv([("Köprü", "Gemiye giden yolu kendin yaparsın."), ("İskele", "İskelenin blokları kırılabilir; gemi kırılamaz."),
+                 ("Yer yoksa", "Aynı yükseklikte yaklaşık **13 × 25** blokluk boşluk açman yeterli.")]))
     b += sec("Sınırlar", kv([
         ("Üye sınırı", "Başlangıçta **4** kişi. [Yükseltmelerle](../ada-yukseltmeleri/) 8, 16 ve 32 olur."),
         ("Warp sayısı", "**3** ada warpı."),
         ("Ortak çalışan (coop)", "**8** kişi."),
         ("Huni (hopper) sınırı", "**8** adet. Yükseltmeyle 64'e çıkar."),
         ("Vagon sınırı", "**4** adet. Yükseltmeyle 32'ye çıkar."),
-        ("En büyük ada boyutu", "**200** blok."),
+        ("Ada sınırı", "Başlangıçta **100 × 100**; [yükseltmelerle](../ada-yukseltmeleri/) **300 × 300**'e kadar."),
     ]))
     b += sec("Sık kullanılan komutlar", table(["Komut", "Ne yapar"], [
         ["`/is create`", "Ada kurma menüsünü açar."],
@@ -53,9 +57,9 @@ def _():
 def _():
     b = lead("`/is upgrade` menüsünden yükseltmeleri **Shard** ile alırsın. Her yükseltme 4 seviyedir; tabloda bir seviyenin altında yazan fiyat, bir **sonraki** seviyeye geçmenin bedelidir.")
     b += sec("Sınır büyüklüğü", table(["Geçiş", "Yeni ada sınırı", "Fiyat"], [
-        ["Seviye 1 → 2", "100 × 100 blok", "30.000"],
-        ["Seviye 2 → 3", "150 × 150 blok", "80.000"],
-        ["Seviye 3 → 4", "250 × 250 blok", "150.000"],
+        ["Seviye 1 → 2", "150 × 150 blok", "30.000"],
+        ["Seviye 2 → 3", "200 × 200 blok", "80.000"],
+        ["Seviye 3 → 4", "300 × 300 blok", "150.000"],
     ], num=(2,)))
     b += sec("Üye sınırı", table(["Geçiş", "Üye sayısı", "Fiyat"], [
         ["Başlangıç", "4", "—"],
