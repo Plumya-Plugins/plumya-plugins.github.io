@@ -1,25 +1,12 @@
 /* Plumya Skyblock Wiki — tema, arama, menü, komut kopyalama, içindekiler */
 (function () {
   "use strict";
-  var root = document.documentElement;
   var base = document.body.getAttribute("data-root") || "";
 
-  function store(get, key, val) {
-    try { return get ? localStorage.getItem(key) : localStorage.setItem(key, val); } catch (e) { return null; }
-  }
-
-  /* —— Mobil menü —— */
-  var menuBtn = document.getElementById("menu-btn");
-  var scrim = document.querySelector(".scrim");
-  function setNav(open) {
-    document.body.classList.toggle("nav-open", open);
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  if (menuBtn) menuBtn.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
-  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setNav(false); closeResults(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeResults();
+  });
   var current = document.querySelector('.sidenav a[aria-current="page"]');
-  if (current && current.scrollIntoView) { try { current.scrollIntoView({ block: "center" }); } catch (e) {} }
 
   /* —— Komut kopyalama —— */
   document.addEventListener("click", function (e) {
@@ -48,7 +35,13 @@
       index = d; cb();
     }).catch(function () { loading = false; });
   }
-  function closeResults() { if (box) { box.hidden = true; active = -1; } if (input) input.setAttribute("aria-expanded", "false"); }
+  function closeResults() {
+    if (box) { box.hidden = true; active = -1; }
+    if (input) {
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+  }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function snippet(text, terms) {
@@ -96,6 +89,7 @@
       }).join("");
     }
     box.hidden = false; active = -1;
+    input.removeAttribute("aria-activedescendant");
     input.setAttribute("aria-expanded", "true");
   }
 
@@ -103,11 +97,14 @@
     input.addEventListener("input", function () { load(function () { render(input.value); }); });
     input.addEventListener("focus", function () { load(function () { if (input.value) render(input.value); }); });
     input.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
       var links = box.querySelectorAll("a");
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         if (!links.length) return;
         e.preventDefault();
-        active = (active + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+        var step = e.key === "ArrowDown" ? 1 : -1;
+        active = active === -1 ? (step === 1 ? 0 : links.length - 1) : (active + step + links.length) % links.length;
+        input.setAttribute("aria-activedescendant", links[active].id);
         links.forEach(function (l, i) { l.setAttribute("aria-selected", i === active ? "true" : "false"); });
         links[active].scrollIntoView({ block: "nearest" });
       } else if (e.key === "Enter") {
@@ -140,16 +137,12 @@
     heads.forEach(function (h) { io.observe(h); });
   }
 
-  /* —— Plumya Wiki: el kitabı yan menüsü —— */
+  /* —— Katlanabilir wiki bölümleri —— */
   var side = document.querySelector(".sidenav");
-  if (side && !side.querySelector(".book-side-brand")) {
-    var mark = document.createElement("div");
-    mark.className = "book-side-brand";
-    mark.innerHTML = '<a href="' + base + '"><img src="' + base + 'assets/logo-64.png" alt="" width="57" height="57"><strong>Plumya</strong><span>Network</span></a><b>Skyblock Wiki</b>';
-    side.insertBefore(mark, side.firstChild);
+  if (side) {
     var icons = { "Başlangıç": "▣", "Ada": "▦", "Gelişim": "⚒", "Ekonomi": "◆",
       "Zindan & Ekipman": "⚔", "Etkinlikler": "▤", "Topluluk": "♧" };
-    side.querySelectorAll(".nav-group").forEach(function (group) {
+    side.querySelectorAll(".nav-group").forEach(function (group, index) {
       var h = group.querySelector("h2");
       var links = group.querySelector("ul");
       if (!h || !links) return;
@@ -157,6 +150,8 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "book-nav-toggle";
+      links.id = "wiki-nav-section-" + index;
+      button.setAttribute("aria-controls", links.id);
       button.innerHTML = '<span aria-hidden="true">' + (icons[label] || "✦") + '</span>' + label + '<i aria-hidden="true">⌄</i>';
       button.setAttribute("aria-expanded", links.querySelector('[aria-current="page"]') ? "true" : "false");
       links.hidden = button.getAttribute("aria-expanded") !== "true";
@@ -168,5 +163,9 @@
         links.hidden = expanded;
       });
     });
+    if (current) {
+      var center = current.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 2;
+      if (center > 0) side.scrollTop += center;
+    }
   }
 })();

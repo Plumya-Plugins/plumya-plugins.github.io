@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plumya Skyblock Wiki</title>
 <meta name="description" content="Plumya Skyblock rehberi: ada sistemi, gelişim, ekonomi, zindanlar, etkinlikler ve komutlar.">
-<meta name="theme-color" content="#201618">
+<meta name="theme-color" content="#151721">
 <meta property="og:title" content="Plumya Skyblock Wiki">
 <meta property="og:description" content="Plumya Skyblock rehberi: ada sistemi, gelişim, ekonomi, zindanlar, etkinlikler ve komutlar.">
 <meta property="og:type" content="website">
@@ -14,41 +14,59 @@
 <link rel="icon" type="image/png" href="assets/logo-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Paytone+One&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0e23d82b08">
 </head>
 <body data-root="">
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sidenav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="./"><img src="assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">Plumya Skyblock<small>Wiki</small></span></a>
+  <a class="brand" aria-label="Plumya Skyblock Wiki ana sayfası" href="./"><img src="assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">Plumya Skyblock<small>Wiki</small></span></a>
   <div class="topbar-space"></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Wiki'de ara…" autocomplete="off" aria-label="Wiki'de ara" aria-expanded="false" aria-controls="results">
+    <input id="q" type="search" placeholder="Wiki'de ara…" autocomplete="off" aria-label="Wiki'de ara" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="results">
     <kbd aria-hidden="true">/</kbd>
     <div class="results" id="results" role="listbox" hidden></div>
   </div>
+  <a class="topbar-site" href="https://www.plumya.net/">Plumya.net <span aria-hidden="true">↗</span></a>
 </header>
 <div class="shell">
 <nav class="sidenav" id="sidenav" aria-label="Wiki menüsü"><div class="nav-group"><ul><li><a href="./" aria-current=page>Anasayfa</a></li></ul></div><div class="nav-group"><h2>Başlangıç</h2><ul><li><a href="baslangic/">Yeni Başlayanlar Rehberi</a></li><li><a href="giris-kayit/">Giriş ve Kayıt</a></li><li><a href="kurallar/">Kurallar ve Hile Koruması</a></li><li><a href="komutlar/">Komut Listesi</a></li><li><a href="menu-ve-warplar/">Menü ve Warplar</a></li><li><a href="afk/">AFK Sistemi</a></li><li><a href="sss/">Sıkça Sorulan Sorular</a></li></ul></div><div class="nav-group"><h2>Ada</h2><ul><li><a href="ada/">Ada Sistemi</a></li><li><a href="ucus/">Uçuş</a></li><li><a href="liman/">Liman</a></li><li><a href="ada-yukseltmeleri/">Ada Yükseltmeleri</a></li><li><a href="cevher-ureteci/">Cevher Üreteci</a></li><li><a href="ada-reklamlari/">Ada Reklamları</a></li><li><a href="ciftci/">Çiftçi</a></li><li><a href="skyblock-pass/">Skyblock Pass</a></li></ul></div><div class="nav-group"><h2>Gelişim</h2><ul><li><a href="gunluk-gorevler/">Günlük Görevler</a></li><li><a href="meslekler/">Meslekler</a></li><li><a href="beceriler/">Beceriler</a></li><li><a href="madencilik-sansi/">Madencilik Şansı</a></li><li><a href="maden/">Maden</a></li></ul></div><div class="nav-group"><h2>Ekonomi</h2><ul><li><a href="para-birimleri/">Para Birimleri</a></li><li><a href="ruh-kupu/">Ruh Küpü</a></li><li><a href="magazalar/">Mağazalar</a></li><li><a href="piyasa/">Piyasa ve Dinamik Fiyatlar</a></li><li><a href="acik-artirma-takas/">Açık Artırma ve Takas</a></li></ul></div><div class="nav-group"><h2>Zindan &amp; Ekipman</h2><ul><li><a href="zindanlar/">Zindanlar</a></li><li><a href="demirci/">Demirci</a></li><li><a href="ozel-esyalar/">Özel Eşyalar</a></li><li><a href="buyuler/">Büyüler</a></li><li><a href="kasalar/">Kasalar ve Anahtarlar</a></li><li><a href="kitler/">Kitler</a></li></ul></div><div class="nav-group"><h2>Etkinlikler</h2><ul><li><a href="etkinlik-takvimi/">Etkinlik Takvimi</a></li><li><a href="meteor/">Meteor Yağmuru</a></li><li><a href="ejderha/">Ejderha Etkinliği</a></li><li><a href="piyango/">Haftalık Piyango</a></li><li><a href="mezat/">Kapalı Kutu Mezatı</a></li><li><a href="altin-tavsan/">Altın Tavşan Avı</a></li><li><a href="para-agaci/">Para Ağacı</a></li><li><a href="kayrak-tasi/">Kayrak Taşı</a></li></ul></div><div class="nav-group"><h2>Topluluk</h2><ul><li><a href="rutbeler/">Rütbeler</a></li><li><a href="lonca/">Lonca</a></li><li><a href="parti/">Parti</a></li><li><a href="rapor/">Rapor Sistemi</a></li><li><a href="minionlar-spawnerlar/">Minionlar ve Spawnerlar</a></li><li><a href="cift-bolgesi/">Çiftlik Bölgesi</a></li></ul></div></nav>
-<div class="scrim"></div>
-<div><main id="main"><div class="plum-book">
-<nav class="book-toplinks" aria-label="Wiki konu başlıkları"><a class="active" href="baslangic/">▣ Rehber</a><a href="ada/">⚙ Sistemler</a><a href="para-birimleri/">▤ Ekonomi</a><a href="zindanlar/">⚔ Zindanlar</a><a href="meteor/">▦ Etkinlikler</a><a href="rutbeler/">♧ Topluluk</a></nav>
-<div class="book-grid">
-<div class="book-center">
-<section class="book-hero" aria-labelledby="plum-book-title"><div class="book-hero-art" role="img" aria-label="Gökyüzünde pembe ağaçlı Minecraft Skyblock adası"></div><div class="book-welcome"><span class="book-eyebrow">PLUMYA SKYBLOCK WIKI</span><h1 id="plum-book-title">Plumya Wiki'ye<br><em>Hoş Geldin!</em></h1><p>Plumya Skyblock hakkında ihtiyacın olan tüm bilgilere buradan ulaşabilirsin. Sistemler, rehberler, komutlar ve daha fazlası…</p><a class="book-main-cta" href="baslangic/">Başlangıç Rehberi <span>➜</span></a><span class="book-seal" aria-hidden="true">✦</span></div><span class="book-hero-banner">PLUMYA · SKYBLOCK</span></section>
-<section class="book-section" aria-labelledby="book-quick-title"><h2 id="book-quick-title"><span aria-hidden="true">✒</span> Hızlı Erişim</h2><div class="book-cards"><a class="book-card" href="ada/"><span class="book-card-image" style="background-image:url('assets/plumya-ada-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 0%" aria-hidden="true"></span><span class="book-card-paper"><strong>Ada Sistemi</strong><small>Adanı kur, geliştir ve büyüt.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="gunluk-gorevler/"><span class="book-card-image" style="background-image:url('assets/plumya-gelisim-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 0%" aria-hidden="true"></span><span class="book-card-paper"><strong>Gelişim</strong><small>Seviye atla, yeni özellikler aç.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="para-birimleri/"><span class="book-card-image" style="background-image:url('assets/plumya-ekonomi-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Ekonomi</strong><small>Ticaret yap, Shard kazan.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="zindanlar/"><span class="book-card-image" style="background-image:url('assets/plumya-zindan-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Zindanlar</strong><small>Ekipmanını hazırla, keşfe çık.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="meteor/"><span class="book-card-image" style="background-image:url('assets/plumya-etkinlik-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Etkinlikler</strong><small>Meteor ve ejderhayı takip et.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a></div></section>
-<section class="book-section book-path" aria-labelledby="book-path-title"><h2 id="book-path-title"><span aria-hidden="true">⚑</span> Oyuncu Yolculuğu</h2><p>Skyblock'ta adım adım ilerle.</p><ol class="book-path-steps"><li><a href="baslangic/"><span class="path-thumb" style="background-image:url('assets/plumya-ada-hd.webp'),url('assets/plumya-hero.webp');background-size:cover,cover;background-position:center,center"></span><span class="path-label"><b>01</b>Adanı Kur</span></a></li><li><a href="cevher-ureteci/"><span class="path-thumb" style="background-image:url('assets/plumya-kaynak-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 100%"></span><span class="path-label"><b>02</b>Kaynak Topla</span></a></li><li><a href="ada-yukseltmeleri/"><span class="path-thumb" style="background-image:url('assets/plumya-yukseltme-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 100%"></span><span class="path-label"><b>03</b>Geliştir</span></a></li><li><a href="magazalar/"><span class="path-thumb" style="background-image:url('assets/plumya-ticaret-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 100%"></span><span class="path-label"><b>04</b>Ticaret Yap</span></a></li><li><a href="zindanlar/"><span class="path-thumb" style="background-image:url('assets/plumya-zindan-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 50%"></span><span class="path-label"><b>05</b>Zindanlara Gir</span></a></li></ol></section>
-</div>
-<aside class="book-side" aria-label="Hızlı bilgiler">
-<section class="book-parchment book-server"><h2>Sunucu Bilgileri</h2><div class="book-server-status"><span>✦ Skyblock Wiki</span><strong>Rehber Açık</strong></div><dl><div><dt>Sürüm</dt><dd>Minecraft 1.21.4 - 26.3</dd></div><div><dt>Son güncelleme</dt><dd>5 Aralık 2026</dd></div><div><dt>Mağaza</dt><dd><a href="https://plumya.net" rel="noopener">plumya.net</a></dd></div></dl><a href="baslangic/">İlk kez mi oynuyorsun? ➜</a></section>
-<section class="book-parchment book-commands"><h2>⚒ Sık Kullanılan Komutlar</h2><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/is create</code><span>Ada oluştur.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/menu</code><span>Ana menüyü aç.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/kits</code><span>Kitlerini gör.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/forge</code><span>Demirciye git.</span></div><a href="komutlar/">Tüm Komutları Gör ➜</a></section>
-<section class="book-parchment book-updates"><h2>✦ Son Değişiklikler</h2><a href="ucus/"><b>Uçuş Sistemi</b><small>5 Aralık 2026 · /fly ile adalarda uçuş; süre mağazası, hız ve efektler</small></a><a href="rapor/"><b>Hile İncelemesi ve Ağaç Kesme</b><small>5 Aralık 2026 · Tekrar izleyip oy ver; ağacı dibinden baltayla devir</small></a><a href="giris-kayit/"><b>Yeni Sürüm Desteği</b><small>5 Aralık 2026 · Sunucuya artık Java 1.21.4 - 26.3 arası sürümlerle girilebiliyor</small></a><a href="zindanlar/"><b>Yeni Zindanlar ve Dev Patronlar</b><small>5 Aralık 2026 · Üç zindanın katları baştan yapıldı; Buz Ejderhası, Kadim Hidra ve Cehennem Ejderi geldi; üst katlara yürüyerek devam edilir</small></a><a href="liman/"><b>Liman ve Ada Gemisi</b><small>5 Aralık 2026 · Adandaki gemiyle kendi limanına yelken aç; liman rütbeleri, 3x3 çalışan istasyonlar, yeni ada kuruluş gösterisi</small></a></section>
+<div><main id="main"><div class="wiki-home">
+<section class="wiki-hero" aria-labelledby="wiki-title">
+  <img class="wiki-hero-scene" src="assets/wiki-spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="wiki-hero-copy">
+    <h1 id="wiki-title"><img src="assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>Skyblock Wiki</span></h1>
+    <p>Ada sistemi, ekonomi, zindanlar ve oyun içi komutlar için Plumya rehberi.</p>
+    <div class="wiki-hero-actions">
+      <a class="btn primary" href="baslangic/">Başlangıç rehberi <span aria-hidden="true">→</span></a>
+      <a class="btn secondary" href="komutlar/">Komutları gör</a>
+    </div>
+  </div>
+</section>
+<section class="wiki-features" aria-label="Skyblock rehberleri"><article class="wiki-feature"><img src="assets/wiki-island.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Adanı geliştir</h2><p>Kendi adanı kur, üyelerini yönet ve yeni yükseltmelerin kilidini aç.</p><a href="ada/" aria-label="Adanı geliştir rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article><article class="wiki-feature"><img src="assets/wiki-farm.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Ekonomiyi keşfet</h2><p>Bahçende ekin yetiştir, kaynaklarını değerlendir ve Plumya’nın para birimlerini öğren.</p><a href="para-birimleri/" aria-label="Ekonomiyi keşfet rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article><article class="wiki-feature"><img src="assets/wiki-dungeon.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Zindanlara in</h2><p>Ekipmanını hazırla, zindan katlarını geç ve boss savaşlarına katıl.</p><a href="zindanlar/" aria-label="Zindanlara in rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article></section>
+<section class="wiki-journey" aria-labelledby="wiki-journey">
+  <h2 id="wiki-journey">Oyuncu yolculuğu</h2>
+  <ul><li><a href="baslangic/">Adanı kur <span aria-hidden="true">→</span></a></li><li><a href="cevher-ureteci/">Kaynak topla <span aria-hidden="true">→</span></a></li><li><a href="ada-yukseltmeleri/">Adanı yükselt <span aria-hidden="true">→</span></a></li><li><a href="magazalar/">Ticaret yap <span aria-hidden="true">→</span></a></li><li><a href="zindanlar/">Zindanlara gir <span aria-hidden="true">→</span></a></li><li><a href="gunluk-gorevler/">Günlük görevler <span aria-hidden="true">→</span></a></li><li><a href="meteor/">Etkinlikler <span aria-hidden="true">→</span></a></li></ul>
+</section>
+<aside class="wiki-home-aside" aria-label="Hızlı bilgiler">
+  <section class="wiki-panel">
+    <h2>Sunucu bilgileri</h2>
+    <dl><div><dt>Sürüm</dt><dd>Minecraft 1.21.4 - 26.3</dd></div>
+    <div><dt>Son güncelleme</dt><dd>5 Aralık 2026</dd></div><div><dt>Mağaza</dt><dd><a href="https://plumya.net">plumya.net</a></dd></div></dl>
+  </section>
+  <section class="wiki-panel">
+    <h2>Sık kullanılan komutlar</h2>
+    <ul class="wiki-commands"><li><code class="cmd" title="Kopyalamak için tıkla">/is create</code><span>Ada oluştur.</span></li><li><code class="cmd" title="Kopyalamak için tıkla">/menu</code><span>Ana menüyü aç.</span></li><li><code class="cmd" title="Kopyalamak için tıkla">/kits</code><span>Kitlerini gör.</span></li><li><code class="cmd" title="Kopyalamak için tıkla">/forge</code><span>Demirciye git.</span></li></ul>
+    <a href="komutlar/">Tüm komutlar <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wiki-panel">
+    <h2>Son değişiklikler</h2>
+    <ul class="wiki-updates"><li><a href="ucus/">Uçuş Sistemi</a><small>5 Aralık 2026 · /fly ile adalarda uçuş; süre mağazası, hız ve efektler</small></li><li><a href="rapor/">Hile İncelemesi ve Ağaç Kesme</a><small>5 Aralık 2026 · Tekrar izleyip oy ver; ağacı dibinden baltayla devir</small></li><li><a href="giris-kayit/">Yeni Sürüm Desteği</a><small>5 Aralık 2026 · Sunucuya artık Java 1.21.4 - 26.3 arası sürümlerle girilebiliyor</small></li><li><a href="zindanlar/">Yeni Zindanlar ve Dev Patronlar</a><small>5 Aralık 2026 · Üç zindanın katları baştan yapıldı; Buz Ejderhası, Kadim Hidra ve Cehennem Ejderi geldi; üst katlara yürüyerek devam edilir</small></li><li><a href="liman/">Liman ve Ada Gemisi</a><small>5 Aralık 2026 · Adandaki gemiyle kendi limanına yelken aç; liman rütbeleri, 3x3 çalışan istasyonlar, yeni ada kuruluş gösterisi</small></li></ul>
+  </section>
 </aside>
-</div>
 </div></main><footer class="foot"><span>Plumya Skyblock Wiki · <a href="https://plumya.net" rel="noopener">plumya.net</a></span><span>Minecraft 1.21.4 - 26.3 · Son güncelleme: 5 Aralık 2026</span></footer>
 </div></div>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=8585dde019" defer></script>
 </body>
 </html>

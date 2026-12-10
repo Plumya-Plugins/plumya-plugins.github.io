@@ -1,30 +1,82 @@
-"""Plumya Skyblock Wiki — illustrated, reference-matched homepage."""
+"""Plumya Skyblock Wiki homepage."""
 from lib import esc
+from changelog import CHANGELOG
 
 DESC = "Plumya Skyblock rehberi: ada sistemi, gelişim, ekonomi, zindanlar, etkinlikler ve komutlar."
 
-def changes_html():
-    from changelog import CHANGELOG
-    items = "".join(
-        f'<a href="{esc(c["href"])}"><b>{esc(c["title"])}</b><small>{esc(c["date"])} · {esc(c["desc"])}</small></a>'
-        for c in CHANGELOG[:5])
-    return f'<section class="book-parchment book-updates"><h2>✦ Son Değişiklikler</h2>{items}</section>'
+GUIDES = [
+    ("ada", "Adanı geliştir", "Kendi adanı kur, üyelerini yönet ve yeni yükseltmelerin kilidini aç.", "wiki-island.webp"),
+    ("para-birimleri", "Ekonomiyi keşfet", "Bahçende ekin yetiştir, kaynaklarını değerlendir ve Plumya’nın para birimlerini öğren.", "wiki-farm.webp"),
+    ("zindanlar", "Zindanlara in", "Ekipmanını hazırla, zindan katlarını geç ve boss savaşlarına katıl.", "wiki-dungeon.webp"),
+]
+
+JOURNEY = [
+    ("baslangic", "Adanı kur"),
+    ("cevher-ureteci", "Kaynak topla"),
+    ("ada-yukseltmeleri", "Adanı yükselt"),
+    ("magazalar", "Ticaret yap"),
+    ("zindanlar", "Zindanlara gir"),
+    ("gunluk-gorevler", "Günlük görevler"),
+    ("meteor", "Etkinlikler"),
+]
+
+COMMANDS = [
+    ("/is create", "Ada oluştur."),
+    ("/menu", "Ana menüyü aç."),
+    ("/kits", "Kitlerini gör."),
+    ("/forge", "Demirciye git."),
+]
 
 
-def render(pages, nav, S):
-    store = (f'<div><dt>Mağaza</dt><dd><a href="{esc(S.STORE_URL)}" rel="noopener">{esc(S.STORE_LABEL)}</a></dd></div>' if S.STORE_URL else '')
-    return '''<div class="plum-book">
-<nav class="book-toplinks" aria-label="Wiki konu başlıkları"><a class="active" href="baslangic/">▣ Rehber</a><a href="ada/">⚙ Sistemler</a><a href="para-birimleri/">▤ Ekonomi</a><a href="zindanlar/">⚔ Zindanlar</a><a href="meteor/">▦ Etkinlikler</a><a href="rutbeler/">♧ Topluluk</a></nav>
-<div class="book-grid">
-<div class="book-center">
-<section class="book-hero" aria-labelledby="plum-book-title"><div class="book-hero-art" role="img" aria-label="Gökyüzünde pembe ağaçlı Minecraft Skyblock adası"></div><div class="book-welcome"><span class="book-eyebrow">PLUMYA SKYBLOCK WIKI</span><h1 id="plum-book-title">Plumya Wiki'ye<br><em>Hoş Geldin!</em></h1><p>Plumya Skyblock hakkında ihtiyacın olan tüm bilgilere buradan ulaşabilirsin. Sistemler, rehberler, komutlar ve daha fazlası…</p><a class="book-main-cta" href="baslangic/">Başlangıç Rehberi <span>➜</span></a><span class="book-seal" aria-hidden="true">✦</span></div><span class="book-hero-banner">PLUMYA · SKYBLOCK</span></section>
-<section class="book-section" aria-labelledby="book-quick-title"><h2 id="book-quick-title"><span aria-hidden="true">✒</span> Hızlı Erişim</h2><div class="book-cards"><a class="book-card" href="ada/"><span class="book-card-image" style="background-image:url('assets/plumya-ada-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 0%" aria-hidden="true"></span><span class="book-card-paper"><strong>Ada Sistemi</strong><small>Adanı kur, geliştir ve büyüt.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="gunluk-gorevler/"><span class="book-card-image" style="background-image:url('assets/plumya-gelisim-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 0%" aria-hidden="true"></span><span class="book-card-paper"><strong>Gelişim</strong><small>Seviye atla, yeni özellikler aç.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="para-birimleri/"><span class="book-card-image" style="background-image:url('assets/plumya-ekonomi-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Ekonomi</strong><small>Ticaret yap, Shard kazan.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="zindanlar/"><span class="book-card-image" style="background-image:url('assets/plumya-zindan-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Zindanlar</strong><small>Ekipmanını hazırla, keşfe çık.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a><a class="book-card" href="meteor/"><span class="book-card-image" style="background-image:url('assets/plumya-etkinlik-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 50%" aria-hidden="true"></span><span class="book-card-paper"><strong>Etkinlikler</strong><small>Meteor ve ejderhayı takip et.</small><span class="book-card-arrow" aria-hidden="true">➜</span></span></a></div></section>
-<section class="book-section book-path" aria-labelledby="book-path-title"><h2 id="book-path-title"><span aria-hidden="true">⚑</span> Oyuncu Yolculuğu</h2><p>Skyblock'ta adım adım ilerle.</p><ol class="book-path-steps"><li><a href="baslangic/"><span class="path-thumb" style="background-image:url('assets/plumya-ada-hd.webp'),url('assets/plumya-hero.webp');background-size:cover,cover;background-position:center,center"></span><span class="path-label"><b>01</b>Adanı Kur</span></a></li><li><a href="cevher-ureteci/"><span class="path-thumb" style="background-image:url('assets/plumya-kaynak-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,0% 100%"></span><span class="path-label"><b>02</b>Kaynak Topla</span></a></li><li><a href="ada-yukseltmeleri/"><span class="path-thumb" style="background-image:url('assets/plumya-yukseltme-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,100% 100%"></span><span class="path-label"><b>03</b>Geliştir</span></a></li><li><a href="magazalar/"><span class="path-thumb" style="background-image:url('assets/plumya-ticaret-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 100%"></span><span class="path-label"><b>04</b>Ticaret Yap</span></a></li><li><a href="zindanlar/"><span class="path-thumb" style="background-image:url('assets/plumya-zindan-hd.webp'),url('assets/plumya-scenes.webp');background-size:cover,300% 300%;background-position:center,50% 50%"></span><span class="path-label"><b>05</b>Zindanlara Gir</span></a></li></ol></section>
-</div>
-<aside class="book-side" aria-label="Hızlı bilgiler">
-<section class="book-parchment book-server"><h2>Sunucu Bilgileri</h2><div class="book-server-status"><span>✦ Skyblock Wiki</span><strong>Rehber Açık</strong></div><dl><div><dt>Sürüm</dt><dd>__VERSION__</dd></div><div><dt>Son güncelleme</dt><dd>__UPDATED__</dd></div>__STORE__</dl><a href="baslangic/">İlk kez mi oynuyorsun? ➜</a></section>
-<section class="book-parchment book-commands"><h2>⚒ Sık Kullanılan Komutlar</h2><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/is create</code><span>Ada oluştur.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/menu</code><span>Ana menüyü aç.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/kits</code><span>Kitlerini gör.</span></div><div class="book-command"><code class="cmd" title="Kopyalamak için tıkla">/forge</code><span>Demirciye git.</span></div><a href="komutlar/">Tüm Komutları Gör ➜</a></section>
-__CHANGES__
+def render(settings):
+    store = (f'<div><dt>Mağaza</dt><dd><a href="{esc(settings.STORE_URL)}">{esc(settings.STORE_LABEL)}</a></dd></div>'
+             if settings.STORE_URL else "")
+    guides = "".join(
+        f'<article class="wiki-feature"><img src="assets/{image}" alt="" width="1600" height="900" loading="lazy">'
+        f'<div><h2>{title}</h2><p>{desc}</p><a href="{slug}/" aria-label="{title} rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article>'
+        for slug, title, desc, image in GUIDES
+    )
+    journey = "".join(f'<li><a href="{slug}/">{title} <span aria-hidden="true">→</span></a></li>' for slug, title in JOURNEY)
+    commands = "".join(
+        f'<li><code class="cmd" title="Kopyalamak için tıkla">{command}</code><span>{desc}</span></li>'
+        for command, desc in COMMANDS
+    )
+    updates = "".join(
+        f'<li><a href="{esc(item["href"])}">{esc(item["title"])}</a>'
+        f'<small>{esc(item["date"])} · {esc(item["desc"])}</small></li>'
+        for item in CHANGELOG[:5]
+    )
+    return f'''<div class="wiki-home">
+<section class="wiki-hero" aria-labelledby="wiki-title">
+  <img class="wiki-hero-scene" src="assets/wiki-spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="wiki-hero-copy">
+    <h1 id="wiki-title"><img src="assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>Skyblock Wiki</span></h1>
+    <p>Ada sistemi, ekonomi, zindanlar ve oyun içi komutlar için Plumya rehberi.</p>
+    <div class="wiki-hero-actions">
+      <a class="btn primary" href="baslangic/">Başlangıç rehberi <span aria-hidden="true">→</span></a>
+      <a class="btn secondary" href="komutlar/">Komutları gör</a>
+    </div>
+  </div>
+</section>
+<section class="wiki-features" aria-label="Skyblock rehberleri">{guides}</section>
+<section class="wiki-journey" aria-labelledby="wiki-journey">
+  <h2 id="wiki-journey">Oyuncu yolculuğu</h2>
+  <ul>{journey}</ul>
+</section>
+<aside class="wiki-home-aside" aria-label="Hızlı bilgiler">
+  <section class="wiki-panel">
+    <h2>Sunucu bilgileri</h2>
+    <dl><div><dt>Sürüm</dt><dd>{esc(settings.SERVER_VERSION)}</dd></div>
+    <div><dt>Son güncelleme</dt><dd>{esc(settings.LAST_UPDATE)}</dd></div>{store}</dl>
+  </section>
+  <section class="wiki-panel">
+    <h2>Sık kullanılan komutlar</h2>
+    <ul class="wiki-commands">{commands}</ul>
+    <a href="komutlar/">Tüm komutlar <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wiki-panel">
+    <h2>Son değişiklikler</h2>
+    <ul class="wiki-updates">{updates}</ul>
+  </section>
 </aside>
-</div>
-</div>'''.replace('__CHANGES__', changes_html()).replace('__VERSION__', esc(S.SERVER_VERSION)).replace('__UPDATED__', esc(S.LAST_UPDATE)).replace('__STORE__', store)
+</div>'''

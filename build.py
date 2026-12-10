@@ -8,12 +8,14 @@ Bağımlılık: yok (sadece Python 3.8+). Çıktı depo kökünde oluşur; GitHu
 Sıralama: src/nav.py
 Ayarlar:  src/config.py
 """
+import hashlib
 import importlib
 import json
 import os
 import re
 import shutil
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -23,10 +25,12 @@ import config as S  # noqa: E402
 from lib import esc, slugify  # noqa: E402
 from nav import NAV  # noqa: E402
 
+STYLE_REVISION = hashlib.sha256(Path(ROOT, "assets", "style.css").read_bytes()).hexdigest()[:10]
+SCRIPT_REVISION = hashlib.sha256(Path(ROOT, "assets", "app.js").read_bytes()).hexdigest()[:10]
+
 PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community"]
 
 ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
 
 def load_pages():
@@ -64,7 +68,7 @@ def head(title, desc, prefix, canonical, absolute=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#201618">
+<meta name="theme-color" content="#151721">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -73,8 +77,8 @@ def head(title, desc, prefix, canonical, absolute=False):
 <link rel="icon" type="image/png" href="{a}assets/logo-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="{a}assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Paytone+One&amp;display=swap">
+<link rel="stylesheet" href="{a}assets/style.css?v={STYLE_REVISION}">
 </head>
 """
 
@@ -82,15 +86,15 @@ def head(title, desc, prefix, canonical, absolute=False):
 def topbar(prefix):
     return f"""<a class="skip" href="#main">İçeriğe geç</a>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sidenav">{ICON_MENU}</button>
-  <a class="brand" href="{prefix or './'}"><img src="{prefix}assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{esc(S.SITE_NAME)}<small>Wiki</small></span></a>
+  <a class="brand" aria-label="Plumya Skyblock Wiki ana sayfası" href="{prefix or './'}"><img src="{prefix}assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{esc(S.SITE_NAME)}<small>Wiki</small></span></a>
   <div class="topbar-space"></div>
   <div class="search" role="search">
     {ICON_SEARCH}
-    <input id="q" type="search" placeholder="Wiki'de ara…" autocomplete="off" aria-label="Wiki'de ara" aria-expanded="false" aria-controls="results">
+    <input id="q" type="search" placeholder="Wiki'de ara…" autocomplete="off" aria-label="Wiki'de ara" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="results">
     <kbd aria-hidden="true">/</kbd>
     <div class="results" id="results" role="listbox" hidden></div>
   </div>
+  <a class="topbar-site" href="https://www.plumya.net/">Plumya.net <span aria-hidden="true">↗</span></a>
 </header>
 """
 
@@ -139,13 +143,13 @@ def page_html(pages, order, slug):
     out = head(pg["title"], pg["desc"], prefix, f"{slug}/")
     out += f'<body data-root="{prefix}">\n' + topbar(prefix)
     out += '<div class="shell">\n' + sidenav(pages, prefix, slug)
-    out += '<div class="scrim"></div>\n<div><div class="page"><main class="content" id="main">'
+    out += '<div><div class="page"><main class="content" id="main">'
     out += (f'<nav class="crumbs" aria-label="Konum"><a href="{prefix}">Anasayfa</a><span class="sep">/</span>'
             f'<span>{esc(section)}</span></nav>')
     out += (f'<header class="page-head"><p class="eyebrow">{esc(section)}</p><h1>{esc(pg["title"])}</h1>'
             f'<p class="page-desc">{esc(pg["desc"])}</p></header>\n')
     out += body + pager + "</main>" + toc_html + "</div>" + footer() + "</div></div>\n"
-    out += f'<script src="{prefix}assets/app.js" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{prefix}assets/app.js?v={SCRIPT_REVISION}" defer></script>\n</body>\n</html>\n'
     return out
 
 
@@ -155,19 +159,19 @@ def home_html(pages):
     out = head(S.SITE_NAME, home.DESC, prefix, "")
     out += '<body data-root="">\n' + topbar(prefix)
     out += '<div class="shell">\n' + sidenav(pages, prefix, "index")
-    out += '<div class="scrim"></div>\n<div><main id="main">' + home.render(pages, NAV, S) + "</main>" + footer() + "</div></div>\n"
-    out += '<script src="assets/app.js" defer></script>\n</body>\n</html>\n'
+    out += '<div><main id="main">' + home.render(S) + "</main>" + footer() + "</div></div>\n"
+    out += f'<script src="assets/app.js?v={SCRIPT_REVISION}" defer></script>\n</body>\n</html>\n'
     return out
 
 
 def not_found_html(pages):
     out = head("Sayfa bulunamadı", "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.", "/", "404.html", absolute=True)
     out += '<body data-root="/">\n' + topbar("/").replace('href="./"', 'href="/"')
-    out += '<div class="shell">\n' + sidenav(pages, "/", "404") + '<div class="scrim"></div>\n<div><div class="page"><main class="content" id="main">'
+    out += '<div class="shell">\n' + sidenav(pages, "/", "404") + '<div><div class="page"><main class="content" id="main">'
     out += ('<header class="page-head"><p class="eyebrow">404</p><h1>Burada bir şey yok</h1>'
             '<p class="page-desc">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Menüden devam edebilir ya da arama kutusunu kullanabilirsin.</p></header>'
             '<p><a class="btn primary" href="/">Anasayfaya dön</a></p></main></div>' + footer() + "</div></div>\n")
-    out += '<script src="/assets/app.js" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="/assets/app.js?v={SCRIPT_REVISION}" defer></script>\n</body>\n</html>\n'
     return out
 
 
