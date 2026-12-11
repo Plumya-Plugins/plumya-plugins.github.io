@@ -47,7 +47,7 @@ def metin(k):
 def gonder(url, kayitlar):
     # düz metin mesaj (embed yok); her kayıt ayrı mesaj, eskiden yeniye
     for k in reversed(kayitlar[:10]):
-        govde = {"username": "Plumya Wiki", "content": metin(k)}
+        govde = {"username": "Uçan Cherry", "content": metin(k)}
         req = urllib.request.Request(url, json.dumps(govde).encode(), {"Content-Type": "application/json", "User-Agent": "plumya-wiki"})
         urllib.request.urlopen(req, timeout=15).read()
 
