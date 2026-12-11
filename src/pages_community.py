@@ -18,6 +18,7 @@ def _():
         ["Kit erişimi", "`vip`", "`mvip`", "`pvip`"],
         ["Açık artırma slotu", "4", "6", "8"],
         ["Ruh küpü çarpanı", "x2", "x3", "x4"],
+        ["Aynı anda meslek", "2", "3", "4"],
     ])
     b += callout("info", "Rütbe rozetleri", "Rütben sohbette, tab listesinde ve kafanın üstünde renkli bir rozetle görünür. Bakır, Demir, Altın, Elmas ve Zümrüt kademelerinde **I / II** seviyesi rozetin sağındaki koyu bölmede yazar.")
     b += sec("Avantajlar", cards([
@@ -56,7 +57,7 @@ def _():
              table(["Rütbe", "Satış kazancı", "Zorluk", "Yeni ayrıcalık", "Bir kerelik ödül"], [
                  ["Bakır I", "+%10", "x1,25", "/craft, Çiftçi parlaması", "2 AFK anahtarı"],
                  ["Bakır II", "+%20", "x1,5", "/ec, Çiftçi görünümü", "1 Tomurcuk anahtarı"],
-                 ["Demir I", "+%30", "x1,8", "4 meslek, Çiftçi XP toplayıcı", "Demir coin yığını"],
+                 ["Demir I", "+%30", "x1,8", "Çiftçi XP toplayıcı", "Demir coin yığını"],
                  ["Demir II", "+%40", "x2,15", "6 minion", "2 Tomurcuk anahtarı"],
                  ["Altın I", "+%50", "x2,55", "/feed, Çiftçi vergisi -%10", "Altın coin yığını"],
                  ["Altın II", "+%60", "x3", "5 ev", "1 Çiçek anahtarı"],
