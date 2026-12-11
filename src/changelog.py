@@ -6,6 +6,7 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "12 Aralık 2026", "title": "Yeni Meslek Sistemi", "desc": "Meslekler ve beceriler tek sistemde birleşti: 5 meslek, 100 seviye, seviye ödülleri; /meslek ile aç", "href": "meslekler/"},
     {"date": "5 Aralık 2026", "title": "Uçuş Sistemi", "desc": "/fly ile adalarda uçuş; süre mağazası, hız ve efektler", "href": "ucus/"},
     {"date": "5 Aralık 2026", "title": "Hile İncelemesi ve Ağaç Kesme", "desc": "Tekrar izleyip oy ver; ağacı dibinden baltayla devir", "href": "rapor/"},
     {"date": "5 Aralık 2026", "title": "Yeni Sürüm Desteği", "desc": "Sunucuya artık Java 1.21.4 - 26.3 arası sürümlerle girilebiliyor", "href": "giris-kayit/"},
