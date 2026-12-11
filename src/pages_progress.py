@@ -48,53 +48,26 @@ def _():
 
 
 @page("meslekler", "Meslekler",
-      "12 meslek, seviye sistemi ve kazanç. En fazla 3 meslek seçebilirsin.")
+      "5 meslek, seviye sistemi ve kazanç. Aynı anda bir meslek seçersin.")
 def _():
-    b = lead("`/jobs` ile meslek seçersin. Aynı anda **3 meslek** yapabilirsin. Mesleğinin işini yaptıkça **Shard** (oyunda “blue shard” olarak geçer) ve **tecrübe** kazanırsın.")
+    b = lead("`/meslek` ile meslek seçersin. Aynı anda **1 meslek** yapabilirsin (VIP **2**, MVIP **3**, PVIP **4**). Mesleğinin işini yaptıkça **Shard** ve **tecrübe** kazanırsın.")
     b += sec("Meslekler", table(["Meslek", "Neyi yapınca kazanırsın"], [
-        ["İksirci (Brewer)", "İksir demlemek"],
-        ["İnşaatçı (Builder)", "Blok yerleştirmek"],
-        ["Üretici (Crafter)", "Eşya üretmek, fırında eritmek"],
-        ["Kazıcı (Digger)", "Kürekle toprak, kum vb. kazmak"],
-        ["Büyücü (Enchanter)", "Eşyaları büyülemek"],
-        ["Kâşif (Explorer)", "Yürümek, yüzmek, uçmak"],
-        ["Çiftçi (Farmer)", "Ekin yetiştirmek, hayvan sağmak/kırkmak/çiftleştirmek"],
-        ["Balıkçı (Fisherman)", "Balık tutmak"],
-        ["Avcı (Hunter)", "Yaratık öldürmek, evcilleştirmek"],
-        ["Madenci (Miner)", "Taş ve cevher kazmak"],
-        ["Silah Ustası (Weaponsmith)", "Silah üretmek, onarmak, eritmek"],
-        ["Oduncu (Woodcutter)", "Odun kesmek"],
+        ["Çiftçi", "Ekin hasat etmek, hayvan yetiştirmek"],
+        ["Madenci", "Taş ve cevher kazmak"],
+        ["Oduncu", "Odun kesmek"],
+        ["Balıkçı", "Balık tutmak"],
+        ["Avcı", "Yaratık öldürmek"],
     ]))
     b += sec("Seviye ve kazanç", kv([
-        ("En yüksek seviye", "**200**"),
+        ("En yüksek seviye", "**100**"),
         ("Seviye atlama", "Her seviye bir öncekinden daha çok tecrübe ister."),
-        ("Seviye bonusu", "Her seviyede kazancın **%1** artar."),
-        ("Çoklu meslek cezası", "Her ek meslek için kazancın **%5** düşer. Tek meslek yapanın cezası yoktur."),
+        ("Para bonusu", "Kazandığın işin piyasa değerinin yaklaşık **%5 ile %15** kadarı, seviyeyle artar."),
+        ("Saatlik sınır", "Her meslekte saatte kazanabileceğin para sınırlıdır; seviye arttıkça sınır yükselir."),
+        ("Can bonusu", "Seviye atladıkça en fazla **+20 can** (10 kalp) kazanırsın."),
+        ("AFK", "AFK iken kazanç ve tecrübe gelmez."),
     ]))
-    b += callout("info", "Örnek", "Üç meslek seçersen her mesleğin kazancı **%10** düşer (2 ek meslek × %5). İki meslek seçersen **%5** düşer. Tek meslekte kesinti yoktur.")
-    b += p("Sıralamayı `/jobslb` ile görebilirsin.")
-    return b
-
-
-@page("beceriler", "Beceriler",
-      "11 beceri: kazdıkça, savaştıkça, ektikçe seviye atlar ve güçlenirsin.")
-def _():
-    b = lead("`/skills` ile becerilerini görürsün. Becerilerin seviyesi, o işi yaptıkça kendiliğinden artar; seviye arttıkça özelliklerin (can, hasar, şans vb.) güçlenir. En yüksek seviye **100**.")
-    b += chips(["Çiftçilik", "Ormancılık", "Madencilik", "Balıkçılık", "Kazıcılık", "Okçuluk", "Savunma", "Dövüş", "Çeviklik", "Simya", "Büyücülük"])
-    b += table(["Beceri", "Nasıl gelişir"], [
-        ["Çiftçilik", "Ekin hasat ederek"],
-        ["Ormancılık", "Odun keserek"],
-        ["Madencilik", "Taş ve cevher kazarak"],
-        ["Balıkçılık", "Balık tutarak"],
-        ["Kazıcılık", "Toprak, kum, çakıl kazarak"],
-        ["Okçuluk", "Yay ve çaprazla hasar vererek"],
-        ["Savunma", "Hasar alarak"],
-        ["Dövüş", "Yakın dövüşle hasar vererek"],
-        ["Çeviklik", "Zıplayarak, düşme hasarı alarak"],
-        ["Simya", "İksir yaparak"],
-        ["Büyücülük", "Eşya büyüleyerek"],
-    ])
-    b += callout("note", None, "Beceriler ile [Meslekler](../meslekler/) ayrı sistemlerdir; ikisi birlikte ilerler.")
+    b += callout("info", "Ödüller", "10, 25, 50, 75 ve 100. seviyelerde Shard ve anahtar ödülü alırsın. 100. seviyede ustalık unvanı kazanırsın.")
+    b += p("Sıralamayı `/meslek` menüsünden görebilirsin. Eski `/jobs` ve `/skills` komutları da aynı menüyü açar.")
     return b
 
 

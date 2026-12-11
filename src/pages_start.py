@@ -22,7 +22,7 @@ def _():
         ("Günlük görevleri aç", "`/dq` ile bugünün üç görevini gör. Her görev Shard ve **Kırmızı Shard** verir. Ayrıntı: [Günlük Görevler](../gunluk-gorevler/)."),
     ]))
     b += sec("Sonraki adımlar", steps([
-        ("Bir meslek seç", "`/jobs` ile meslek seç. Aynı anda **3** meslek yapabilirsin. Ayrıntı: [Meslekler](../meslekler/)."),
+        ("Bir meslek seç", "`/meslek` ile meslek seç. Aynı anda **1** meslek yapabilirsin (rütbeyle artar). Ayrıntı: [Meslekler](../meslekler/)."),
         ("Cevher üretecini yükselt", "Taş üretecin sadece taş vermez. Shard vererek kömür, demir, elmas gibi cevherlerin çıkma şansını artırırsın. Ayrıntı: [Cevher Üreteci](../cevher-ureteci/)."),
         ("Skyblock Pass'i takip et", "Pass 6 sayfa, 24 adımdan oluşan bir rehber gibidir; adımlar anahtar, Shard, minion ve tecrübe verir. Premium Pass ile her adımda ek bonus alırsın. Ayrıntı: [Skyblock Pass](../skyblock-pass/)."),
         ("Zindana gir", "`/dungeon` ile zindan menüsünü aç. Bir Zindan Anahtarı ile tek başına ya da partinle sonsuz kuleye çık. Ayrıntı: [Zindanlar](../zindanlar/)."),
@@ -73,9 +73,7 @@ def _():
     b += callout("note", None, "`/is` komutunun takma adları: `/island`, `/islands`.")
     b += sec("Gelişim", table(["Komut", "Ne yapar"], [
         ["`/dq` · `/dailyquests` · `/quests`", "Günlük görevler."],
-        ["`/jobs`", "Meslekler."],
-        ["`/jobslb`", "Meslek sıralaması."],
-        ["`/skills`", "Beceriler."],
+        ["`/meslek`", "Meslekler."],
         ["`/forge`", "Demirci menüsü."],
     ]))
     b += sec("Ekonomi", table(["Komut", "Ne yapar"], [
