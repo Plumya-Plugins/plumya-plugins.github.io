@@ -1,5 +1,6 @@
 name: Discord duyurusu
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: [src/changelog.py]
@@ -13,4 +14,9 @@ jobs:
       - name: Yeni kayitlari duyur
         env:
           WIKI_WEBHOOK: ${{ secrets.WIKI_WEBHOOK }}
-        run: python3 duyur.py --onceki "${{ github.event.before }}"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 duyur.py --ilk
+          else
+            python3 duyur.py --onceki "${{ github.event.before }}"
+          fi
