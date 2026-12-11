@@ -23,7 +23,6 @@ from changelog import CHANGELOG  # noqa: E402
 SITE = "https://plumya-plugins.github.io/"
 URL_FILE = Path.home() / ".plumya-wiki-webhook"
 STATE = Path.home() / ".plumya-wiki-duyuru.json"
-RENK = 0xFF6B8F
 
 
 def anahtar(k):
@@ -35,23 +34,21 @@ def webhook():
     return u
 
 
+def metin(k):
+    satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- {x}" for x in k.get("cikar", [])]
+    t = f"**Yeni güncelleme: {k['title']}**\n{k['desc']}"
+    if satirlar:
+        t += "\n```diff\n" + "\n".join(satirlar) + "\n```"
+    t += f"\n<{SITE}{k.get('href', '')}>"
+    return t[:1990]
+
+
 def gonder(url, kayitlar):
-    emb = []
-    for k in kayitlar[:10]:
-        satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- {x}" for x in k.get("cikar", [])]
-        aciklama = k["desc"]
-        if satirlar:
-            aciklama += "\n```diff\n" + "\n".join(satirlar) + "\n```"
-        emb.append({
-            "title": k["title"],
-            "description": aciklama,
-            "url": SITE + k.get("href", ""),
-            "color": RENK,
-            "footer": {"text": k["date"]},
-        })
-    govde = {"username": "Plumya Wiki", "content": "**Yeni güncelleme**", "embeds": emb}
-    req = urllib.request.Request(url, json.dumps(govde).encode(), {"Content-Type": "application/json", "User-Agent": "plumya-wiki"})
-    urllib.request.urlopen(req, timeout=15).read()
+    # düz metin mesaj (embed yok); her kayıt ayrı mesaj, eskiden yeniye
+    for k in reversed(kayitlar[:10]):
+        govde = {"username": "Plumya Wiki", "content": metin(k)}
+        req = urllib.request.Request(url, json.dumps(govde).encode(), {"Content-Type": "application/json", "User-Agent": "plumya-wiki"})
+        urllib.request.urlopen(req, timeout=15).read()
 
 
 def onceki_kayitlar(ref):
