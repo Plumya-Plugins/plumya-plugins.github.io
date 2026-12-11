@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Wikideki yeni 'Son Değişiklikler' kayıtlarını Discord'a webhook ile gönderir.
 
+Kayıtlara isteğe bağlı "ekle": [...] (yeşil + satırlar) ve "cikar": [...] (kırmızı - satırlar) yazılabilir.
+
 Kullanım:
   python3 duyur.py            # henüz duyurulmamış kayıtları gönderir
   python3 duyur.py --dry      # göndermeden ne gideceğini gösterir
@@ -36,14 +38,18 @@ def webhook():
 def gonder(url, kayitlar):
     emb = []
     for k in kayitlar[:10]:
+        satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- {x}" for x in k.get("cikar", [])]
+        aciklama = k["desc"]
+        if satirlar:
+            aciklama += "\n```diff\n" + "\n".join(satirlar) + "\n```"
         emb.append({
             "title": k["title"],
-            "description": k["desc"],
+            "description": aciklama,
             "url": SITE + k.get("href", ""),
             "color": RENK,
             "footer": {"text": k["date"]},
         })
-    govde = {"username": "Plumya Wiki", "content": "**Wiki güncellendi**", "embeds": emb}
+    govde = {"username": "Plumya Wiki", "content": "**Yeni güncelleme**", "embeds": emb}
     req = urllib.request.Request(url, json.dumps(govde).encode(), {"Content-Type": "application/json", "User-Agent": "plumya-wiki"})
     urllib.request.urlopen(req, timeout=15).read()
 
