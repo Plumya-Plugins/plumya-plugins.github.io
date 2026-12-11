@@ -35,10 +35,11 @@ def webhook():
 
 
 def metin(k):
-    """Örnek görünüm: '+ ...' düz satırlar, kaldırılanlar üstü çizili madde işareti."""
-    satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- ~~{x}~~" for x in k.get("cikar", [])]
-    t = f"**Yeni güncelleme: {k['title']}**\n"
-    t += "\n".join(satirlar) if satirlar else k["desc"]
+    """Başlık + açıklama + diff kutusu (yeşil '+', kırmızı '-') + bağlantı."""
+    satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- {x}" for x in k.get("cikar", [])]
+    t = f"**Yeni güncelleme: {k['title']}**\n{k['desc']}"
+    if satirlar:
+        t += "\n```diff\n" + "\n".join(satirlar) + "\n```"
     t += f"\n<{SITE}{k.get('href', '')}>"
     return t[:1990]
 
