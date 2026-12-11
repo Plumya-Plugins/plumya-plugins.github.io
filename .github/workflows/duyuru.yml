@@ -1,0 +1,16 @@
+name: Discord duyurusu
+on:
+  push:
+    branches: [main]
+    paths: [src/changelog.py]
+jobs:
+  duyur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Yeni kayitlari duyur
+        env:
+          WIKI_WEBHOOK: ${{ secrets.WIKI_WEBHOOK }}
+        run: python3 duyur.py --onceki "${{ github.event.before }}"
