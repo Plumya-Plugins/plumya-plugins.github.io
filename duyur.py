@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 from changelog import CHANGELOG  # noqa: E402
 
-SITE = "https://plumya-plugins.github.io/"
+SITE = "https://wiki.plumya.net/"
 URL_FILE = Path.home() / ".plumya-wiki-webhook"
 STATE = Path.home() / ".plumya-wiki-duyuru.json"
 
@@ -39,6 +39,7 @@ def metin(k):
     satirlar = [f"+ {x}" for x in k.get("ekle", [])] + [f"- ~~{x}~~" for x in k.get("cikar", [])]
     t = f"**Yeni güncelleme: {k['title']}**\n"
     t += "\n".join(satirlar) if satirlar else k["desc"]
+    t += f"\n<{SITE}{k.get('href', '')}>"
     return t[:1990]
 
 
