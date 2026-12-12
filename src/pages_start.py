@@ -42,6 +42,8 @@ def _():
         ["`/spawn`", "Spawn noktasına ışınlar."],
         ["`/fly` · `/flymenu`", "Adalarda uçuş ve uçuş mağazası. Ayrıntı: [Uçuş](../ucus/)."],
         ["`/yenilikler`", "Son güncellemeleri anlatan kitabı açar."],
+        ["`/vipol`", "1 haftalık ücretsiz VIP. Her oyuncu bir kez kullanabilir."],
+        ["`/muzik`", "Spawn, orman ve maden müziğini açar veya kapatır."],
         ["`/warp` · `/warps`", "Warp menüsünü açar. `/warp <ad>` ile doğrudan ışınlanırsın. Liste: [Menü ve Warplar](../menu-ve-warplar/)."],
         ["`/shop`", "Mağaza listesini açar."],
         ["`/sell` · `/sat`", "Satış menüsünü açar. Satmak istediğin eşyaları menüye koy ve menüyü kapat (Esc), eşyalar anlık piyasa fiyatından satılır. Ayrıntı: [Piyasa](../piyasa/)."],
@@ -53,7 +55,7 @@ def _():
         ["`/cratesui`", "Kasa listesini (ödül önizleme) açar."],
         ["`/kits`", "Kit menüsünü açar. `/kit <ad>` ile doğrudan da alabilirsin."],
         ["`/rank` · `/ranks`", "Rütbe panelini açar."],
-        ["`/settings`", "Oyuncu ayarları: skor tablosu, özel mesajlar, ışınlanma istekleri."],
+        ["`/settings`", "Oyuncu ayarları: skor tablosu, özel mesajlar, ışınlanma istekleri, spawn müziği."],
         ["`/rapor <oyuncu>`", "Bir oyuncuyu hile, küfür, bug gibi nedenlerle yetkililere raporlar. Ayrıntı: [Rapor Sistemi](../rapor/)."],
         ["`/language` · `/lang`", "Sunucu mesajlarını hangi dilde göreceğini seçer."],
     ]))
