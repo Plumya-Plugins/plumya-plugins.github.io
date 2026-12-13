@@ -41,6 +41,8 @@ def _():
         ["`/menu`", "Ana paneli açar."],
         ["`/spawn`", "Spawn noktasına ışınlar."],
         ["`/fly` · `/flymenu`", "Adalarda uçuş ve uçuş mağazası. Ayrıntı: [Uçuş](../ucus/)."],
+        ["`/duello <oyuncu>` · `/1v1`", "1'e 1 düello. Ayrıntı: [Düello](../duello/)."],
+        ["`/duyuru ac` · `/duyuru kapat`", "Sohbetteki ipucu duyurularını açar veya kapatır."],
         ["`/yenilikler`", "Son güncellemeleri anlatan kitabı açar."],
         ["`/vipol`", "1 haftalık ücretsiz VIP. Her oyuncu bir kez kullanabilir."],
         ["`/muzik`", "Spawn, orman ve maden müziğini açar veya kapatır."],

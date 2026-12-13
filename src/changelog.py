@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "13 Aralık 2026", "title": "Düello Sistemi", "desc": "1'e 1 PvP: 9 tip, kuralları sen seç, Shard ya da eşya bahsi koy; /duello", "href": "duello/",
+     "ekle": ["/duello veya /1v1 ile meydan oku", "9 PvP tipi, 1/3/5 tur, 6 arena", "Shard, Kırmızı Shard, Ruh Küpü ve eşya bahsi (%5 kesinti)", "Kendi kit dizilişin, maç izleme", "Spawnda galibiyet ve seri sıralaması", "Sohbette ipucu duyuruları (/duyuru kapat ile kapanır)"]},
     {"date": "12 Aralık 2026", "title": "Spawn Müziği ve Ücretsiz VIP", "desc": "Spawn, orman ve madende müzik; /vipol ile 1 haftalık VIP", "href": "komutlar/",
      "ekle": ["Spawn, orman ve madende müzik (telefonda da)", "/muzik veya /ayarlar ile aç/kapat", "/vipol ile herkese bir kez 1 haftalık VIP"]},
     {"date": "12 Aralık 2026", "title": "Yeni Meslek Sistemi", "desc": "Meslekler ve beceriler tek sistemde birleşti: 5 meslek, 100 seviye, seviye ödülleri; /meslek ile aç", "href": "meslekler/",

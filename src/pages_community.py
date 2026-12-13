@@ -115,6 +115,50 @@ def _():
     return b
 
 
+@page("duello", "Düello",
+      "1'e 1 PvP: 9 tip, ayarlanabilir kurallar, Shard ya da eşya bahsi, izleme ve sıralama.")
+def _():
+    b = lead("`/duello <oyuncu>` yazarak birine meydan oku. Kısa adları `/duel`, `/1v1` ve `/1vs1`'dir. Maç ayrı bir arenada oynanır; bitince envanterin, canın ve yerin **aynen geri gelir**.")
+    b += sec("Nasıl oynanır", kv([
+        ("1. Ayarla", "Açılan menüden PvP tipini, arenayı, tur sayısını (**1 / 3 / 5**) ve tur süresini (**3 / 5 / 10 dakika**) seç. Kurallar sekmesinden altın elma, inci, totem, kalkan, blok koyma gibi mekanikleri aç ya da kapat."),
+        ("2. Davet et", "Rakip **30 saniye** içinde kabul eder ya da reddeder."),
+        ("3. Bahis", "İki taraf bahsini koyar ve **Hazır** der. Bahissiz de oynanır."),
+        ("4. Dövüş", "Geri sayımdan sonra maç başlar."),
+    ]))
+    b += sec("PvP tipleri", table(["Tip", "İçerik"], [
+        ["Klasik", "Elmas zırh, keskin kılıç, altın elma"],
+        ["Netherite Pot", "Netherite zırh, iyileştirme ve hız iksirleri"],
+        ["Kristal", "End kristali, obsidyen, totem"],
+        ["Balta / Kalkan", "Balta, kalkan, arbalet ve ok"],
+        ["Okçu", "Yalnız yay ve ok, deri zırh"],
+        ["Sumo", "Hasar yok; platformdan düşen kaybeder"],
+        ["UHC", "Doğal can yenilenmesi yok, lava ve su kovası"],
+        ["Mace", "Gürz ve rüzgar topu"],
+        ["Kendi Eşyan", "Kit verilmez, kendi envanterinle dövüşürsün; maç sonunda her şey aynen döner"],
+    ]) + p("Arenalar: **Çayır**, **Çöl** ve **Japon Bahçesi**. Sumo için ayrı küre arenaları var."))
+    b += sec("Bahis", kv([
+        ("Neler konur", "Shard, Kırmızı Shard, Ruh Küpü ve envanterindeki eşyalar. Spawner, shulker ve bundle gibi bazı eşyalar konamaz."),
+        ("Güvence", "Bahisler maç boyunca emanette durur. Teklif değişirse iki tarafın onayı sıfırlanır."),
+        ("Kesinti", "Kazanılan paradan **%5** kesilir; eşyalardan kesinti yoktur."),
+        ("Berabere", "Bahisler geri verilir."),
+        ("Aynı bağlantı", "Aynı IP'deki iki hesap arasında bahis yapılamaz."),
+    ]), anchor="bahis")
+    b += callout("warn", None, "Maç sırasında oyundan çıkarsan o tur rakibe yazılır. **20 saniye** içinde dönmezsen maçı kaybedersin.")
+    b += sec("Komutlar", table(["Komut", "Ne yapar"], [
+        ["`/duello <oyuncu>`", "Davet menüsünü açar."],
+        ["`/duello kabul` · `/duello reddet`", "Gelen daveti kabul eder ya da reddeder."],
+        ["`/duello duzen`", "Kit eşyalarının envanterindeki dizilişini ayarlar."],
+        ["`/duello izle <oyuncu>`", "Süren bir düelloyu izler."],
+        ["`/duello ayril`", "İzlemeyi bırakır."],
+        ["`/duello teslim`", "Bekleyen ödüllerini teslim alır."],
+        ["`/duello istatistik [oyuncu]`", "Galibiyet ve yenilgi sayıları."],
+        ["`/duello top`", "En çok kazananlar."],
+        ["`/duello kapat` · `/duello aç`", "Davet almayı kapatır ya da açar."],
+    ]))
+    b += callout("tip", None, "Spawn'daki düello panosu en çok galibiyet ve en uzun galibiyet serisini sırayla gösterir.")
+    return b
+
+
 @page("minionlar-spawnerlar", "Minionlar ve Spawnerlar",
       "Senin yerine çalışan minionlar ve yaratık üreten spawnerlar. Nereden alınır, nasıl yükseltilir.")
 def _():
