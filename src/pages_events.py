@@ -19,12 +19,12 @@ def _():
         ("Menü", "`/takvim` yaz. Bir etkinliğin simgesine tıklarsan komutu çalışır; alttaki sırada 7 günlük program vardır."),
     ]))
     b += sec("Program", table(["Etkinlik", "Zaman (GMT+3)", "Komut"], [
-        ["[Meteor](../meteor/)", "Her gün 12:00, 18:30, 21:00", "`/spawn`"],
-        ["[Ejderha](../ejderha/)", "Her gün 01:15, 12:05, 20:00", "`/dragon join`"],
-        ["Ada Etkinliği", "Her gün 16:00, 18:00, 23:00", "`/adaetkinlik katil`"],
-        ["[Mezat](../mezat/)", "Çarşamba ve Cumartesi 21:00", "`/mezat`"],
+        ["[Meteor](../meteor/)", "Pazartesi ve Perşembe 21:00", "`/spawn`"],
+        ["[Ejderha](../ejderha/)", "Salı ve Cuma 20:00", "`/dragon join`"],
+        ["Ada Etkinliği", "Çarşamba ve Cumartesi 18:00", "`/adaetkinlik katil`"],
+        ["[Mezat](../mezat/)", "Cumartesi 21:00", "`/mezat`"],
         ["[Piyango](../piyango/)", "Pazar 21:00", "`/piyango`"],
-        ["[Altın Tavşan](../altin-tavsan/)", "3 günde bir, 19:00–23:00 arası sürpriz saat", "`/tavsan`"],
+        ["[Altın Tavşan](../altin-tavsan/)", "Haftada bir, 19:00–23:00 arası sürpriz saat", "`/tavsan`"],
     ]))
     b += sec("Ada Etkinliği", p("Arenaya ışınlanır, sandıklardaki eşyalarla hayatta kalmaya çalışırsın.") + kv([
         ("Katılım", "Katılım açıkken `/adaetkinlik katil` yaz. Katılım 5 dakika açık kalır."),
@@ -36,10 +36,10 @@ def _():
 
 
 @page("meteor", "Meteor Yağmuru",
-      "Günde 3 kez spawn bölgesine düşen meteor: saatler, uyarılar ve ödül havuzu.")
+      "Haftada iki kez spawn bölgesine düşen meteor: saatler, uyarılar ve ödül havuzu.")
 def _():
-    b = lead("Her gün üç kez spawn çevresine **meteor** düşer. Meteoru bulup topla, rastgele bir ödül kazan.")
-    b += stats([("12:00", "1. meteor"), ("18:30", "2. meteor"), ("21:00", "3. meteor")])
+    b = lead("Haftada iki kez spawn çevresine **meteor** düşer. Meteoru bulup topla, rastgele bir ödül kazan.")
+    b += stats([("Pzt + Per", "Gün"), ("21:00", "Saat (GMT+3)"), ("5 dk", "Yerde kalma")])
     b += sec("Uyarılar", p("Meteor düşmeden önce sunucuya geri sayım duyurusu gelir: **5 dakika**, **1 dakika**, **30 saniye** ve **10 saniye** kala."))
     b += sec("Nasıl işler", steps([
         ("Geri sayımı bekle", "Duyuru gelince spawn alanına git (`/spawn`)."),
@@ -56,16 +56,16 @@ def _():
         ["Tecrübe", "150"],
         ["Tecrübe", "350"],
     ]))
-    b += callout("tip", None, "Meteor saatleri sabit olduğu için önceden spawn'a gelip beklemek avantaj sağlar.")
+    b += callout("tip", None, "Meteor günü ve saati sabit olduğu için önceden spawn'a gelip beklemek avantaj sağlar.")
     return b
 
 
 @page("ejderha", "Ejderha Etkinliği",
-      "Günde 3 kez yapılan ejderha savaşı: saatler, katılım, sıralama ödülleri.")
+      "Haftada iki kez yapılan ejderha savaşı: saatler, katılım, sıralama ödülleri.")
 def _():
-    b = lead("Her gün üç kez **Ender Ejderhası** etkinliği başlar. Ejderhaya en çok hasarı verenler sıralamaya girer; etkinliğin sonunda herkes ödül alır.")
-    b += stats([("01:15", "1. etkinlik"), ("12:05", "2. etkinlik"), ("20:00", "3. etkinlik"), ("15 dk", "Süre")])
-    b += p("Saatler **GMT+3**'e göredir ve her gün aynıdır. Etkinlik başlamadan önce sohbette ve ekranda duyuru yapılır.")
+    b = lead("Haftada iki kez **Ender Ejderhası** etkinliği başlar. Ejderhaya en çok hasarı verenler sıralamaya girer; etkinliğin sonunda herkes ödül alır.")
+    b += stats([("Sal + Cum", "Gün"), ("20:00", "Saat"), ("15 dk", "Süre")])
+    b += p("Saat **GMT+3**'e göredir. Etkinlik başlamadan önce sohbette ve ekranda duyuru yapılır.")
     b += sec("Katılım", kv([
         ("Komut", "Etkinlik sürerken `/dragon join` yaz."),
         ("Giriş ücreti", "**1.000 Shard**. Etkinlikten çıkıp tekrar girersen ücret yeniden alınır."),
@@ -106,10 +106,10 @@ def _():
 
 
 @page("mezat", "Kapalı Kutu Mezatı",
-      "Haftada iki kez, içinde ne olduğu bilinmeyen kutuların açık artırması: kurallar ve ödül sınıfları.")
+      "Haftada bir, içinde ne olduğu bilinmeyen kutuların açık artırması: kurallar ve ödül sınıfları.")
 def _():
-    b = lead("Spawn'da haftada iki kez **kapalı kutular** açık artırmaya çıkar. Kutunun içinde ne olduğunu kimse bilmez, yalnızca bir **ağırlık ipucu** (Hafif, Orta, Ağır) verilir. En yüksek teklifi veren kutuyu alır ve kutu herkesin önünde açılır.")
-    b += stats([("Çar + Cmt", "Gün"), ("21:00", "Saat"), ("3", "Kutu"), ("50.000 Shard", "Açılış teklifi")])
+    b = lead("Spawn'da haftada bir **kapalı kutular** açık artırmaya çıkar. Kutunun içinde ne olduğunu kimse bilmez, yalnızca bir **ağırlık ipucu** (Hafif, Orta, Ağır) verilir. En yüksek teklifi veren kutuyu alır ve kutu herkesin önünde açılır.")
+    b += stats([("Cumartesi", "Gün"), ("21:00", "Saat"), ("3", "Kutu"), ("50.000 Shard", "Açılış teklifi")])
     b += sec("Nasıl katılırsın", steps([
         ("Duyuruyu bekle", "Mezattan 30, 5 ve 1 dakika önce sohbete duyuru gelir. Mezat için sunucuda en az 2 oyuncu çevrimiçi olmalı."),
         ("Teklif ver", "`/mezat <tutar>` yaz. Tutarı `75000`, `120k` ya da `1.5m` diye yazabilirsin. Sohbetteki **[+%10]**, **[+%25]** düğmeleri de çalışır."),
@@ -126,10 +126,10 @@ def _():
         ("Satılmayan kutu", "Kimse teklif vermezse kutu yine açılır ve içinden ne çıkacağı herkese gösterilir."),
     ]))
     b += sec("Ödül sınıfları", p("Kutu açılırken önce bir **sınıf** çekilir, sonra o sınıftan bir ödül düşer. İpucundaki “ağırlık” tek başına sınıfı belli etmez.") + table(["Sınıf", "Şans", "Ödüller"], [
-        ["Sopa", "%40", "AFK Anahtarı · 64 Ekmek · 5 Kırmızı Shard · **Mezatın Sopası** (içinde ne olduğunu anlatan şaka eşya)"],
-        ["Orta", "%40", "2 Tomurcuk PlumKasa Anahtarı · İnek Spawner · **Tavuk Spawner** · 20 Kırmızı Shard · Farmer Minion"],
-        ["İyi", "%17", "Meyve PlumKasa Anahtarı · 2 Çiçek PlumKasa Anahtarı · 50 Kırmızı Shard · 3 İnek Spawner · **Blaze Spawner** · **Enderman Spawner**"],
-        ["Efsane", "%3", "3 Meyve PlumKasa Anahtarı + 100 Kırmızı Shard · 250 Kırmızı Shard · **Demir Golem Spawner**"],
+        ["Sopa", "%40", "**Mezatın Sopası** (şaka eşya) · 64 Ekmek · 5 Kırmızı Shard · AFK Anahtarı · 32 Demir Külçesi · 2.000 XP"],
+        ["Orta", "%40", "2 Tomurcuk PlumKasa Anahtarı · 15 Kırmızı Shard · Farmer Minyon · İnek Spawner · Tavuk Spawner · 16 Elmas"],
+        ["İyi", "%17", "2 Çiçek PlumKasa Anahtarı · 5 Zindan Anahtarı · 40 Kırmızı Shard · 2 İnek Spawner · **Blaze Spawner**"],
+        ["Efsane", "%3", "2 Meyve PlumKasa Anahtarı + 50 Kırmızı Shard · 120 Kırmızı Shard · **Enderman Spawner** · 2 Blaze Spawner"],
     ], num=(1,)))
     b += callout("warn", "Dikkat", "Ödülün değeri her zaman verdiğin Shard'a eşit olmaz. Sopa çıkabilir. Mezat bir şans oyunudur; yalnızca kaybetmeyi göze aldığın kadarını ver.")
     b += callout("note", None, "Mezatın saatleri ve kutu sayısı yöneticiler tarafından değiştirilebilir; güncel durum için `/mezat` yaz.")
@@ -137,10 +137,10 @@ def _():
 
 
 @page("altin-tavsan", "Altın Tavşan Avı",
-      "3 günde bir akşam saatlerinde spawn'da çıkan altın tavşan: av araçları, şanslar ve ödüller.")
+      "Haftada bir akşam saatlerinde spawn'da çıkan altın tavşan: av araçları, şanslar ve ödüller.")
 def _():
-    b = lead("Birkaç günde bir, akşam saatlerinde spawn çevresinde **Altın Tavşan** belirir. Kaçar, ışınlanıp kaybolur ve ona zarar verilemez. Av araçlarını Shard ile alır, onu yakalamaya çalışırsın. İlk yakalayan ödülü alır.")
-    b += stats([("3 günde bir", "Çıkış"), ("19:00–23:00", "Rastgele saat"), ("5 dk", "Av süresi"), ("250.000 Shard", "Ödül")])
+    b = lead("Haftada bir, akşam saatlerinde spawn çevresinde **Altın Tavşan** belirir. Kaçar, ışınlanıp kaybolur ve ona zarar verilemez. Av araçlarını Shard ile alır, onu yakalamaya çalışırsın. İlk yakalayan ödülü alır.")
+    b += stats([("Haftada bir", "Çıkış"), ("19:00–23:00", "Rastgele saat"), ("5 dk", "Av süresi"), ("50.000 Shard", "Ödül")])
     b += sec("Av araçları", p("`/tavsan` yazınca **Tavşan Avı menüsü** açılır: araca **sol tıklarsan 1**, **sağ tıklarsan 5** tane alırsın. Menünün altındaki kutu tavşanın şu an spawn'da olup olmadığını ve kalan süreyi gösterir; av sürerken tıklarsan spawn'a ışınlanırsın.") + table(["Araç", "Fiyat", "Nasıl kullanılır"], [
         ["**Tavşan Ağı**", "10.000 Shard", "Tavşana **sağ tıkla**, yakalamayı dene."],
         ["**Bal Topu** (5 adetlik paket)", "15.000 Shard", "Fırlat; tavşan yapış yapış olur ve birkaç saniye **yavaşlar**."],
@@ -149,11 +149,17 @@ def _():
     b += sec("Yakalama şansı", table(["Durum", "Şans"], [
         ["Normal", "%40"], ["Bal topuyla yavaşlamış", "%60"], ["Tuzakta", "%85"],
     ], num=(1,)) + p("Ağ boş çıkarsa tavşan başka bir noktaya ışınlanır. Av alanı spawn çevresindeki **25 blokluk** bölgedir."))
-    b += sec("Ödül", p("Yakalayan oyuncu **250.000 Shard** ve aşağıdaki ödüllerden **biri**ni alır:") + ul([
-        "1 Meyve PlumKasa Anahtarı",
-        "2 Çiçek PlumKasa Anahtarı",
-        "50 Kırmızı Shard",
-        "2 İnek Spawner",
+    b += sec("Ödül", p("Yakalayan oyuncu **50.000 Shard** ve aşağıdaki ödüllerden **biri**ni alır:") + ul([
+        "2 Tavşan Ayağı ve 16 Altın Havuç",
+        "32 Havuç ve 16 Ekmek",
+        "10.000 Shard",
+        "AFK Anahtarı",
+        "1.500 XP",
+        "25 Ruh Küpü",
+        "25.000 Shard",
+        "10 Kırmızı Shard",
+        "Tomurcuk PlumKasa Anahtarı",
+        "İnek Spawner",
     ]))
     b += sec("Kurallar", kv([
         ("Süre", "Tavşan **5 dakika** ortada kalır; kimse yakalayamazsa kaçar."),

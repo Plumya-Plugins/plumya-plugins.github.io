@@ -220,7 +220,7 @@ def _():
         ("Adama kaç kişi ekleyebilirim?",
          "Başlangıçta **4** kişi. Üye sınırı yükseltmesiyle 8, 16 ve 32'ye çıkar. [Ada Yükseltmeleri](../ada-yukseltmeleri/)."),
         ("Meteor ve ejderha ne zaman?",
-         "Meteor her gün 12:00, 18:30, 21:00; ejderha etkinliği her gün 01:15, 12:05 ve 20:00 (GMT+3). Tüm program: `/takvim` ya da [Etkinlik Takvimi](../etkinlik-takvimi/)."),
+         "Meteor Pazartesi ve Perşembe 21:00; ejderha etkinliği Salı ve Cuma 20:00 (GMT+3). Tüm program: `/takvim` ya da [Etkinlik Takvimi](../etkinlik-takvimi/)."),
         ("Bir oyuncuyu nasıl raporlarım?",
          "`/rapor <oyuncu>` yaz, menüden nedeni seç ve onayla. 60 saniyede bir rapor gönderebilirsin, en fazla 3 açık raporun olabilir. [Rapor Sistemi](../rapor/)."),
         ("Neden bir an geri atıldım?",
