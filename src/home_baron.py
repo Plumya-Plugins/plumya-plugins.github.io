@@ -4,20 +4,20 @@ from changelog import CHANGELOG
 
 DESC = "Cevher Baronu rehberi: kaya, damarlar, galeriler, deprem, kasalar, kozmetikler ve etkinlikler."
 
-STEPS = [
-    ("1 · Kayaya vur", "Dev kayaya sol tıkla. Her vuruş para verir. Basılı tutarsan kazma kendi sallanır.", "../cevher-baronu/#nasil-oynanir"),
-    ("2 · Damar aç ve yükselt", "20 damar sırayla açılır. Her damar pasif para üretir, 100 seviyeye kadar yükselir.", "../cevher-baronu/#yukseltmeler"),
-    ("3 · Otomatikleştir", "Oto Kırıcı senin yerine vurur, ambar kazancı biriktirir, konveyör anında satar.", "../cevher-baronu/#yukseltmeler"),
-    ("4 · Deprem yap", "Her şeyi bitirince sıfırlanırsın ama kalıcı çarpan ve kozmetikler kalır. Prestij böyle büyür.", "../baron-prestij/"),
+GUIDES = [
+    ("cevher-baronu", "Kayaya vur, damar aç", "Dev kayaya vur, damarları sırayla aç; madenciler senin yerine kazsın.", "baron/madenciler.webp"),
+    ("baron-prestij", "Deprem ve başarımlar", "Her şeyi bitir, depremle yeniden başla, kalıcı çarpanı büyüt.", "baron/damarlar.webp"),
+    ("baron-kasalar", "Kasalar ve kozmetikler", "Günlük, Baron ve Gardırop kasalarını aç; 100'den fazla görünüş topla.", "baron/kasalar.webp"),
 ]
 
-GUIDES = [
-    ("Rehber ve yükseltmeler", "Oyunun tamamı: spawn, menü, yükseltmeler, galeriler, komutlar.", "cevher-baronu", "Başla"),
-    ("Prestij (Deprem)", "Depremin şartları, ne sıfırlanır, ne kalır, çarpan nasıl büyür.", "baron-prestij", "Gelişim"),
-    ("Başarımlar", "79 başarım, ödülleri ve L ekranındaki yeri.", "baron-basarimlar", "Gelişim"),
-    ("Kasalar", "Günlük, Baron ve Gardırop kasası; ödül listeleri ve şanslar.", "baron-kasalar", "Ödül"),
-    ("Kozmetikler", "Kıyafet, pet, binek, efekt, ses, emote; 100'den fazla görünüş.", "baron-kozmetikler", "Ödül"),
-    ("Etkinlikler", "Altın Saat, Kaçak Köstebekler, Meteor ve Sohbet etkinliği.", "baron-etkinlikler", "Etkinlik"),
+JOURNEY = [
+    ("cevher-baronu", "Kayaya vur"),
+    ("cevher-baronu", "Damar aç"),
+    ("cevher-baronu", "Oto Kırıcı ve ambar"),
+    ("baron-prestij", "Deprem yap"),
+    ("baron-basarimlar", "Başarımlar"),
+    ("baron-kasalar", "Kasalar"),
+    ("baron-etkinlikler", "Etkinlikler"),
 ]
 
 COMMANDS = [
@@ -30,13 +30,18 @@ COMMANDS = [
 
 
 def render(settings, prefix=""):
-    g = cards([(t, d, f"{prefix}{slug}/", tag) for t, d, slug, tag in GUIDES], cols=3)
-    s = "".join(f'<li><a href="{esc(h.replace("../", prefix))}"><b>{esc(t)}</b><span>{esc(d)}</span></a></li>' for t, d, h in STEPS)
+    guides = "".join(
+        f'<article class="wiki-feature"><img src="{prefix}assets/{image}" alt="" width="1600" height="900" loading="lazy">'
+        f'<div><h2>{esc(title)}</h2><p>{esc(desc)}</p><a href="{prefix}{slug}/" aria-label="{esc(title)} rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article>'
+        for slug, title, desc, image in GUIDES
+    )
+    journey = "".join(f'<li><a href="{prefix}{slug}/">{esc(title)} <span aria-hidden="true">→</span></a></li>' for slug, title in JOURNEY)
     commands = "".join(f'<li><code class="cmd" title="Kopyalamak için tıkla">{esc(c)}</code><span>{esc(d)}</span></li>' for c, d in COMMANDS)
     updates = "".join(f'<li><a href="{prefix}{esc(i["href"])}">{esc(i["title"])}</a><small>{esc(i["date"])} · {esc(i["desc"])}</small></li>'
                       for i in [c for c in CHANGELOG if c["href"].startswith(("cevher-baronu", "baron-"))][:5])
     return f'''<div class="wiki-home">
-<section class="wiki-hero baron" aria-labelledby="wiki-title">
+<section class="wiki-hero" aria-labelledby="wiki-title">
+  <img class="wiki-hero-scene" src="{prefix}assets/baron/spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
   <div class="wiki-hero-copy">
     <h1 id="wiki-title"><img src="{prefix}assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>Cevher Baronu Wiki</span></h1>
     <p>Dev kayaya vur, damarlar aç, madencilerin senin için kazsın. Deprem yap, daha güçlü başla.</p>
@@ -46,8 +51,11 @@ def render(settings, prefix=""):
     </div>
   </div>
 </section>
-<section class="baron-steps" aria-labelledby="bs"><h2 id="bs">Dört adımda oyun</h2><ol>{s}</ol></section>
-<section class="baron-guides" aria-labelledby="bg"><h2 id="bg">Rehberler</h2>{g}</section>
+<section class="wiki-features" aria-label="Cevher Baronu rehberleri">{guides}</section>
+<section class="wiki-journey" aria-labelledby="wiki-journey">
+  <h2 id="wiki-journey">Oyuncu yolculuğu</h2>
+  <ul>{journey}</ul>
+</section>
 <aside class="wiki-home-aside" aria-label="Hızlı bilgiler">
   <section class="wiki-panel">
     <h2>Sunucu bilgileri</h2>
@@ -57,6 +65,7 @@ def render(settings, prefix=""):
   <section class="wiki-panel">
     <h2>Sık kullanılan komutlar</h2>
     <ul class="wiki-commands">{commands}</ul>
+    <a href="{prefix}cevher-baronu/#komutlar">Tüm komutlar <span aria-hidden="true">→</span></a>
   </section>
   <section class="wiki-panel">
     <h2>Son değişiklikler</h2>
