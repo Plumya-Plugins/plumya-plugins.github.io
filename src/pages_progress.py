@@ -68,6 +68,21 @@ def _():
     ]))
     b += callout("info", "Ödüller", "10, 25, 50, 75 ve 100. seviyelerde Shard ve anahtar ödülü alırsın. 100. seviyede ustalık unvanı kazanırsın.")
     b += p("Sıralamayı `/meslek` menüsünden görebilirsin. Eski `/jobs` ve `/skills` komutları da aynı menüyü açar.")
+    # ZENGIN:meslekler
+    b += sec("Nasıl ilerlersin", steps([
+        ("Mesleğini seç", "`/meslek` menüsünden beş meslekten birini seç. İstediğin zaman değiştirebilirsin; açık slotun kadar meslek aktif olur."),
+        ("İşini yap", "Çiftçiysen ekin hasat et, madenciysen taş ve cevher kaz. Her doğru iş tecrübe ve para kazandırır."),
+        ("Seviye atla", "Seviye arttıkça Shard bonusun büyür. 100. seviye en yüksektir."),
+        ("Ödülleri al", "10, 25, 50, 75 ve 100. seviyelerde Shard ve anahtar ödülü gelir."),
+    ]))
+    b += sec("Rütbeye göre meslek sayısı", table(["Rütbe", "Aynı anda meslek"], [["Rütbesiz", "1"], ["VIP", "2"], ["MVIP", "3"], ["PVIP", "4"]], num=(1,)) + p("Daha çok meslek açmak aynı işlerden daha çok kazanç demektir, ama her mesleğin saatlik para sınırı ayrıdır."))
+    b += sec("İpuçları", ul([
+        "AFK iken kazanç ve tecrübe gelmez; oyunda hareket etmeden beklemek işe yaramaz.",
+        "Can bonusu seviyeyle birlikte gelir; en fazla +20 can (10 kalp) kazanırsın.",
+        "Rütbeyle gelen ek meslek slotları için [Rütbeler](../rutbeler/) sayfasına bak.",
+    ]))
+    b += sec("Sık sorulanlar", details("Eski /jobs ve /skills komutları ne oldu?", p("Aynı `/meslek` menüsünü açarlar. Meslekler ve beceriler tek sistemde birleşti.")) +
+             details("En iyi meslek hangisi?", p("Yaptığın işe bağlı. Zaten çiftçilik yapıyorsan Çiftçi, madende vakit geçiriyorsan Madenci en doğal seçimdir.")))
     return b
 
 
@@ -83,4 +98,26 @@ def _():
         ["Zümrüt cevheri", "%15"],
     ], num=(1,))
     b += callout("tip", None, "Cevheri yüksek oranda veren bir [Cevher Üreteci](../cevher-ureteci/) hem Shard hem Kırmızı Shard getirir.")
+    # ZENGIN:madencilik-sansi
+    b += sec("Nasıl çalışır", steps([
+        ("Bloğu kır", "Tablodaki bloklardan birini kır. Kendi koyduğun bloklar sayılmaz; yalnızca doğal bloklar ve üreteçten çıkanlar şans atar."),
+        ("Şans atılır", "Her kırışta bir kez, bloğun yüzdesi kadar şansla zar atılır. Tutarsa +1 Kırmızı Shard düşer, tutmazsa bir şey olmaz."),
+        ("Haber gelir", "Ekranın altında “Şanslı buluş: +1” yazısı çıkar. Bir kırışta en fazla +1 düşer."),
+        ("Bakiyene eklenir", "Kırmızı Shard doğrudan hesabına yazılır. Harcama yeri Demirhane'dir ([Demirci](../demirci/))."),
+    ]))
+    b += sec("Ortalama ne kadar kazanırsın", p("Şans yüzdesi, her 100 kırışta ortalama kaç Kırmızı Shard düşeceğini gösterir. Bu bir ortalamadır; kısa sürede az ya da çok çıkabilir.") + table(["Blok", "100 blokta ortalama", "1.000 blokta ortalama"], [
+        ["Taş, Netherrack, Nether altını cevheri, End taşı", "1", "10"],
+        ["Kömür, Demir, Lapis, Redstone, Nether kuvarsı", "2", "20"],
+        ["Elmas cevheri", "7", "70"],
+        ["Ancient Debris", "10", "100"],
+        ["Zümrüt cevheri", "15", "150"],
+    ], num=(1, 2)) + p("Çok taş kırarak da çok cevher kırarak da ilerlersin. Zümrüt ve Ancient Debris az bulunur ama bulduğunda en iyi şans oradadır."))
+    b += sec("İpuçları", ul([
+        "Taş sayısı çok olduğu için en hızlı birikim üreteçte taş kırmaktır. Üreteci yükseltirsen cevher oranı da artar ([Cevher Üreteci](../cevher-ureteci/)).",
+        "Kendi koyduğun bloğu kırıp tekrar koyarak şans kasamazsın; bunlar sayılmaz.",
+        "Kırmızı Shard ayrı bir para birimidir. Shard ile karıştırma: [Para Birimleri](../para-birimleri/).",
+    ]))
+    b += sec("Sık sorulanlar", details("Şanslı buluşta birden fazla Kırmızı Shard düşer mi?", p("Hayır. Her kırışta en fazla +1 düşer.")) +
+             details("Hangi blok en çok Kırmızı Shard getirir?", p("Yüzdesi en yüksek olan **Zümrüt cevheri** (%15). Ardından Ancient Debris (%10) ve Elmas cevheri (%7) gelir.")) +
+             details("Kırmızı Shard başka nereden gelir?", p("Günlük görevler, Skyblock Pass ve Ejderha etkinliği de verir. Tam liste: [Para Birimleri](../para-birimleri/).")))
     return b

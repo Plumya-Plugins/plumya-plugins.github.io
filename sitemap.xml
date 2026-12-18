@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wiki.plumya.net/</loc></url>
+  <url><loc>https://wiki.plumya.net/skyblock/</loc></url>
+  <url><loc>https://wiki.plumya.net/baron/</loc></url>
   <url><loc>https://wiki.plumya.net/baslangic/</loc></url>
-  <url><loc>https://wiki.plumya.net/giris-kayit/</loc></url>
-  <url><loc>https://wiki.plumya.net/kurallar/</loc></url>
   <url><loc>https://wiki.plumya.net/komutlar/</loc></url>
   <url><loc>https://wiki.plumya.net/menu-ve-warplar/</loc></url>
   <url><loc>https://wiki.plumya.net/afk/</loc></url>
-  <url><loc>https://wiki.plumya.net/sss/</loc></url>
   <url><loc>https://wiki.plumya.net/cevher-baronu/</loc></url>
   <url><loc>https://wiki.plumya.net/baron-prestij/</loc></url>
   <url><loc>https://wiki.plumya.net/baron-basarimlar/</loc></url>
@@ -49,7 +48,10 @@
   <url><loc>https://wiki.plumya.net/duello/</loc></url>
   <url><loc>https://wiki.plumya.net/lonca/</loc></url>
   <url><loc>https://wiki.plumya.net/parti/</loc></url>
-  <url><loc>https://wiki.plumya.net/rapor/</loc></url>
   <url><loc>https://wiki.plumya.net/minionlar-spawnerlar/</loc></url>
   <url><loc>https://wiki.plumya.net/cift-bolgesi/</loc></url>
+  <url><loc>https://wiki.plumya.net/giris-kayit/</loc></url>
+  <url><loc>https://wiki.plumya.net/kurallar/</loc></url>
+  <url><loc>https://wiki.plumya.net/sss/</loc></url>
+  <url><loc>https://wiki.plumya.net/rapor/</loc></url>
 </urlset>

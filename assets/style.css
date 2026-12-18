@@ -499,3 +499,39 @@ h1, .content h2, .content h3, .card-title, .step-title, .stat dd { font-weight: 
 @media print {
   :root { --bg: #fff; --bg-raised: #fff; --surface: #fff; --surface-2: #eee; --text: #000; --text-2: #222; --muted: #444; --accent: #111; --sky: #111; --line: #aaa; --line-soft: #ccc; }
 }
+
+/* —— Sunucu seçimi ve Cevher Baronu anasayfası —— */
+.shell.solo { display: block; }
+.srv-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; }
+.srv-switch a { padding: 7px 6px; border-radius: 9px; text-align: center; font-size: 13.5px; font-weight: 650; color: var(--text-2); text-decoration: none; }
+.srv-switch a:hover { background: var(--accent-soft); color: var(--text); }
+.srv-switch a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.srv-pick { max-width: 1120px; margin: 0 auto; padding: clamp(28px, 6vw, 76px) clamp(16px, 4vw, 48px); }
+.srv-head { text-align: center; margin-bottom: 32px; }
+.srv-head img { display: block; width: min(70%, 300px); height: auto; margin: 0 auto 6px; }
+.srv-head h1 { margin: 0; font: clamp(1.6rem, 3.4vw, 2.4rem)/1.1 var(--font-head); color: var(--accent); }
+.srv-head p { margin: 12px auto 0; max-width: 54ch; color: var(--text-2); }
+.srv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 28px); }
+.srv-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-raised); color: var(--text); text-decoration: none; transition: transform .18s, border-color .18s; }
+.srv-card:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+.srv-card img, .srv-art { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+.srv-art { background: radial-gradient(circle at 25% 30%, #ff6b8f55, transparent 55%), radial-gradient(circle at 80% 70%, #ffd36b33, transparent 50%), linear-gradient(135deg, #1d1226, #130c17); position: relative; }
+.srv-art::after { content: "⛏"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 4.2rem; opacity: .55; }
+.srv-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 22px; flex: 1; }
+.srv-body h2 { margin: 0; font: clamp(1.5rem, 2.8vw, 2.1rem)/1.1 var(--font-head); text-transform: uppercase; }
+.srv-card.baron h2 { color: #ff8da9; }
+.srv-body p { margin: 0; color: var(--text-2); }
+.srv-body ul { margin: 0; padding-left: 1.1em; color: var(--text-2); font-size: .93rem; }
+.srv-go { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 700; }
+.wiki-hero.baron { background: radial-gradient(circle at 20% 25%, #ff6b8f40, transparent 50%), radial-gradient(circle at 85% 70%, #ffd36b26, transparent 45%), linear-gradient(135deg, #20142b, #151721); }
+.wiki-hero.baron::after { display: none; }
+.baron-steps, .baron-guides { padding: clamp(18px, 3vw, 40px) clamp(14px, 4vw, 64px) 0; }
+.baron-steps h2, .baron-guides h2 { margin: 0 0 14px; font: clamp(1.15rem, 2.3vw, 1.6rem)/1.2 var(--font-head); padding-bottom: 10px; border-bottom: 2px solid var(--accent-line); }
+.baron-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.baron-steps a { display: block; height: 100%; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+.baron-steps a:hover { background: var(--surface-2); border-color: var(--accent-line); }
+.baron-steps b { display: block; color: var(--accent); margin-bottom: 6px; }
+.baron-steps span { color: var(--text-2); font-size: .92rem; line-height: 1.5; }
+.baron-guides { padding-bottom: clamp(18px, 3vw, 40px); }
+@media (max-width: 900px) { .srv-grid { grid-template-columns: minmax(0, 1fr); } .baron-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .baron-steps ol { grid-template-columns: minmax(0, 1fr); } }

@@ -28,6 +28,18 @@ def _():
     ], cols=3))
     b += callout("tip", "Liman rütbeleri", "Oynayarak kazanılan Bakır, Demir, Altın, Elmas ve Zümrüt kademeleri [Liman](../liman/) sayfasındadır.")
     b += callout("note", None, "Rütbe alımı için mağaza sitesine bak. Bu sayfa avantajları listeler, fiyat içermez.")
+    # ZENGIN:rutbeler
+    b += sec("Rakamlarla karşılaştırma", p("Aşağıdaki örnekler tabloyu somutlaştırır. Ruh küpü çarpanı, düşen miktara uygulanır. İskelet gibi %20 şansla 1 ruh küpü düşüren bir yaratıkta 100 öldürmede ortalama düşüş şöyledir:") + table(["Rütbe", "Çarpan", "100 iskelette ortalama ruh küpü"], [
+        ["Rütbesiz (Tutorial)", "x1", "20"], ["VIP", "x2", "40"], ["MVIP", "x3", "60"], ["PVIP", "x4", "80"],
+    ], num=(1, 2)) + p("Rütbeyle gelen aynı anda meslek sayısı ve açık artırma ilan slotu da artar. Kit, haftada bir alınabilen rütbeye özel eşya paketidir."))
+    b += sec("Hangi rütbe kime uygun", ul([
+        "**VIP:** Kit, 4 ilan, x2 ruh küpü ve 2 meslek isteyen yeni oyuncular için.",
+        "**MVIP:** Çok meslek (3) ve daha çok ilan (6) isteyen orta seviye oyuncular için.",
+        "**PVIP:** Her avantajın en yükseği; 8 ilan, x4 ruh küpü ve 4 meslek.",
+    ]))
+    b += sec("Sık sorulanlar", details("Rütbeler kalıcı mı?", p("Bu sayfa süre bilgisi vermez. Süre ve fiyat için mağaza sitesine bak.")) +
+             details("Rütbesiz oynayabilir miyim?", p("Evet. Rütbesiz başlangıç düzeyi **Tutorial**'dır. Tüm oyun içeriği oynanabilir; rütbe yalnızca ek avantaj verir.")) +
+             details("Oynayarak rütbe kazanılır mı?", p("Ücretli VIP, MVIP, PVIP için hayır. Ama [Liman](../liman/) sayfasındaki Bakır'dan Zümrüt'e kadar kademeleri oynayarak kazanırsın.")))
     return b
 
 
@@ -80,6 +92,20 @@ def _():
         ("Geliştirme", "**Çömelip sağ tık**: hız, bereket, çifte cevher, hazine."),
         ("Market", "Madendeki satıcıdan Usta Kazması, XP, Shard, Ruh Küpü ve anahtarlar alınır. Fiyatlar deste (16 coin) üzerindendir."),
     ])
+    # ZENGIN:maden
+    b += sec("Kazma seviyesi ve cevherler", p("Kazma seviyen hangi cevheri kazabileceğini belirler. Seviye arttıkça yeni bir cevher açılır.") + table(["Kazma seviyesi", "Açılan cevher"], [
+        ["1", "Kömür"], ["2", "Demir"], ["3", "Altın"], ["4", "Elmas"], ["5", "Zümrüt"],
+    ], num=(0,)) + p("Kazmayı geliştirme menüsü çömelip sağ tıkla açılır."))
+    b += sec("Nasıl ilerlersin", steps([
+        ("Portala gir", "Farm bölgesindeki portaldan madene geç."),
+        ("Madenci Ustası'ndan kazma al", "İlk kazmanı usta verir. Normal kazma ya da elle madende kazı yapamazsın."),
+        ("Cevher kaz, coin topla", "Her cevher kendi maden coinini düşürür. Kazdığın cevher 20-40 saniye sonra yenilenir, beklemeden başka damara geç."),
+        ("Kazmanı geliştir", "Çömelip sağ tıkla: hız, bereket, çifte cevher ve hazine yükseltmelerini alırsın."),
+        ("Marketten harca", "Coinlerle Usta Kazması, XP, Shard, Ruh Küpü ve anahtar alırsın. Fiyatlar 1 deste (16 coin) üzerindendir."),
+    ]))
+    b += sec("Sık sorulanlar", details("Madende normal kazmam neden çalışmıyor?", p("Madende yalnızca Madenci Ustası'ndan aldığın özel kazma işe yarar. Normal kazma ve el kazı yapmaz.")) +
+             details("Cevher bitince ne olur?", p("20-40 saniye içinde aynı yerde yeniden belirir. Birkaç damar arasında dolaşmak boşta beklemeyi azaltır.")) +
+             details("Fiyatlardaki deste ne demek?", p("Maden marketinde fiyatlar 1 deste, yani 16 coin üzerinden yazılır.")))
     return b
 
 
@@ -176,6 +202,18 @@ def _():
     b += sec("Spawnerlar", p("Zombi, İskelet (5.000), Blaze ve Enderman (7.000) spawnerları Ruh Küpü Mağazası'nda satılır. Ayrıca Skyblock Pass'ten Zombi ve Blaze, premium bonuslarından Blaze ve Demir Golem spawner çıkar.") +
              p("Spawnerların yaratık üretme hızını adana [Spawner Hızı yükseltmesi](../ada-yukseltmeleri/#spawner-hizi) ile **4 kata** kadar artırabilirsin. Spawnerları taşımak için **İpek Spawner** büyüsünü kullanabilirsin ([Büyüler](../buyuler/))."))
     b += callout("tip", "Madenci başlangıcı", "Pass'in ilk adımlarından **Madenci Minion** ve **Çiftçi Minion** ödülü alırsın; ilk minionunu ruh küpü harcamadan edinebilirsin.")
+    # ZENGIN:minionlar-spawnerlar
+    b += sec("Hangisini seç", table(["Amacın", "Öneri"], [
+        ["Ekin hasat etmek", "Farmer Minion"], ["Odun kesmek", "Lumberjack Minion"], ["Taş ve cevher kazmak", "Miner Minion"],
+        ["Balık tutmak", "Fisher Minion"], ["Yerdeki eşyayı toplamak", "Collector Minion"], ["Yaratık öldürmek", "Slayer Minion"],
+    ]))
+    b += sec("Maliyet", p("Minionların her biri **3.000 ruh küpü**. Spawnerlar: Zombi ve İskelet **5.000**, Blaze ve Enderman **7.000**. Ruh küpünü yaratık öldürerek kazanırsın ([Ruh Küpü](../ruh-kupu/)), rütben çarpanı artırır."))
+    b += sec("İpuçları", ul([
+        "İlk minionunu harcamadan almak için [Skyblock Pass](../skyblock-pass/)'in ilk adımlarını tamamla: Madenci ve Çiftçi Minion ödülü verir.",
+        "Spawner hızı yükseltmesi hızı en fazla 4 kata çıkarır; önce adanın yükseltmesine bak ([Ada Yükseltmeleri](../ada-yukseltmeleri/)).",
+        "Spawner'ı yerinden kaldırmak için İpek Spawner büyüsü gerekir ([Büyüler](../buyuler/)).",
+    ]))
+    b += sec("Sık sorulanlar", details("Seller ve Crafter minion nereden alınır?", p("Ruh küpü mağazasında satılmaz; Pass premium ödülüdür.")))
     return b
 
 

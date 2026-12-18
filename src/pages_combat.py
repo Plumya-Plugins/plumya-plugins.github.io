@@ -149,6 +149,20 @@ def _():
         ["Yeşil Çekirdek", "Eşya dövmek, `/forge`"],
         ["Alev Çekirdeği", "Eşya dövmek, `/forge`"],
     ]))
+    # ZENGIN:ozel-esyalar
+    b += sec("Eşya nasıl edinilir", steps([
+        ("Çekirdekleri topla", "Karanlık, Yeşil ve Alev çekirdeği eşya dövmek için kullanılır; oyun içinden kazanırsın."),
+        ("Demirciye git", "`/forge` ile tarife bak ve eşyayı dövdür ([Demirci](../demirci/))."),
+        ("Anahtarları kullan", "Zindan Anahtarı `/dungeon`'da, kasa anahtarları `/warp crates`'ta kullanılır."),
+    ]))
+    b += sec("Hangi silah kime", ul([
+        "**Hızlı vuruş isteyenler:** Zindan Kılıcı (hız 2,2) ve Alev Kılıcı (hız 1,9).",
+        "**Ağır vuruş isteyenler:** İblis Tırpanı (hasar 13) ve Siber Tırpan (hasar 14), ama çok yavaştırlar (0,7 ve 0,4).",
+        "**Uzaktan savaşanlar:** Karanlık Yayı, Kral Yayı (maks. can +1, zırh +2) ve Ruh Yayı (maks. can +2).",
+        "**Madenciler:** Enerji Kazması (verim +8) ve Tanrı Kazması (verim +10).",
+    ]))
+    b += sec("Sık sorulanlar", details("Bu eşyaları komutla alabilir miyim?", p("Hayır. Hepsini oyun içinden kazanırsın.")) +
+             details("Zindan Anahtarı kimde harcanır?", p("Zindana giriş için 1 anahtar gerekir ve parti lideri harcar.")))
     return b
 
 
@@ -193,6 +207,19 @@ def _():
         "Diğer kasalardan (bir kasa başka bir kasanın anahtarını verebilir)",
     ]))
     b += sec("AFK Kasası", p("**AFK Sandık Anahtarı** ile açılır. 31 ödüllü en geniş kasadır: elmas, altın, demir, obsidyen ve anahtarlar çıkar. AFK anahtarı [Skyblock Pass](../skyblock-pass/) premium bonuslarından da çıkar."))
+    # ZENGIN:kasalar
+    b += sec("Kasa nasıl açılır", steps([
+        ("Kasa alanına git", "`/warp crates` ile kasaların durduğu alana gel."),
+        ("Anahtarı hazırla", "Her kasanın kendi anahtarı vardır: kasanın adıyla aynı anahtarı envanterinde taşımalısın."),
+        ("Kasaya tıkla", "Kasaya tıkla; ödül çıkar. Ödüller önceden `/cratesui` ya da `/menu` → **Kasa Listesi** ile görülür."),
+        ("Yeni anahtar çıkarsa", "Bazı kasalar başka kasanın anahtarını verir; onu da aynı alanda kullanırsın."),
+    ]))
+    b += sec("Hangisini ne zaman aç", table(["Kasa", "Ödül sayısı", "Not"], [
+        ["Tomurcuk", "19", "PlumKasa serisinin ilki."], ["Çiçek", "17", "PlumKasa serisinin ikincisi."], ["Meyve", "7", "PlumKasa serisinin üçüncüsü; en az ödüllü kasa."], ["AFK", "31", "En geniş ödül listesi: elmas, altın, demir, obsidyen ve anahtarlar."],
+    ], num=(1,)))
+    b += sec("Sık sorulanlar", details("Anahtarım yoksa ne yaparım?", p("Anahtarlar [Skyblock Pass](../skyblock-pass/) adımlarından, [Ejderha](../ejderha/) sıralamasından ve diğer kasalardan gelir.")) +
+             details("Ödülleri açmadan görebilir miyim?", p("Evet. `/cratesui` ya da `/menu` içindeki **Kasa Listesi** ödülleri önizler.")) +
+             details("Zindan anahtarı nereden çıkar?", p("Kasaların içinden çıkabilir; bir kasa seni üst kasaya ya da zindana taşıyabilir.")))
     return b
 
 
@@ -208,4 +235,21 @@ def _():
         [f"PVIP (`pvip`) {badge('PVIP', 'lethal')}", "7 gün", "Elmas zırh seti (Koruma II, Kırılmazlık II), Verim IV · Servet II netherite kazma, 8 altın elma, 3 netherite parçası, 5 elmas"],
     ])
     b += callout("info", "Rütbe kiti", "VIP, MVIP ve PVIP kitleri ilgili rütbeyi gerektirir. [Rütbeler](../rutbeler/)")
+    # ZENGIN:kitler
+    b += sec("Kit nasıl alınır", steps([
+        ("Menüyü aç", "`/kits` yaz. İlk sayfada Yemek, Başlangıç ve VIP kitleri görünür."),
+        ("Sayfa değiştir", "**İleri** ile MVIP ve PVIP kitlerine geçersin."),
+        ("Kiti al", "Kite tıkla ya da doğrudan `/kit <ad>` yaz. Örnek: `/kit newbie`."),
+        ("Beklemeyi bil", "Aldıktan sonra kitin bekleme süresi başlar. Yemek kiti 30 dakikada, diğerleri 7 günde bir yenilenir."),
+    ]))
+    b += sec("Hangi kit ne işe yarar", table(["Kit", "Ne zaman kullan"], [
+        ["Yemek", "Açlığın bitince. 30 dakikada bir alınabildiği için en sık kullanılan kittir."],
+        ["Başlangıç", "Yeni başlayanlara. İlk ekipman: zincir zırh, demir kazma, taş kılıç, su ve lav kovası."],
+        ["VIP", "İlk rütbe. Demir ekipman, Servet I demir kazma ve 3 altın elma."],
+        ["MVIP", "Elmas ekipman. Servet II elmas kazma ve elmas balta."],
+        ["PVIP", "En güçlü kit. Netherite kazma (Verim IV, Servet II), 8 altın elma ve 3 netherite parçası."],
+    ]))
+    b += sec("Sık sorulanlar", details("Rütbem yoksa VIP kitini alabilir miyim?", p("Hayır. VIP, MVIP ve PVIP kitleri ilgili rütbeyi gerektirir.")) +
+             details("Kit haftada bir mi yoksa her kit ayrı mı bekliyor?", p("Her kitin kendi bekleme süresi var: Yemek 30 dakika, Başlangıç ve rütbe kitleri 7 gün.")) +
+             details("Kitleri nereden görürüm?", p("`/kits` menüsünde hepsi listelenir; her kitin üstünde içeriği yazar.")))
     return b

@@ -92,6 +92,18 @@ def _():
         ["Seviye 3 → 4", "64", "32", "9.000.000"],
     ], num=(1, 2, 3)))
     b += callout("info", None, "Cevher üretecinin yükseltmesi ayrı bir sistemdir: [Cevher Üreteci](../cevher-ureteci/).")
+    # ZENGIN:ada-yukseltmeleri
+    b += sec("Toplam maliyet", p("Tabloların fiyatlarını toplayarak bir yükseltmenin en üst seviyeye kaç Shard tuttuğunu görebilirsin.") + table(["Yükseltme", "Toplam (Shard)"], [
+        ["Sınır büyüklüğü", "260.000"], ["Üye sınırı", "900.000"], ["Ekin büyümesi", "1.600.000"],
+        ["Spawner hızı", "4.000.000"], ["Gelişmiş düşürme", "8.000.000"], ["Huni ve vagon (her biri)", "13.000.000"],
+    ], num=(1,)))
+    b += sec("Hangi sırayla alınır", ul([
+        "**Önce sınır ve üye:** Ucuzdur ve adanı büyütür, arkadaşlarını davet etmeni sağlar.",
+        "**Sonra ekin:** Çiftçilikle uğraşıyorsan 100.000 Shard ile başlayan ekin hızı hızlı geri döner.",
+        "**En son spawner, düşürme, huni:** Bunlar en pahalı olanlardır; adan üretim yapmaya başlayınca al.",
+    ]))
+    b += sec("Sık sorulanlar", details("Yükseltmeleri nereden alırım?", p("`/is upgrade` menüsünden, Shard ile.")) +
+             details("Cevher üretecini de buradan mı yükseltirim?", p("Hayır. Cevher üretecinin yükseltmesi ayrı bir sistemdir; bkz. Cevher Üreteci sayfası.")))
     return b
 
 
@@ -144,6 +156,19 @@ def _():
         ("Ziyaretçi gelsin", "Oyuncular reklama tıklar ve adana ışınlanır."),
     ]))
     b += callout("note", None, "Ödeme **Shard** ile yapılır.")
+    # ZENGIN:ada-reklamlari
+    b += sec("Maliyet ve sıra", p("Sıran tamamen ödediğin tutara bağlıdır. 60 dakikalık yayın için en az 100 Shard ödersin; bu dakikada yaklaşık 1,7 Shard eder. Listede aynı anda 28 reklam görünür, ilk 3 reklam parlar ve daha çok dikkat çeker.") + table(["Sıra", "Görünüm"], [
+        ["1 – 3", "Parlayan, listenin en üstü"], ["4 – 28", "Normal görünüm, ödemeye göre sıralı"], ["28'den sonra", "Listede görünmez; Shard ekleyerek yükselebilirsin"],
+    ]))
+    b += sec("İpuçları", ul([
+        "Açıklamanı kısa ve net yaz (en çok 50 karakter): ne sunduğunu söyle. Örnek: “Ücretsiz kit, çiftlik turu”.",
+        "Reklam vermeden önce adanın ziyaretçilere açık olduğunu kontrol et. Kilitli ada reklam edilemez.",
+        "Onaylamadan önce tahmini sıranı görürsün; sıra beğenmezsen tutarı artır.",
+        "Reklam 60 dakika sonra kendiliğinden biter. Bitince yeniden vermen gerekir.",
+    ]))
+    b += sec("Sık sorulanlar", details("Reklam için hangi para birimi?", p("**Shard**. Bakiyeni `/menu` üstünden görürsün; para birimleri için [Para Birimleri](../para-birimleri/) sayfasına bak.")) +
+             details("Güçlendirme ne işe yarar?", p("Aktif reklamına Shard ekleyerek listedeki sıranı yükseltirsin. Güçlendirme sunucuya duyurulur.")) +
+             details("Takma adlar neler?", p("`/reklam` yerine `/ad`, `/islandad` ya da `/adreklam` yazabilirsin.")))
     return b
 
 
@@ -290,4 +315,23 @@ def _():
         ("Savaş", "Savaşta uçuş kapanır; kısa bir süre tekrar açılamaz."),
         ("Hareketsizlik", "3 dakika kıpırdamazsan uçuş kapanır."),
     ]))
+    # ZENGIN:ucus
+    b += sec("Nasıl başlarsın", steps([
+        ("Adana git", "Uçuş yalnızca adalarda çalışır. Kendi adana ya da ziyaretçi olarak başkasının adasına git."),
+        ("Uçuşu aç", "`/fly` yaz. Aynı komut uçuşu kapatır. İlk girişte 10 dakika hediye süren vardır."),
+        ("Ayarla", "`/flymenu` ile süre mağazasını, hızı ve efektleri aç."),
+        ("Süreni kontrol et", "`/fly sure` kalan süreni gösterir. Süre yalnızca havadayken azalır."),
+    ]))
+    b += sec("Süre fiyatı karşılaştırması", p("Uzun süre alırsan dakika başına maliyet düşer. Aşağıdaki oranlar fiyatın süreye bölünmesiyle hesaplanmıştır.") + table(["Süre", "Fiyat (Shard)", "Dakika başına Shard"], [
+        ["10 dakika", "10.000", "1.000"], ["30 dakika", "25.000", "833"], ["1 saat", "45.000", "750"], ["3 saat", "120.000", "667"], ["1 gün", "750.000", "521"],
+    ], num=(1, 2)))
+    b += sec("İpuçları", ul([
+        "Sürenin yalnızca havadayken azaldığını unutma: yere inip beklemek süreni harcamaz.",
+        "3 dakika kıpırdamazsan uçuş kapanır. Uzun süre beklemeden önce yere inmen daha güvenli.",
+        "Savaşa girersen uçuş kapanır ve kısa bir süre tekrar açılamaz.",
+        "PVIP ve Zümrüt II oyuncuların süresi sınırsızdır; onlar süre almak zorunda değil.",
+    ]))
+    b += sec("Sık sorulanlar", details("Başkasının adasında uçabilir miyim?", p("Evet. Ziyaretçiyken de uçabilirsin; yeter ki ada içinde ol.")) +
+             details("Efektleri nasıl alırım?", p("Her efekt 25 Kredi'dir, bir kez alınır ve kalıcıdır. Efektler `/flymenu` içindeki efekt bölümündedir.")) +
+             details("Uçuş hızı nasıl değişir?", p("`/fly hiz <1-3>` yaz ya da menüden seç. Hızlı VIP ve üstüne, Turbo MVIP ve üstüne açıktır.")))
     return b

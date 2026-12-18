@@ -85,6 +85,16 @@ def _():
         ["[Büyü kutuları](../buyuler/)", "Rastgele büyü kitabı", "100 – 500"],
         ["[Demirci](../demirci/)", "Ruh Yayı / Kral Yayı tarifi", "5.000"],
     ], num=(2,)))
+    # ZENGIN:ruh-kupu
+    b += sec("Ruh küpü kazanmanın yolları", ul([
+        "**En hızlı:** Warden (150), Wither (70) ve Ejderha (50) %100 şansla düşer; ama güçlü yaratıklardır.",
+        "**Düzenli:** Zombi köylü (%100, 2 adet) ve Piglin (%100, 1 adet) her öldürdüğünde garanti verir.",
+        "**Yan gelir:** Cadı %50 ihtimalle 2 adet verir; sıradan yaratıklar %20 ihtimalle 1 adet düşürür.",
+    ]))
+    b += sec("Örnek hesap", p("MVIP'sen çarpanın x3'tür. Bir Wither öldürürsen 70 × 3 = **210 ruh küpü** alırsın. Aynı Wither'ı rütbesiz öldürürsen 70 alırsın."))
+    b += sec("Sık sorulanlar", details("Ölünce ruh küpü kaybeder miyim?", p("Hayır. Ölünce ruh küpü kaybetmezsin.")) +
+             details("Başkasına gönderebilir miyim?", p("Evet: `/soul send <oyuncu> <miktar>`. Kendine gönderemezsin.")) +
+             details("Çarpan neye uygulanır?", p("Düşen ruh küpü miktarına. Ejderha etkinliğinde düşen 50 ruh küpü de çarpanla artar.")))
     return b
 
 
@@ -164,4 +174,24 @@ def _():
         ("Envanter", "Envanteri dolu olan oyuncu takasa daha fazla eşya ekleyemez."),
         ("Para birimleri", "Takasa **Shard** ve **Kırmızı Shard** da ekleyebilirsin."),
     ]))
+    # ZENGIN:acik-artirma-takas
+    b += sec("Açık artırmada ilk ilanın", steps([
+        ("Eşyayı ele al", "Satmak istediğin eşyayı elinde tut."),
+        ("İlanı ver", "`/ah sell <fiyat>` yaz. İstersen para birimini ve adedi de ekle: `/ah sell <fiyat> [para birimi] [adet]`."),
+        ("Bekle", "Başka oyuncular `/ah` ile ilanını görür ve teklif verir."),
+        ("Slot sınırını bil", "Aynı anda koyabileceğin ilan sayısı rütbene bağlıdır: rütbesiz 2, VIP 4, MVIP 6, PVIP 8."),
+    ]))
+    b += sec("Takas nasıl yapılır", steps([
+        ("İstek gönder", "`/trade <oyuncu>` yaz ya da karşındakine Shift + sağ tık yap."),
+        ("Kabul et", "Karşı oyuncu 60 saniye içinde kabul etmezse istek düşer."),
+        ("Eşyaları ekle", "Yakında olmalısınız (en fazla 10 blok). Shard ve Kırmızı Shard da ekleyebilirsin."),
+        ("Onayla", "İki taraf onaylayınca 5 saniye beklenir; sonra takas tamamlanır."),
+    ]))
+    b += sec("Hangisini seç", table(["", "Açık artırma", "Takas"], [
+        ["Kiminle", "Herkese açık", "Seçtiğin tek oyuncu"], ["Fiyat", "Sen belirlersin, teklif gelir", "Karşılıklı eşya ve para"],
+        ["Ne zaman", "Alıcı sonra gelebilir", "İki oyuncu da aynı anda yanda olmalı"],
+    ]))
+    b += sec("Sık sorulanlar", details("Takas güvenli mi?", p("Evet. İki taraf da onay verince tamamlanır; onaydan sonra 5 saniyelik bekleme vardır.")) +
+             details("İlan slotum doluysa?", p("Mevcut ilanlarından biri bitmeden yenisini koyamazsın. Liman rütben Elmas I ve üstüyse 5 ilan verebilirsin, hangisi büyükse o geçerli.")) +
+             details("Hangi komutlar aynı işi yapar?", p("`/ah` yerine `/pa`, `/auctionhouse` ya da `/pauction` yazabilirsin.")))
     return b

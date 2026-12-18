@@ -32,6 +32,19 @@ def _():
         ("Süre", "Katılım tamamlanınca 5 dakikalık geri sayım, ardından arenada 5 dakika."),
     ]))
     b += callout("note", None, "Saatler yöneticiler tarafından değiştirilebilir; güncel program için `/takvim` yaz.")
+    # ZENGIN:etkinlik-takvimi
+    b += sec("Haftalık özet", table(["Gün", "Etkinlik"], [
+        ["Pazartesi", "Meteor 21:00"], ["Salı", "Ejderha 20:00"], ["Çarşamba", "Ada Etkinliği 18:00"], ["Perşembe", "Meteor 21:00"],
+        ["Cuma", "Ejderha 20:00"], ["Cumartesi", "Ada Etkinliği 18:00 · Mezat 21:00"], ["Pazar", "Piyango 21:00"],
+    ]) + p("Altın Tavşan haftada bir, 19:00 ile 23:00 arasında sürpriz bir saatte başlar. Saatler Türkiye saatidir."))
+    b += sec("Nasıl katılırsın", steps([
+        ("Panoya bak", "Spawn'daki Etkinlik Takvimi panosu sıradaki etkinliği ve geri sayımı gösterir."),
+        ("Menüyü aç", "`/takvim` yaz. Bir etkinliğin simgesine tıklarsan ilgili komut çalışır."),
+        ("Zamanında gel", "Etkinlik başlamadan duyuru gelir. Katılım gerektirenlerde (Ada Etkinliği) komutla katıl."),
+    ]))
+    b += sec("Sık sorulanlar", details("Ada Etkinliği iptal olur mu?", p("Evet. Sunucuda 3 kişiden az oyuncu varsa o saatteki etkinlik atlanır.")) +
+             details("Saatler değişir mi?", p("Yöneticiler saatleri değiştirebilir. Güncel program için her zaman `/takvim` yaz.")) +
+             details("Ada Etkinliğine kaç kişi katılır?", p("En az 2, en fazla 5 oyuncu. Katılım 5 dakika açık kalır, ardından 5 dakikalık geri sayım ve arenada 5 dakika oynanır.")))
     return b
 
 
@@ -57,6 +70,16 @@ def _():
         ["Tecrübe", "350"],
     ]))
     b += callout("tip", None, "Meteor günü ve saati sabit olduğu için önceden spawn'a gelip beklemek avantaj sağlar.")
+    # ZENGIN:meteor
+    b += sec("Zaman çizelgesi", table(["Ne zaman", "Ne olur"], [
+        ["Düşmeden 5 dakika önce", "İlk geri sayım duyurusu"], ["1 dakika önce", "İkinci duyuru"], ["30 saniye önce", "Üçüncü duyuru"],
+        ["10 saniye önce", "Son duyuru"], ["Meteor düşer", "Gökten iner, patlar, yanar"], ["Düştükten yaklaşık 5 dakika sonra", "Meteor kaybolur; ödül alma süresi biter"],
+    ]))
+    b += sec("Ortalama ödül", p("Sekiz ödülün her biri **%12,5** şansla çıkar. Yalnızca Shard ödüllerine bakarsan (1.000, 500 ve 100) bir meteordan ortalama **200 Shard** beklersin: (1.000 + 500 + 100) ÷ 8. Tecrübe ödülleri ortalama 69 XP, altın elma ve yiyecek paketi de ayrıca çıkar.") +
+             table(["Ödül türü", "Çıkma şansı"], [["Shard (3 farklı miktar)", "%37,5"], ["Tecrübe (3 farklı miktar)", "%37,5"], ["Altın elma", "%12,5"], ["Yiyecek paketi", "%12,5"]], num=(1,)))
+    b += sec("Sık sorulanlar", details("Meteor nereye düşer?", p("Spawn çevresindeki sabit noktalara. Geri sayım duyurusu gelince `/spawn` ile gel, düşen yeri görürsün.")) +
+             details("Geç kalırsam?", p("Meteor yerde yaklaşık 5 dakika durur. Süre dolarsa ödül alamazsın.")) +
+             details("Birden çok oyuncu aynı meteoru alabilir mi?", p("Sayfadaki bilgiye göre meteoru bulan ve toplayan ödül alır. Kalabalık yerde önce ulaşan avantajlıdır, bu yüzden önceden spawn'da beklemek işe yarar.")))
     return b
 
 
@@ -81,6 +104,17 @@ def _():
     ]))
     b += callout("note", "Ruh küpü", "Ender Ejderhası öldüğünde ayrıca **50 ruh küpü** düşer (%100 şans). Rütbe çarpanın bunu artırır. [Ruh Küpü](../ruh-kupu/)")
     b += callout("tip", None, "Katılan herkes ödül aldığı için, sıralamada olmasan da etkinliğe girip hasar vermen giriş ücretinden kârlıdır.")
+    # ZENGIN:ejderha
+    b += sec("Etkinliğe katılma adımları", steps([
+        ("Zamanı bekle", "Salı ve Cuma 20:00'de başlar. Öncesinde sohbette ve ekranda duyuru çıkar."),
+        ("Katıl", "Etkinlik sürerken `/dragon join` yaz. 1.000 Shard giriş ücretin alınır."),
+        ("Hasar ver", "Ejderhaya en çok hasarı verenler sıralamaya girer. Süre 15 dakikadır."),
+        ("Ödülünü al", "Etkinlik bitince ödüller otomatik verilir."),
+    ]))
+    b += sec("Kâr hesabı", p("Giriş ücreti 1.000 Shard, katılan herkesin ödülü en az 5.000 Shard ve 2 Kırmızı Shard'dır. Yani sıralamaya girmesen bile kâr edersin."))
+    b += sec("Sık sorulanlar", details("Bağlantım koparsa ne olur?", p("Sunucudan çıkıp geri girersen etkinliğe otomatik dönersin ve hasar istatistiklerin korunur.")) +
+             details("Etkinlikten çıkıp tekrar girersem?", p("`/dragon leave` ile çıkarsan tekrar girişte ücret yeniden alınır.")) +
+             details("Son vuruş neden önemli?", p("Ejderhayı öldüren son vuruş 10.000 Shard ve 1 Tomurcuk PlumKasa anahtarı verir. Ejderhaya yaptığın her son vuruş da 2.500 Shard kazandırır.")))
     return b
 
 
@@ -102,6 +136,13 @@ def _():
         ("Geçen hafta", "`/piyango` ekranında geçen haftanın kazananı ve aldığı ikramiye yazar."),
     ]))
     b += callout("tip", "Örnek", "Hafta boyunca toplam 1.000 bilet satıldıysa havuz **5.000.000 Shard** olur ve kazanan **4.000.000 Shard** alır.")
+    # ZENGIN:piyango
+    b += sec("İhtimaller ve beklenti", p("Şansın, senin biletlerinin toplam biletlere oranıdır.") + table(["Senin biletin", "Toplam bilet", "Şansın"], [
+        ["1", "100", "%1"], ["10", "100", "%10"], ["50", "500", "%10"], ["300 (üst sınır)", "1.000", "%30"],
+    ]) + p("Ödül, satılan bilet sayısı × 5.000 Shard'ın %80'idir. 300 bilet almak 1.500.000 Shard'a mal olur; ödülün bundan büyük olması için havuzun yeterince dolması gerekir."))
+    b += sec("Sık sorulanlar", details("Çekiliş yapılmazsa param ne olur?", p("Haftada en az 2 farklı oyuncu bilet almazsa çekiliş yapılmaz ve herkesin parası iade edilir.")) +
+             details("Kaç bilet alabilirim?", p("Bir hafta içinde en fazla 300. Kalan hakkın alım mesajında görünür.")) +
+             details("Sonucu nasıl görürüm?", p("`/piyango` ekranında geçen haftanın kazananı ve ikramiyesi yazar.")))
     return b
 
 

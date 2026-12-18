@@ -193,6 +193,14 @@ def _():
         ["Meyve PlumKasa Anahtarı", "1.500", "25 saat"],
     ], num=(1,)), anchor="afk-marketi")
     b += callout("note", None, "Hareket etmek, sohbete yazmak ya da bir şeye tıklamak AFK modunu bitirir. AFK olman seni oyundan atmaz.")
+    # ZENGIN:afk
+    b += sec("Ne kadar beklersen ne alırsın", p("Saatte 60 Ay Jetonu kazanırsın. Sık hedefler:") + table(["Hedef", "Jeton", "Bekleme"], [
+        ["Meyve PlumKasa Anahtarı", "1.500", "25 saat"], ["Farmer Minion", "400", "6 saat 40 dakika"], ["Çiçek PlumKasa Anahtarı", "600", "10 saat"],
+        ["25.000 Shard", "100", "1 saat 40 dakika"],
+    ]))
+    b += sec("Sık sorulanlar", details("AFK olunca sunucudan atılır mıyım?", p("Hayır. AFK olman seni oyundan atmaz.")) +
+             details("AFK'dan nasıl çıkarım?", p("Hareket et, sohbete yaz ya da bir şeye tıkla. Skyblock'a dönmek için `/skyblock` yaz.")) +
+             details("Jeton nerede harcanır?", p("`/afkmarket` ya da `/shop` → AFK Marketi.")))
     return b
 
 

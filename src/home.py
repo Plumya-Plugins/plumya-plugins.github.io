@@ -28,33 +28,33 @@ COMMANDS = [
 ]
 
 
-def render(settings):
+def render(settings, prefix=""):
     store = (f'<div><dt>Mağaza</dt><dd><a href="{esc(settings.STORE_URL)}">{esc(settings.STORE_LABEL)}</a></dd></div>'
              if settings.STORE_URL else "")
     guides = "".join(
-        f'<article class="wiki-feature"><img src="assets/{image}" alt="" width="1600" height="900" loading="lazy">'
-        f'<div><h2>{title}</h2><p>{desc}</p><a href="{slug}/" aria-label="{title} rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article>'
+        f'<article class="wiki-feature"><img src="{prefix}assets/{image}" alt="" width="1600" height="900" loading="lazy">'
+        f'<div><h2>{title}</h2><p>{desc}</p><a href="{prefix}{slug}/" aria-label="{title} rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article>'
         for slug, title, desc, image in GUIDES
     )
-    journey = "".join(f'<li><a href="{slug}/">{title} <span aria-hidden="true">→</span></a></li>' for slug, title in JOURNEY)
+    journey = "".join(f'<li><a href="{prefix}{slug}/">{title} <span aria-hidden="true">→</span></a></li>' for slug, title in JOURNEY)
     commands = "".join(
         f'<li><code class="cmd" title="Kopyalamak için tıkla">{command}</code><span>{desc}</span></li>'
         for command, desc in COMMANDS
     )
     updates = "".join(
-        f'<li><a href="{esc(item["href"])}">{esc(item["title"])}</a>'
+        f'<li><a href="{prefix}{esc(item["href"])}">{esc(item["title"])}</a>'
         f'<small>{esc(item["date"])} · {esc(item["desc"])}</small></li>'
-        for item in CHANGELOG[:5]
+        for item in [c for c in CHANGELOG if not c['href'].startswith(('cevher-baronu', 'baron-'))][:5]
     )
     return f'''<div class="wiki-home">
 <section class="wiki-hero" aria-labelledby="wiki-title">
-  <img class="wiki-hero-scene" src="assets/wiki-spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <img class="wiki-hero-scene" src="{prefix}assets/wiki-spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
   <div class="wiki-hero-copy">
-    <h1 id="wiki-title"><img src="assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>Skyblock Wiki</span></h1>
+    <h1 id="wiki-title"><img src="{prefix}assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>Skyblock Wiki</span></h1>
     <p>Ada sistemi, ekonomi, zindanlar ve oyun içi komutlar için Plumya rehberi.</p>
     <div class="wiki-hero-actions">
-      <a class="btn primary" href="baslangic/">Başlangıç rehberi <span aria-hidden="true">→</span></a>
-      <a class="btn secondary" href="komutlar/">Komutları gör</a>
+      <a class="btn primary" href="{prefix}baslangic/">Başlangıç rehberi <span aria-hidden="true">→</span></a>
+      <a class="btn secondary" href="{prefix}komutlar/">Komutları gör</a>
     </div>
   </div>
 </section>
@@ -72,7 +72,7 @@ def render(settings):
   <section class="wiki-panel">
     <h2>Sık kullanılan komutlar</h2>
     <ul class="wiki-commands">{commands}</ul>
-    <a href="komutlar/">Tüm komutlar <span aria-hidden="true">→</span></a>
+    <a href="{prefix}komutlar/">Tüm komutlar <span aria-hidden="true">→</span></a>
   </section>
   <section class="wiki-panel">
     <h2>Son değişiklikler</h2>

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import config as S  # noqa: E402
 
 from lib import esc, slugify  # noqa: E402
-from nav import NAV  # noqa: E402
+from nav import NAV, SERVERS, server_of  # noqa: E402
 
 STYLE_REVISION = hashlib.sha256(Path(ROOT, "assets", "style.css").read_bytes()).hexdigest()[:10]
 SCRIPT_REVISION = hashlib.sha256(Path(ROOT, "assets", "app.js").read_bytes()).hexdigest()[:10]
@@ -86,7 +86,7 @@ def head(title, desc, prefix, canonical, absolute=False):
 def topbar(prefix):
     return f"""<a class="skip" href="#main">İçeriğe geç</a>
 <header class="topbar">
-  <a class="brand" aria-label="Plumya Skyblock Wiki ana sayfası" href="{prefix or './'}"><img src="{prefix}assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{esc(S.SITE_NAME)}<small>Wiki</small></span></a>
+  <a class="brand" aria-label="Plumya Wiki ana sayfası" href="{prefix or './'}"><img src="{prefix}assets/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{esc(S.SITE_NAME)}<small>Wiki</small></span></a>
   <div class="topbar-space"></div>
   <div class="search" role="search">
     {ICON_SEARCH}
@@ -99,17 +99,37 @@ def topbar(prefix):
 """
 
 
-def sidenav(pages, prefix, current):
-    out = '<nav class="sidenav" id="sidenav" aria-label="Wiki menüsü">'
-    out += f'<div class="nav-group"><ul><li><a href="{prefix or "./"}"{" aria-current=page" if current == "index" else ""}>Anasayfa</a></li></ul></div>'
+def server_home(server, prefix):
+    return f"{prefix}{server}/"
+
+
+def switcher(prefix, server):
+    out = '<div class="srv-switch" role="group" aria-label="Sunucu seç">'
+    for sid, name, path in SERVERS:
+        cur = ' aria-current="true"' if sid == server else ""
+        out += f'<a href="{prefix}{path}"{cur}>{esc(name)}</a>'
+    return out + "</div>"
+
+
+def sidenav(pages, prefix, current, server="skyblock"):
+    out = '<nav class="sidenav" id="sidenav" aria-label="Wiki menüsü">' + switcher(prefix, server)
+    home = server_home("skyblock" if server == "ortak" else server, prefix)
+    out += f'<div class="nav-group"><ul><li><a data-home href="{home}"{" aria-current=page" if current == "index" else ""}>Anasayfa</a></li></ul></div>'
     for section, slugs in NAV:
-        out += f'<div class="nav-group"><h2>{esc(section)}</h2><ul>'
+        sv = server_of(section)
+        if sv not in (server, "ortak") and server != "ortak":
+            continue
+        out += f'<div class="nav-group" data-server="{sv}"><h2>{esc(section)}</h2><ul>'
         for s in slugs:
             pg = pages[s]
             cur = ' aria-current="page"' if s == current else ""
             out += f'<li><a href="{prefix}{s}/"{cur}>{esc(pg["title"])}</a></li>'
         out += "</ul></div>"
     return out + "</nav>\n"
+
+
+def order_for(server):
+    return [s for sec, sl in NAV if server_of(sec) in (server, "ortak") for s in sl]
 
 
 def footer():
@@ -123,10 +143,14 @@ def page_html(pages, order, slug):
     prefix = "../"
     body = pg["body"]
     toc = toc_of(body)
+    section = next(sec for sec, sl in NAV if slug in sl)
+    server = server_of(section)
+    nav_server = "skyblock" if server == "ortak" else server
+    order = order_for(nav_server) if server != "ortak" else [s for sec, sl in NAV if server_of(sec) == "ortak" for s in sl]
     i = order.index(slug)
     prev_pg = pages[order[i - 1]] if i > 0 else None
     next_pg = pages[order[i + 1]] if i < len(order) - 1 else None
-    section = next(sec for sec, sl in NAV if slug in sl)
+    home = server_home(nav_server, prefix)
 
     toc_html = ""
     if len(toc) >= 3:
@@ -135,16 +159,16 @@ def page_html(pages, order, slug):
 
     pager = '<nav class="pager" aria-label="Sayfalar">'
     pager += (f'<a class="prev" href="{prefix}{prev_pg["slug"]}/"><small>← Önceki</small><b>{esc(prev_pg["title"])}</b></a>' if prev_pg
-              else f'<a class="prev" href="{prefix}"><small>← Başa dön</small><b>Anasayfa</b></a>')
+              else f'<a class="prev" href="{home}"><small>← Başa dön</small><b>Anasayfa</b></a>')
     if next_pg:
         pager += f'<a class="next" href="{prefix}{next_pg["slug"]}/"><small>Sonraki →</small><b>{esc(next_pg["title"])}</b></a>'
     pager += "</nav>"
 
     out = head(pg["title"], pg["desc"], prefix, f"{slug}/")
-    out += f'<body data-root="{prefix}">\n' + topbar(prefix)
-    out += '<div class="shell">\n' + sidenav(pages, prefix, slug)
+    out += f'<body data-root="{prefix}" data-server="{server}">\n' + topbar(prefix)
+    out += '<div class="shell">\n' + sidenav(pages, prefix, slug, "ortak" if server == "ortak" else server)
     out += '<div><div class="page"><main class="content" id="main">'
-    out += (f'<nav class="crumbs" aria-label="Konum"><a href="{prefix}">Anasayfa</a><span class="sep">/</span>'
+    out += (f'<nav class="crumbs" aria-label="Konum"><a href="{home}">Anasayfa</a><span class="sep">/</span>'
             f'<span>{esc(section)}</span></nav>')
     out += (f'<header class="page-head"><p class="eyebrow">{esc(section)}</p><h1>{esc(pg["title"])}</h1>'
             f'<p class="page-desc">{esc(pg["desc"])}</p></header>\n')
@@ -153,13 +177,25 @@ def page_html(pages, order, slug):
     return out
 
 
-def home_html(pages):
+def home_html(pages, server):
     import home
-    prefix = ""
-    out = head(S.SITE_NAME, home.DESC, prefix, "")
-    out += '<body data-root="">\n' + topbar(prefix)
-    out += '<div class="shell">\n' + sidenav(pages, prefix, "index")
-    out += '<div><main id="main">' + home.render(S) + "</main>" + footer() + "</div></div>\n"
+    import home_baron
+    prefix = "../"
+    mod = home if server == "skyblock" else home_baron
+    title = "Skyblock" if server == "skyblock" else "Cevher Baronu"
+    out = head(title, mod.DESC, prefix, f"{server}/")
+    out += f'<body data-root="{prefix}" data-server="{server}">\n' + topbar(prefix)
+    out += '<div class="shell">\n' + sidenav(pages, prefix, "index", server)
+    out += '<div><main id="main">' + mod.render(S, prefix) + "</main>" + footer() + "</div></div>\n"
+    out += f'<script src="{prefix}assets/app.js?v={SCRIPT_REVISION}" defer></script>\n</body>\n</html>\n'
+    return out
+
+
+def pick_html():
+    import home_pick
+    out = head(S.SITE_NAME, home_pick.DESC, "", "")
+    out += '<body data-root="">\n' + topbar("")
+    out += '<div class="shell solo"><div><main id="main">' + home_pick.render(S) + "</main>" + footer() + "</div></div>\n"
     out += f'<script src="assets/app.js?v={SCRIPT_REVISION}" defer></script>\n</body>\n</html>\n'
     return out
 
@@ -167,7 +203,7 @@ def home_html(pages):
 def not_found_html(pages):
     out = head("Sayfa bulunamadı", "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.", "/", "404.html", absolute=True)
     out += '<body data-root="/">\n' + topbar("/").replace('href="./"', 'href="/"')
-    out += '<div class="shell">\n' + sidenav(pages, "/", "404") + '<div><div class="page"><main class="content" id="main">'
+    out += '<div class="shell">\n' + sidenav(pages, "/", "404", "ortak") + '<div><div class="page"><main class="content" id="main">'
     out += ('<header class="page-head"><p class="eyebrow">404</p><h1>Burada bir şey yok</h1>'
             '<p class="page-desc">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Menüden devam edebilir ya da arama kutusunu kullanabilirsin.</p></header>'
             '<p><a class="btn primary" href="/">Anasayfaya dön</a></p></main></div>' + footer() + "</div></div>\n")
@@ -194,10 +230,12 @@ def main():
     for s in pages:
         shutil.rmtree(os.path.join(ROOT, s), ignore_errors=True)
 
-    write("index.html", home_html(pages))
+    write("index.html", pick_html())
+    write("skyblock/index.html", home_html(pages, "skyblock"))
+    write("baron/index.html", home_html(pages, "baron"))
     write("404.html", not_found_html(pages))
     index = []
-    urls = [""]
+    urls = ["", "skyblock/", "baron/"]
     for s in order:
         write(f"{s}/index.html", page_html(pages, order, s))
         pg = pages[s]
