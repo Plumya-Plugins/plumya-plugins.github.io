@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "18 Aralık 2026", "title": "Cevher Baronu Rehberi", "desc": "Yeni maden imparatorluğu oyunu: damarlar, galeriler, prestij, kasalar, kozmetikler ve etkinlikler", "href": "cevher-baronu/",
+     "ekle": ["Cevher Baronu için 6 yeni wiki sayfası", "Galeriler, ambar, Oto Kırıcı ve ziyaretçi defteri anlatıldı", "108 yeni kozmetik: efektler, sesler, emote ve animasyonlar"]},
     {"date": "13 Aralık 2026", "title": "Etkinlik Saatleri Güncellendi", "desc": "Wiki'deki etkinlik günleri ve saatleri güncel programa göre düzeltildi; güncel program oyunda /takvim", "href": "etkinlik-takvimi/",
      "ekle": ["Meteor: Pazartesi ve Perşembe 21:00", "Ejderha: Salı ve Cuma 20:00", "Ada Etkinliği: Çarşamba ve Cumartesi 18:00", "Mezat: Cumartesi 21:00", "Piyango: Pazar 21:00", "Altın Tavşan: haftada bir, 19:00-23:00 arası, 50.000 Shard ve ek ödül", "Mezat ve Altın Tavşan ödül listeleri yenilendi"]},
     {"date": "13 Aralık 2026", "title": "Düello Sistemi", "desc": "1'e 1 PvP: 9 tip, kuralları sen seç, Shard ya da eşya bahsi koy; /duello", "href": "duello/",

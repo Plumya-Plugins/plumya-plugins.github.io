@@ -28,7 +28,7 @@ from nav import NAV  # noqa: E402
 STYLE_REVISION = hashlib.sha256(Path(ROOT, "assets", "style.css").read_bytes()).hexdigest()[:10]
 SCRIPT_REVISION = hashlib.sha256(Path(ROOT, "assets", "app.js").read_bytes()).hexdigest()[:10]
 
-PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community"]
+PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community", "pages_baron"]
 
 ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
