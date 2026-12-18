@@ -78,6 +78,16 @@ def _():
                  ["Zümrüt I", "+%90", "x4,8", "/anvil, /hat, Çiftçi vergisi -%20", "Elmas coin yığını"],
                  ["Zümrüt II", "+%100", "x5,6", "En yüksek rütbe", "1 Meyve anahtarı, özel dekor"],
              ]) + p("Ayrıcalıklar birikir. Haftalık liman kiti rütbeyle birlikte büyür."))
+    # ZENGIN:liman
+    b += sec("İlk gün", steps([
+        ("Gemiye bin", "Adandaki ada gemisine sağ tıkla."),
+        ("Muhtarla konuş", "Eğitim seni buğday → un → ekmek → ilk satış → Kâhya adımlarından geçirir."),
+        ("Üret ve sat", "`/liman` ile işletme menüsünü aç; Kâhya üretimi senin yerine yapar."),
+        ("Eve dön", "Limandaki Ada Kaptanı seni adana geri götürür."),
+    ]))
+    b += sec("Sık sorulanlar", details("Yeni Sefer neyi siler?", p("Liman ve tüccar seviyesi, yükseltmeler, Kâhya, Akçe, ambar, süren işler ve siparişler silinir. Ada, envanter ve Shard etkilenmez.")) +
+             details("Yeni Sefer için ne gerekir?", p("Liman seviyesi 4, tüccar seviyesi 10, bütün istasyonlar 5/5, ambar 8/8 ve Kâhya iş gücü 16.")) +
+             details("İstasyonlara elle üretim yapılır mı?", p("Evet. İstasyona çömelip tıklarsan elle üretirsin.")))
     return b
 
 
@@ -138,6 +148,17 @@ def _():
         ("Dağılma", "Parti yeterli üye kalmayınca dağılır."),
     ])
     b += callout("tip", None, "Zindana partiyle girerken **1 anahtarı sadece lider** harcar. [Zindanlar](../zindanlar/)")
+    # ZENGIN:parti
+    b += sec("Parti kurma adımları", steps([
+        ("Partiyi aç", "`/party` yaz; menüden her şeyi yapabilirsin."),
+        ("Davet et", "Üye Ekle'ye tıkla ve çevrimiçi bir oyuncu seç. Davet 60 saniye geçerlidir."),
+        ("Kabul et", "Davet edilen oyuncu `/party accept` yazar."),
+        ("Zindana gir", "Lider `/dungeon` ile girer; 1 anahtarı sadece lider harcar."),
+    ]))
+    b += sec("Sık sorulanlar", details("Lider çıkarsa ne olur?", p("Liderlik otomatik olarak başka bir üyeye geçer.")) +
+             details("En fazla kaç kişi?", p("4 kişi.")) +
+             details("Parti sohbeti nasıl yazılır?", p("`/party chat` ile yazarsın; mesajlar [Parti] ile görünür.")) +
+             details("Lonca arkadaşlarımı hızlı davet edebilir miyim?", p("Evet, `/party guild` çevrimiçi lonca üyelerini davet eder.")))
     return b
 
 
@@ -182,6 +203,17 @@ def _():
         ["`/duello kapat` · `/duello aç`", "Davet almayı kapatır ya da açar."],
     ]))
     b += callout("tip", None, "Spawn'daki düello panosu en çok galibiyet ve en uzun galibiyet serisini sırayla gösterir.")
+    # ZENGIN:duello
+    b += sec("İlk düello", steps([
+        ("Meydan oku", "`/duello <oyuncu>` yaz."),
+        ("Ayarla", "PvP tipini, arenayı, tur sayısını ve süreyi seç."),
+        ("Bahsi koy", "İki taraf bahsini koyup Hazır der; bahissiz de oynanır."),
+        ("Dövüş", "Geri sayımdan sonra maç başlar; bitince envanterin ve yerin geri gelir."),
+    ]))
+    b += sec("Sık sorulanlar", details("Kazandığım paradan kesinti var mı?", p("Kazanılan paradan %5 kesilir; eşyalardan kesinti yoktur.")) +
+             details("Maç sırasında oyundan çıkarsam?", p("O tur rakibe yazılır. 20 saniye içinde dönmezsen maçı kaybedersin.")) +
+             details("Beraberlikte bahisler?", p("Geri verilir.")) +
+             details("Kendi eşyalarımı kaybeder miyim?", p("Bahse koymadıkça hayır. Kendi Eşyan tipinde de maç sonunda her şey aynen geri döner.")))
     return b
 
 
@@ -252,6 +284,16 @@ def _():
         ("Geliştirmeler", "Alan, Bereket, Çifte hasat ve Hazine (AFK anahtarı bulma şansı)."),
     ]), anchor="capalar")
     b += callout("note", None, "Farm coinleri ayrı bir birimdir; Shard, Kırmızı Shard, Ay Jetonu ya da ruh küpü ile karıştırma. [Para Birimleri](../para-birimleri/)")
+    # ZENGIN:cift-bolgesi
+    b += sec("Hızlı başlangıç", steps([
+        ("Alana git", "`/warp farm` yaz."),
+        ("Ekin kır", "Her kırılan ekinde %8 ihtimalle coin düşer; ekin 5-10 saniyede yeniden büyür."),
+        ("Coinleri bozdur", "Deste, yığın ya da keseyi sağ tıkla; Shift + sağ tık elindeki hepsini tek coine bozar."),
+        ("Marketten al", "`/farm` ile coinlerini ürün ve ödüllere çevir."),
+    ]))
+    b += sec("Sık sorulanlar", details("Coin yer kaplıyor.", p("Tek coinler 64'e kadar üst üste yığılır; bozdurmak envanterde yer açar.")) +
+             details("Başkasına coin verebilir miyim?", p("Evet. Coin bir eşyadır; oyunculara verebilir ya da takas edebilirsin.")) +
+             details("Günlük ödül sınırı ne zaman yenilenir?", p("Her gün 06:00'da.")))
     return b
 
 
@@ -292,6 +334,16 @@ def _():
         ("Kaynak paketi", "Bayrağı görmek için ayrı bir pakete gerek yok."),
     ]))
     b += callout("tip", "İpucu", "Loncası olmayan oyuncunun TAB listesinde ve kafasının üstünde lonca yazısı görünmez. Loncaya katıldığın anda adın listede belirir.")
+    # ZENGIN:lonca
+    b += sec("Lonca kurma adımları", steps([
+        ("Kur", "`/lonca oluştur <isim>` yaz (1.500 Shard, isim 5-15 karakter)."),
+        ("Davet et", "`/lonca davet <oyuncu>` ile arkadaşlarını çağır; onlar `/lonca kabul <oyuncu>` yazar ya da kodla `/lonca katıl <kod>`."),
+        ("Puan kas", "Yaratık ve oyuncu öldürerek puan kazan; düşman loncadan birini öldürmek 4 puandır."),
+        ("Flama yap", "Elindeki flamayı `/lonca flama` ile lonca flaması yap; `/bayrak` bayrağı açıp kapatır."),
+    ]))
+    b += sec("Sık sorulanlar", details("Üye sınırı nasıl artar?", p("Lonca seviyesiyle: 5 üyeyle başlar, seviye atladıkça artar ve 20. seviyede 50 olur.")) +
+             details("Lonca sohbeti nasıl yazılır?", p("`/lonca mesaj <mesaj>`; yalnızca lonca üyeleri görür.")) +
+             details("Loncayla parti kurabilir miyim?", p("Evet, `/party guild` çevrimiçi lonca üyelerini partine davet eder.")))
     return b
 
 
@@ -326,4 +378,13 @@ def _():
     ]))
     b += callout("warn", "Asılsız rapor", "Birini kasıtlı olarak haksız yere raporlamak da bir kural ihlalidir ve ceza sebebi olabilir. Raporlar hiçbir zaman otomatik ceza vermez; her rapor bir yetkili tarafından incelenir.")
     b += callout("tip", None, "Raporunu ne kadar net seçersen yetkili o kadar hızlı karar verir. Kanıtın (ekran görüntüsü, video) varsa bir yetkiliye ulaştır. Genel kurallar: [Kurallar ve Hile Koruması](../kurallar/).")
+    # ZENGIN:rapor
+    b += sec("İyi rapor için", ul([
+        "Nedeni doğru seç; yetkili seçimine bakıp hızlı karar verir.",
+        "Kanıtın (ekran görüntüsü, video) varsa bir yetkiliye ulaştır.",
+        "Asılsız rapor ceza sebebi olabilir; emin olduğunda raporla.",
+    ]))
+    b += sec("Sık sorulanlar", details("Rapor otomatik ceza verir mi?", p("Hayır. Her rapor bir yetkili tarafından incelenir.")) +
+             details("Aynı oyuncuyu tekrar raporlayabilir miyim?", p("Rapor sonuçlanana kadar ikinci kez raporlayamazsın.")) +
+             details("İnceleme daveti ne işe yarar?", p("Tekrarı izleyip oy verirsin. Oyun yetkili kararıyla aynıysa 1 Kredi alırsın (günde en fazla 5 vaka).")))
     return b

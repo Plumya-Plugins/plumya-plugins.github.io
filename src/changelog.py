@@ -6,8 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
-    {"date": "18 Aralık 2026", "title": "Wiki'de Sunucu Seçimi ve Detaylı Anlatımlar", "desc": "Skyblock ve Cevher Baronu için ayrı wiki girişi; 18 sayfa adım adım anlatım, örnek hesap ve sık sorulan sorularla genişledi", "href": "ucus/",
-     "ekle": ["Ana sayfada sunucu seçimi: Skyblock ya da Cevher Baronu", "Madencilik Şansı, Maden, Meteor, Kitler, Rütbeler, Meslekler, Kasalar ve daha fazlası detaylandı", "Uçuş, Açık Artırma, Ruh Küpü, Ejderha, Piyango, AFK ve Ada Yükseltmeleri için adımlar, tablolar ve sık sorulanlar"]},
+    {"date": "18 Aralık 2026", "title": "Wiki'de Sunucu Seçimi ve Detaylı Anlatımlar", "desc": "Skyblock ve Cevher Baronu için ayrı wiki girişi; Skyblock sayfalarının hepsi adım adım anlatım, örnek hesap ve sık sorulan sorularla genişledi", "href": "ucus/",
+     "ekle": ["Ana sayfada sunucu seçimi: Skyblock ya da Cevher Baronu", "Madencilik Şansı, Maden, Meteor, Kitler, Rütbeler, Meslekler, Kasalar ve daha fazlası detaylandı", "Tüm Skyblock rehber sayfalarına adımlar, tablolar, ipuçları ve sık sorulanlar eklendi"]},
     {"date": "18 Aralık 2026", "title": "Cevher Baronu Rehberi", "desc": "Yeni maden imparatorluğu oyunu: damarlar, galeriler, prestij, kasalar, kozmetikler ve etkinlikler", "href": "cevher-baronu/",
      "ekle": ["Cevher Baronu için 6 yeni wiki sayfası", "Galeriler, ambar, Oto Kırıcı ve ziyaretçi defteri anlatıldı", "108 yeni kozmetik: efektler, sesler, emote ve animasyonlar"]},
     {"date": "13 Aralık 2026", "title": "Etkinlik Saatleri Güncellendi", "desc": "Wiki'deki etkinlik günleri ve saatleri güncel programa göre düzeltildi; güncel program oyunda /takvim", "href": "etkinlik-takvimi/",

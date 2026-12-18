@@ -46,6 +46,13 @@ def _():
     ], num=(1,)) + p("Harcama: [Demirci](../demirci/) tariflerinde **500 – 2.000** Kırmızı Shard."))
     b += sec("Ruh küpü", p("Yaratık öldürünce düşer. Rütbene göre çarpılır. Ayrıntı: [Ruh Küpü](../ruh-kupu/)."))
     b += sec("Kredi", p("Mağaza sitesinden yüklediğin bakiyedir. `/credit` ile bakarsın. Site alışverişinde kullanılır; oyun içi harcama için bu sayfada ayrı bir mağaza yoktur."))
+    # ZENGIN:para-birimleri
+    b += sec("Hangisini nerede harcarım", table(["İhtiyacın", "Birim"], [
+        ["Ada yükseltmesi, üreteç, büyü kutusu 1-3", "Shard"], ["Silah dövdürmek", "Kırmızı Shard"], ["Minion, spawner, büyü kutusu 4-8", "Ruh Küpü"],
+        ["AFK Marketi", "Ay Jetonu"], ["Farm Marketi", "Farm coinleri"], ["Uçuş efektleri", "Kredi"],
+    ]))
+    b += sec("Sık sorulanlar", details("Kırmızı Shard'ı başkasına verebilir miyim?", p("Hayır. Oyuncular arasında transfer edilmez.")) +
+             details("Kredi nereden gelir?", p("Siteden yüklenir; ayrıca hile inceleme oylarıyla da kazanılır.")))
     return b
 
 
@@ -129,6 +136,15 @@ def _():
     b += p("Minionlar ve spawnerlar hakkında: [Minionlar ve Spawnerlar](../minionlar-spawnerlar/).")
     b += sec("AFK Marketi", p("AFK sunucusunda kazandığın **Ay Jetonu** ile alışveriş yapılır. `/afkmarket` ya da `/shop` ile açılır. Ürünler ve fiyatlar: [AFK Sistemi](../afk/#afk-marketi)."), anchor="afk-marketi")
     b += sec("Farm Marketi", p("Çiftlik bölgesinde düşen **farm coinleriyle** çiftlik ürünleri ve ödüller alınır. `/farm` ile açılır; Çiftlik ve Ödüller olmak üzere iki sekmesi vardır. Ürünler ve fiyatlar: [Çiftlik Bölgesi](../cift-bolgesi/#farm-marketi)."), anchor="farm-marketi")
+    # ZENGIN:magazalar
+    b += sec("Hangi mağaza", table(["Amacın", "Mağaza", "Komut"], [
+        ["Eşya almak, maden ve düşürme satmak", "Shard Mağazası", "/shop"],
+        ["Minion ve spawner", "Ruh Küpü Mağazası", "/shop"],
+        ["AFK ile kazandığını harcamak", "AFK Marketi", "/afkmarket"],
+        ["Çiftlik ürünleri", "Farm Marketi", "/farm"],
+    ]))
+    b += sec("Sık sorulanlar", details("Alış neden satıştan pahalı?", p("Alış fiyatı her zaman satış fiyatının biraz üstündedir; al-sat ile Shard kazanılmaz.")) +
+             details("Fiyatlar neden değişiyor?", p("Satılabilen ürünlerin fiyatı arz ve talebe göre oynar; bkz. Piyasa sayfası.")))
     return b
 
 
@@ -154,6 +170,11 @@ def _():
         ["Oklar", "Sayfalar arasında gezinir."],
     ]))
     b += callout("tip", "Ne zaman satmalı?", "Fiyatı **▲** olan ürünü sat, **▼** olanı bekle. Düşmüş bir ürün birkaç saat içinde kendiliğinden taban fiyatına toparlanır. Tek seferde çok büyük miktarı satmak fiyatı bir anda taban fiyatın yarısına kadar indirebilir.")
+    # ZENGIN:piyasa
+    b += sec("Örnek", p("Taban fiyatı 100 Shard olan bir ürün 50 ile 150 Shard arasında oynar. Çok satarsan 70'e düşebilir; fiyat zamanla (yaklaşık 6 saatte farkın yarısı) tabana döner. Bu yüzden büyük bir stoku bir seferde değil, parça parça satmak daha iyi sonuç verir."))
+    b += sec("Sık sorulanlar", details("Al-sat yaparak Shard kazanabilir miyim?", p("Hayır. Alış fiyatı her zaman satış fiyatının biraz üstündedir.")) +
+             details("Fiyatları nereden görürüm?", p("`/piyasa` ya da `/fiyatlar`; menü açıkken fiyatlar kendiliğinden yenilenir.")) +
+             details("Çiftçi satışı fiyatı etkiler mi?", p("Evet. Mağazalar ve Çiftçi aynı anlık fiyatları kullanır.")))
     return b
 
 

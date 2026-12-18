@@ -81,6 +81,16 @@ def _():
         ["`/dungeon leave`", "Zindandan çıkar"],
     ]))
     b += p("Çekirdeklerle ne dövebileceğini [Demirci](../demirci/) sayfasında gör.")
+    # ZENGIN:zindanlar
+    b += sec("İlk zindanın", steps([
+        ("Anahtar al", "Kasalardan, Skyblock Pass'ten ya da zindan ödüllerinden Zindan Anahtarı edin."),
+        ("Menüyü aç", "`/dungeon` yaz."),
+        ("Katıl", "Zindana Katıl'a tıkla; 1 anahtar harcanır, parti varsa herkes birlikte ışınlanır."),
+        ("Temizle", "Kattaki bütün yaratıkları öldür; kapı açılınca merdivenle yukarı çık."),
+    ]))
+    b += sec("Sık sorulanlar", details("Zindan açılamazsa anahtarım ne olur?", p("Anahtar geri verilir.")) +
+             details("Zindanı kim başlatır?", p("Partideysen yalnızca parti lideri; anahtar da yalnızca onda gerekir.")) +
+             details("Patron ne zaman çıkar?", p("Her 10 seviyede bir (10, 20, 30…).")))
     return b
 
 
@@ -113,6 +123,16 @@ def _():
     ]))
     b += callout("note", "Hasar ve hız", "Hasar ve hız değerleri, eşyayı elinde tutarken ana el değeridir. Hız yükseldikçe saldırı daha sık yapılır; tırpanlar yavaş ama çok vurur.")
     b += p("Eşyaların tüm özellikleri için: [Özel Eşyalar](../ozel-esyalar/).")
+    # ZENGIN:demirci
+    b += sec("Hangi silah için ne toplanır", ul([
+        "**En ucuz:** Zindan Kılıcı: 1 Yeşil Çekirdek, 1 Netherite, 48 Zümrüt, 48 Elmas ve 500 Kırmızı Shard.",
+        "**Kazma:** Enerji Kazması 1.000, Tanrı Kazması 2.000 Kırmızı Shard.",
+        "**Yay:** Karanlık ve Kral Yayı 1.500 Kırmızı Shard; Ruh Yayı ise 5.000 ruh küpü ister.",
+        "Çoğu silah 1.500 Kırmızı Shard'dır; günlük görevlerin tamamı günde 14 Kırmızı Shard verir, o yüzden ejderha ve Pass ödüllerini de biriktir.",
+    ]))
+    b += sec("Sık sorulanlar", details("Çekirdekler nereden gelir?", p("Zindanlardan düşer.")) +
+             details("Demirciye gitmek için warp gerekir mi?", p("Hayır, `/forge` yeter.")) +
+             details("Hız değeri ne demek?", p("Hız yükseldikçe saldırı daha sık yapılır; tırpanlar yavaş ama çok vurur.")))
     return b
 
 
@@ -187,6 +207,15 @@ def _():
     for i, (price, cur, names) in enumerate(_POOLS, 1):
         b += sec(f"Kutu {i} — {price} {cur}", chips(names), level=3)
     b += p("Havuzdaki büyülerden **biri** gelir; hangisinin geleceğini seçemezsin.")
+    # ZENGIN:buyuler
+    b += sec("Hangi kutu", ul([
+        "**Başlangıç (Shard):** Kutu 1-3 (500 / 1.000 / 1.500 Shard). Otomatik Sarma, Patlamalı Madencilik, Alev Yürüyücü gibi büyüler çıkar.",
+        "**Madenci:** Kutu 6 (Eritici, İpek Spawner) ve Kutu 7 (Damar Madencisi, Telekinezi) 350-400 ruh küpüdür.",
+        "**Odun ve hız:** Kutu 8 (500 ruh küpü) Ağaç Devirici, Tünel ve Sürat verir.",
+    ]))
+    b += sec("Sık sorulanlar", details("İstediğim büyüyü seçebilir miyim?", p("Hayır. Havuzdaki büyülerden biri rastgele gelir.")) +
+             details("Nereden alırım?", p("`/menu` içindeki Özel Büyüler ya da `/warp enchant`.")) +
+             details("Ruh küpü nasıl kazanılır?", p("Yaratık öldürerek; ayrıntı Ruh Küpü sayfasında.")))
     return b
 
 

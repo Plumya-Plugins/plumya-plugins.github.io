@@ -30,6 +30,15 @@ def _():
     ]))
     b += callout("tip", "En hızlı yol",
                  "Her gün **günlük görevleri** bitir, **meteor** ve **ejderha** etkinliklerinin saatlerini [Etkinlikler](../meteor/) sayfasından not al, boş zamanında zindan çek. Shard ve Kırmızı Shard buradan gelir.")
+    # ZENGIN:baslangic
+    b += sec("İlk hafta planı", table(["Gün", "Yapılacak"], [
+        ["1. gün", "Ada kur, kitleri al, `/dq` görevlerini yap, meslek seç"],
+        ["2-3. gün", "Cevher üretecini yükselt, Skyblock Pass adımlarını ilerlet"],
+        ["Sonrası", "İlk Zindan Anahtarınla zindana gir, çekirdekleri `/forge` ile dövdür"],
+    ]))
+    b += sec("Sık sorulanlar", details("Kaybolursam?", p("`/spawn` ile merkeze, `/is go` ile adana dönersin; `/menu` her şeye ulaştırır.")) +
+             details("Kitleri ne sıklıkla alırım?", p("Yemek kiti 30 dakikada bir, diğerleri haftada bir.")) +
+             details("İlk parayı nasıl kazanırım?", p("Günlük görevler, madenlerden kazdıkların ve yaratık düşürmeleri satışı, etkinlikler.")))
     return b
 
 
@@ -108,6 +117,14 @@ def _():
     ]))
     b += callout("warn", "Zindanın içinde",
                  "Zindanda komutların çoğu kapalıdır. Yalnızca `/party`, `/msg`, `/tell`, `/w`, `/r` ve çıkış komutları çalışır.")
+    # ZENGIN:komutlar
+    b += sec("En çok kullanılan beş komut", ul([
+        "`/menu`: Her şeye tek ekrandan ulaşırsın.",
+        "`/spawn` ve `/is go`: Merkeze ve adana dönersin.",
+        "`/dq`: Günlük görevlerin.",
+        "`/shop` ve `/sell`: Alışveriş ve satış.",
+        "`/takvim`: Etkinlik saatleri.",
+    ]))
     return b
 
 
@@ -138,6 +155,14 @@ def _():
     ]))
     b += callout("info", None, "Demirci için ayrıca warp gerekmez: `/forge` yazman yeterli.")
     b += callout("tip", "Işınlanma animasyonu", "Uzak bir yere ışınlanırken (`/is go`, `/spawn`, `/warp`, `/home`, `/back`) kamera yukarı yükselir, ekran kararır ve hedefte aşağı iner. Kısa mesafeli ışınlanmalarda animasyon oynamaz. Animasyon sırasında bir şey yapman gerekmez.")
+    # ZENGIN:menu-ve-warplar
+    b += sec("Sık kullanılan kısayollar", ul([
+        "`/spawn` merkeze döner, `/warp crates` kasa alanına gider.",
+        "`/dungeon` zindan menüsünü açar; demirci için warp gerekmez, `/forge` yeter.",
+        "`/is go` adana, `/home` evine, `/back` bir önceki yere götürür.",
+    ]))
+    b += sec("Sık sorulanlar", details("Işınlanma animasyonunu kapatabilir miyim?", p("Evet. Oyuncu Ayarları menüsünün ikinci sayfasından açıp kapatırsın.")) +
+             details("Destek talebime cevap geldiğini nasıl anlarım?", p("plumya.net/support üzerinden açtığın talep cevaplanınca, oyundaysan sohbette bildirim gelir. Site adın oyundaki adınla aynı olmalıdır.")))
     return b
 
 
@@ -166,6 +191,12 @@ def _():
     b += callout("warn", "Kullanıcı adının yazımı", "Kullanıcı adın büyük/küçük harfiyle kayıtlıdır. **Xeppto** olarak kayıtlıysan **xeppto** yazarak giremezsin; doğru yazımı sana söylenir.")
     b += callout("info", "Şifreni değiştirmek ya da unutmak", "Şifre değiştirme ve sıfırlama oyunda değil, **sitemizde** yapılır. Sitede değiştirdiğin şifre oyunda anında geçerli olur.")
     b += sec("Desteklenen sürümler", callout("note", None, "Sunucuya **Java 1.21.4 - 26.3** arası sürümlerle girebilirsin. En sorunsuz deneyim için güncel sürümü öneririz."))
+    # ZENGIN:giris-kayit
+    b += sec("Sık sorulanlar", details("Şifremi unuttum.", p("Şifre değiştirme ve sıfırlama sitede yapılır. Sitede değiştirdiğin şifre oyunda anında geçerli olur.")) +
+             details("'Kullanıcı adı yanlış' diyor.", p("Kullanıcı adın büyük/küçük harfiyle kayıtlıdır. Xeppto olarak kayıtlıysan xeppto yazarak giremezsin.")) +
+             details("Süre yetmedi, atıldım.", p("Kayıt için 3 dakika, giriş için 1 dakika süren vardır. Çok kez atılırsan bağlantın 15 dakika bekletilir.")) +
+             details("Telefondan girebilir miyim?", p("Evet. Bedrock oyuncuları da sohbete yazarak kayıt olur ve şifreyle giriş yapar.")) +
+             details("Her seferinde şifre mi yazacağım?", p("Aynı internet bağlantısından 12 saat içinde tekrar girersen şifre sorulmaz.")))
     return b
 
 
@@ -241,6 +272,8 @@ def _():
     b = lead("Burada cevabını bulamadığın bir şey varsa arama kutusunu dene (`/` tuşu).")
     for q, a in qa:
         b += details(q, p(a))
+    # ZENGIN:sss
+    b += sec("Aradığını bulamadın mı?", p("Arama kutusunu dene ( / tuşu) ya da sol menüden ilgili sayfaya bak. Hile ya da kural ihlali gördüysen Rapor Sistemi'ni kullan."))
     return b
 
 
@@ -269,4 +302,13 @@ def _():
         ["Uzaklaştırma (ban)", "Hile, bug ve ağır ihlallerde süreli ya da kalıcı. Tekrarda süre uzar."],
     ]))
     b += callout("tip", "Haksız bir ceza mı aldın?", "Bir yetkiliye ulaşıp durumu anlat. Takılma ya da bağlantı sorunu yüzünden olduysa kayıtlara bakılır.")
+    # ZENGIN:kurallar
+    b += sec("Kısaca", ul([
+        "Yasak olan, senin yerine blok koyan ya da kıran otomasyondur; yalnızca görüntü gösteren şematik modları serbesttir.",
+        "Hile koruması kimseyi tek başına banlamaz; ban kararını her zaman bir yetkili verir.",
+        "Kuralı çiğneyeni `/rapor <oyuncu>` ile bildir.",
+    ]))
+    b += sec("Sık sorulanlar", details("Sürekli geri çekiliyorum, ceza mı?", p("Bağlantın takılıyorsa ya da internetin dalgalanıyorsa bu normaldir; ceza anlamına gelmez.")) +
+             details("Haksız ceza aldım.", p("Bir yetkiliye ulaşıp durumu anlat. Takılma ya da bağlantı sorunu yüzünden olduysa kayıtlara bakılır.")) +
+             details("Ceza düzeni nasıl işler?", p("Uyarı, susturma, atılma ve uzaklaştırma (ban) sırasıyla; tekrarda süre uzar.")))
     return b

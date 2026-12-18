@@ -135,6 +135,18 @@ def _():
         ["5", "500.000", "End taşı %98,2 · Elmas %0,8 · Zümrüt %1"],
     ], num=(1,)))
     b += callout("tip", "Skyblock Pass bağlantısı", "Pass görevlerinin bir kısmı üreteç seviyesi ister (örneğin Overworld 2–4, Nether 3–5, End 4). Üreteci yükseltmek ilerlemeni hızlandırır. [Skyblock Pass](../skyblock-pass/)")
+    # ZENGIN:cevher-ureteci
+    b += sec("Toplam maliyet", table(["Üreteç", "Seviye 5'e kadar toplam (Shard)"], [
+        ["Overworld", "76.000"], ["Nether", "280.000"], ["End", "950.000"],
+    ], num=(1,)))
+    b += sec("Hangi sırayla yükseltilir", ul([
+        "Önce Overworld'ü yükselt; kömür ve demir en ucuz seviyelerden gelir.",
+        "Günlük görevlerdeki ancient debris için Nether seviye 5 (200.000 Shard) gerekir, oranı %0,5'tir.",
+        "End üreteci elmas ve zümrüt verir; 5. seviyede ikisi toplam %1,8 olur.",
+    ]))
+    b += sec("Sık sorulanlar", details("Yükseltme için adada mı olmalıyım?", p("Evet, yükseltmek için bir adada olman gerekir.")) +
+             details("Hangi oluşumlarda çalışır?", p("Cobblestone, Stone ve Basalt oluşumlarında.")) +
+             details("Nether ve End'e gitmeden Nether blokları nasıl alırım?", p("Nether ve End dünyaları kapalıdır; bu bloklar kendi adanda Nether/End üreteçlerinden çıkar.")))
     return b
 
 
@@ -191,6 +203,16 @@ def _():
         ["12", "400.000", "120.000"],
     ], num=(1, 2)))
     b += callout("tip", None, "Depo dolunca hasat durur; ürünleri düzenli sat ya da kapasiteyi yükselt. Çiftçini silersen ödediğin çiftçi bedeli geri verilir.")
+    # ZENGIN:ciftci
+    b += sec("Çiftçiyi kurma", steps([
+        ("Çiftçiyi al", "Fiyatı 15.000 Shard. Oyuncu başı en fazla 2 çiftçin olur."),
+        ("Adana koy", "Ekinlerin ve yaratıkların yakınına yerleştir."),
+        ("Menüyü aç", "`/farmer` ile modülleri ve depoyu yönet."),
+        ("Sat", "Depo dolunca satışı kendin yap ya da yetkin varsa Otomatik Satış'ı kullan."),
+    ]))
+    b += sec("Sık sorulanlar", details("Depo dolarsa?", p("Hasat durur. Ürünleri sat ya da kapasiteyi yükselt.")) +
+             details("Satış fiyatı neden düşüyor?", p("Çiftçiden yaptığın satışlar da piyasa fiyatını düşürür; vergi seviyeyle azalır.")) +
+             details("Çiftçiyi silersem?", p("Ödediğin çiftçi bedeli geri verilir.")))
     return b
 
 
@@ -297,6 +319,16 @@ def _():
     b += sec("Sayfa 5 — Usta seviyesi", _pass_table(5))
     b += sec("Sayfa 6 — Maraton", _pass_table(6))
     b += callout("note", "Ödüller hakkında", "**Kırmızı Shard** demirhanede harcanan birimdir; ayrıntı: [Para Birimleri](../para-birimleri/). Anahtarların hangi kasayı açtığı: [Kasalar ve Anahtarlar](../kasalar/). Özel büyü kitapları rastgele bir özel büyü içerir: [Büyüler](../buyuler/).")
+    # ZENGIN:skyblock-pass
+    b += sec("Nasıl ilerlenir", steps([
+        ("Menüyü aç", "`/skypass` yaz."),
+        ("Sırayla ilerle", "Bir adımı almak için önceki adımı bitirmiş olmalısın."),
+        ("İlerlemeye bak", "Adımın üzerine gelince gereken her şey ve mevcut ilerlemen yazar."),
+        ("Ödülü al", "Şartlar tamamsa adıma tıkla; ödül anında verilir."),
+    ]))
+    b += sec("Sık sorulanlar", details("Premium'u sonradan alırsam?", p("Daha önce bitirdiğin adımların bonuslarını geriye dönük alabilirsin.")) +
+             details("Premium nereden alınır?", p("plumya.net adresinden.")) +
+             details("Her bonus kaç kez alınır?", p("Bir kez.")))
     return b
 
 

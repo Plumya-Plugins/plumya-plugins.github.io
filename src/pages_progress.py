@@ -44,6 +44,16 @@ def _():
     ]))
     b += callout("tip", "Jeneratör görevleri", "“Jeneratöründe …” yazan görevler [Cevher Üreteci](../cevher-ureteci/) ister. Üretecini yükseltmeden ancient debris ve End cevherleri çıkmaz. Sunucuda Nether ve End dünyaları kapalıdır; Nether ve End blokları Nether/End jeneratörlerinden çıkar.")
     b += callout("info", "Kırmızı Shard nedir?", "Kırmızı Shard, demirhanede silah dövmek için kullanılan birimdir. Ayrıntı: [Para Birimleri](../para-birimleri/).")
+    # ZENGIN:gunluk-gorevler
+    b += sec("Günlük rutin", steps([
+        ("Görevleri aç", "`/dq` yaz. Bir kolay, bir orta, bir zor görev görürsün."),
+        ("Jeneratör görevlerine dikkat", "Üreteç seviyen yetmiyorsa o görevi önce planla; Nether ve End blokları sadece jeneratörden çıkar."),
+        ("Üçünü bitir", "Günde toplam 11.000 Shard ve 14 Kırmızı Shard kazanırsın."),
+        ("00:00'ı bekle", "Görevler her gün 00:00'da yenilenir."),
+    ]))
+    b += sec("Sık sorulanlar", details("Haftada ne kadar kazanırım?", p("Her gün üçünü de bitirirsen 7 günde 77.000 Shard ve 98 Kırmızı Shard.")) +
+             details("Zor görevi yapamıyorum.", p("Jeneratör görevleri Cevher Üreteci yükseltmesi ister; üretecini yükseltmeden ancient debris ve End cevherleri çıkmaz.")) +
+             details("Kırmızı Shard ne işe yarar?", p("Demirhanede silah dövmek için kullanılır.")))
     return b
 
 

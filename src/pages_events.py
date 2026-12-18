@@ -174,6 +174,16 @@ def _():
     ], num=(1,)))
     b += callout("warn", "Dikkat", "Ödülün değeri her zaman verdiğin Shard'a eşit olmaz. Sopa çıkabilir. Mezat bir şans oyunudur; yalnızca kaybetmeyi göze aldığın kadarını ver.")
     b += callout("note", None, "Mezatın saatleri ve kutu sayısı yöneticiler tarafından değiştirilebilir; güncel durum için `/mezat` yaz.")
+    # ZENGIN:mezat
+    b += sec("Teklif stratejisi", ul([
+        "Her yeni teklif, mevcut tekliften en az %5 yüksek olmalı; 50.000 açılışta ilk yükseltme en az 52.500 olur.",
+        "Son 20 saniyede teklif gelirse süre uzar; son saniye kapmaca yoktur.",
+        "Verdiğin tutar bakiyenden hemen düşer; geçilirsen anında iade edilir.",
+        "Ağırlık ipucu (Hafif, Orta, Ağır) tek başına ödül sınıfını belli etmez.",
+    ]))
+    b += sec("Sık sorulanlar", details("Tutarı nasıl yazarım?", p("`/mezat <tutar>`; 75000, 120k ya da 1.5m yazabilirsin. Sohbetteki [+%10] ve [+%25] düğmeleri de çalışır.")) +
+             details("Kimse teklif vermezse?", p("Kutu yine açılır ve içinden çıkan herkese gösterilir.")) +
+             details("Her kutu ne kadar sürer?", p("60 saniye; kutular arasında 12 saniye ara verilir.")))
     return b
 
 
@@ -209,6 +219,16 @@ def _():
         ("Işınlanma", "Tavşan 12–22 saniyede bir ışınlanıp başka yere geçer. Bu yüzden araçlar işe yarar."),
     ]))
     b += callout("tip", "Strateji", "Önce bal topuyla yavaşlat, sonra ağı kullan. Havuç tuzağı en pahalısı ama şansı en yükseği verir.")
+    # ZENGIN:altin-tavsan
+    b += sec("Av adımları", steps([
+        ("Duyuruyu bekle", "Çıkıştan 5 ve 1 dakika önce sohbete ipucu gelir. Tavşan 19:00-23:00 arası rastgele çıkar."),
+        ("Araçları al", "`/tavsan` yaz. Araca sol tıkla 1, sağ tıkla 5 tane alırsın."),
+        ("Yavaşlat", "Önce Bal Topu fırlat; tavşanın yakalanma şansı %40'tan %60'a çıkar."),
+        ("Yakala", "Tavşan 12-22 saniyede bir ışınlandığı için hızlı ol. Ağla dene ya da Havuç Tuzağı kur (%85)."),
+    ]))
+    b += sec("Sık sorulanlar", details("Tavşana vurabilir miyim?", p("Hayır. Ona zarar verilemez; vurursan ışınlanıp kaçar.")) +
+             details("Av ne kadar sürer?", p("Tavşan 5 dakika ortada kalır; kimse yakalayamazsa kaçar.")) +
+             details("Av için kaç oyuncu gerekir?", p("Sunucuda en az 2 oyuncu çevrimiçi olmalı.")))
     return b
 
 
@@ -234,6 +254,17 @@ def _():
     ]))
     b += sec("Ağacı sökmek", p("Ağaca **Shift + sol tık** yap, 5 saniye içinde bir kez daha yap. Ağaç sökülür ve **Shard geri verilmez**. Ağacı yalnızca dikmiş olan oyuncu ya da ada sahibi söker."))
     b += callout("info", "Ağacın üstündeki yazı", "Ağacın üstünde aşaması, sahibi, bugün sulanıp sulanmadığı, meyvenin durumu ve kaçıncı hasatta olduğu yazar. Girişte olgunlaşan ya da susayan ağaçların sana hatırlatılır.")
+    # ZENGIN:para-agaci
+    b += sec("Kâr hesabı", p("Fidan 250.000 Shard. Sulama bedeli aşamaya göre 10.000, 20.000, 30.000, 40.000 ve 50.000 Shard'dır; ilk dört aşama toplam 100.000 Shard tutar. Meyveli aşamadan sonra her hasat yaklaşık 100.000 Shard öder, her sulama 50.000 Shard'dır. Yani meyve döneminde bir hasat-sulama turu yaklaşık 50.000 Shard kâr bırakır."))
+    b += sec("İpuçları", ul([
+        "Her gün sulamayı unutma: bir gün atlarsan ağaç solar, hasat edemezsin.",
+        "Olgunlaşan meyveyi ertesi gün bitmeden topla; yoksa çürür.",
+        "5 gün susuz kalırsan ağaç tamamen yok olur.",
+        "Sökersen Shard geri verilmez.",
+    ]))
+    b += sec("Sık sorulanlar", details("Aynı adaya kaç ağaç dikebilirim?", p("En fazla 3.")) +
+             details("Ağaç kaç kere hasat edilir?", p("En fazla 10 kez; sonra yaşlanıp gider.")) +
+             details("Başkasının ağacını sulayabilir miyim?", p("Bu sayfada yazmıyor; ağacı yalnızca dikmiş olan oyuncu ya da ada sahibi söker.")))
     return b
 
 
@@ -267,4 +298,9 @@ def _():
     ], num=()) + p("Eşyalar doğrudan envanterine girer; yer yoksa ayağının dibine düşer. Ödül çıktığında **çevrimiçi** olman gerekir. İlk 3'e giremeyenler ödül almaz, ama sonuçta kaçıncı olduklarını görürler."))
     b += callout("tip", "Strateji", "Hasar toplamı sayılır, vuruş sayısı değil: elindeki en iyi kazmayı ve Verimlilik büyüsünü kullan. Altın Kayrak çıkınca canı çok büyüktür; ilk 3'e girmek için en iyi kazmanı kullan.")
     b += callout("note", None, "Kayaların sayısı, canı, ödülleri ve yeniden doğuş süresi yöneticiler tarafından değiştirilebilir.")
+    # ZENGIN:kayrak-tasi
+    b += sec("Sık sorulanlar", details("Hangi aletle vurmalıyım?", p("En çok hasarı kazma verir: Netherite 4, Elmas 3. Her Verimlilik seviyesi +0,5 hasar ekler.")) +
+             details("Ödül para mı?", p("Hayır, eşyadır. İlk 3'e giren rastgele eşya çeker (1. sıra 5 tur, 2. sıra 4, 3. sıra 3).")) +
+             details("Ödül çıkarken oyunda olmam gerekir mi?", p("Evet, çevrimiçi olman gerekir.")) +
+             details("Kaya yeniden doğar mı?", p("Evet, yaklaşık 2 dakika sonra farklı bir renkte.")))
     return b
