@@ -540,3 +540,5 @@ h1, .content h2, .content h3, .card-title, .step-title, .stat dd { font-weight: 
 .shot { margin: 18px 0 8px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg-raised); }
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption { padding: 9px 14px; color: var(--text-2); font-size: .9rem; border-top: 1px solid var(--line); }
+
+.wiki-topics { margin: 0 0 16px; padding-left: 1.1em; color: var(--text-2); }
