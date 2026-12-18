@@ -7,7 +7,7 @@ SERVERS = [
     {"id": "skyblock", "title": "Skyblock", "path": "skyblock/", "img": "assets/wiki-island.webp",
      "desc": "Kendi adanı kur, çiftçilik ve madencilikle büyüt, zindanlara in, ekonomide ticaret yap.",
      "topics": ["Ada ve yükseltmeler", "Meslekler ve günlük görevler", "Zindanlar, demirci, büyüler", "Piyasa, mağaza, mezat", "Etkinlikler ve loncalar"]},
-    {"id": "baron", "title": "Cevher Baronu", "path": "baron/", "img": None,
+    {"id": "baron", "title": "Cevher Baronu", "path": "baron/", "img": "assets/wiki-baron.webp",
      "desc": "Dev kayaya vur, damarlar aç, madencilerin senin için kazsın. Deprem yap, güçlenerek yeniden başla.",
      "topics": ["Kaya, damar ve yükseltmeler", "Galeriler ve Oto Kırıcı", "Deprem (prestij)", "Kasalar ve kozmetikler", "Emote ve animasyonlar"]},
 ]
