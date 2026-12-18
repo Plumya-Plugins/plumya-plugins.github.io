@@ -138,3 +138,8 @@ def recipes(items):
 
 def details(summary, body):
     return f"<details><summary>{esc(summary)}</summary>{body}</details>\n"
+
+
+def shot(name, alt, cap=None):
+    c = f"<figcaption>{esc(cap)}</figcaption>" if cap else ""
+    return f'<figure class="shot"><img src="../assets/baron/{name}.webp" width="1600" alt="{esc(alt)}" loading="lazy">{c}</figure>'

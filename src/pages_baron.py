@@ -14,6 +14,7 @@ def page(slug, title, desc):
       "Skyblock'tan ayrı bir maden imparatorluğu oyunu: kayaya vur, damar aç, madencilerin senin için kazsın.")
 def _():
     b = lead("Cevher Baronu'nda kendi madenin olur. Kayaya vurup para kazanır, bu parayla **damarlar** açarsın; her damardaki madenciler sen vurmasan da saniye saniye üretir.")
+    b += shot("spawn", "Cevher Baronu spawn meydanı", "Spawn meydanı: maden kapısı, kasalar ve rehber panoları.")
     b += sec("Nasıl oynanır", steps([
         ("Kayaya vur", "Madendeki kayaya tıkla. Sol tuşu basılı tutarsan kazmaya devam edersin. Her vuruş para verir."),
         ("Damar aç", "İlk damar **Taş**. Damarlar sırayla açılır: bir öncekini açmadan sonrakini alamazsın."),
@@ -91,6 +92,11 @@ def _():
              details("Deprem yapınca neyi kaybederim?", p("Para, damarlar, Kaya, Oto Kırıcı, Ambar, Konveyör, Bütün Maden ve galeri kazı güçleri sıfırlanır. Temalar, kozmetikler, başarımlar ve koleksiyon kalır.")) +
              details("Galerinin üst katları neden kilitli?", p("Kat 1 açıktır; her üst kat 1 deprem daha ister (Kat 2 için 1, Kat 5 için 4).")) +
              details("Komutları nereden görürüm?", p("`/yardim` komut listesini açar.")))
+    b += sec("Oyundan görüntüler", shot("maden-kapisi", "Maden kapısı", "Maden Kapısı: kemerin içine yürüyünce madenine gidersin.") +
+             shot("damarlar", "Damarlar", "Damarlar: her cevher kendi sırasında açılır.") +
+             shot("madenciler", "Madenciler", "Madenciler damarda saniye saniye üretir.") +
+             shot("kaya", "Kaya ve yükseltmeler", "Kaya, Ambar ve Oto Kırıcı spawn meydanından görünür.") +
+             shot("siralama", "İlk 5 heykelleri", "İlk 5 heykelleri: sıralamadaki oyuncular."))
     return b
 
 
@@ -98,6 +104,7 @@ def _():
       "Deprem (prestij), başarımlar, koleksiyon defteri ve sıralamalar.")
 def _():
     b = lead("Cevher Baronu'nda uzun vadeli hedefin her şeyi bitirip **deprem** yapmak, başarımları toplamak ve sıralamada yükselmek.")
+    b += shot("deprem", "Deprem onay menüsü", "Deprem menüsü: Başlat ve Vazgeç düğmeleri; iki kez onay ister.")
     b += sec("Deprem (prestij)", p("Deprem için **20 damarın hepsi 100. seviye**, **Oto Kırıcı 5/5**, **Kaya 25/25** ve **Ambar 15/15** olmalı. Neyin eksik olduğunu `/deprem` gösterir.") + kv([
         ("Ödül", "Her deprem gelirini kalıcı olarak **1,25 ile çarpar**; çarpan en çok **x4** olur."),
         ("Sıfırlananlar", "Paran, damarlar, Kaya, Oto Kırıcı, Ambar, Konveyör, Bütün Maden ve galeri kazı güçleri."),
@@ -132,6 +139,7 @@ def _():
       "Her gün açılan günlük kasa, Baron Kasası, Gardırop Sandığı ve kozmetikler.")
 def _():
     b = lead("Cevher Baronu'nda üç kasa var: anahtar istemeyen **Günlük Kasa**, başarım ve etkinlik anahtarıyla açılan **Baron Kasası**, kozmetik veren **Gardırop Sandığı**.")
+    b += shot("kasalar", "Spawn kasa alanı", "Baron Kasası, Günlük Kasa ve Gardırop Sandığı spawn meydanında.")
     b += sec("Günlük Kasa", p("Spawn'daki Günlük Kasa'ya tıkla ya da `/gunluk` yaz. **Anahtar gerekmez**, günde bir açılır ve **gece 00:00**'da (Türkiye saati) yenilenir. İçinden şansa göre bir ödül çıkar.") +
              table(["Ödül", "Temel şans"], [
                  ["5 dakikalık üretim kadar para", "%30"], ["10 dakikalık üretim kadar para", "%22"], ["20 dakikalık üretim kadar para", "%14"],
@@ -175,6 +183,7 @@ def _():
       "Altın Saat, Kaçak Köstebekler, Meteor Yağmuru ve sohbet oyunları.")
 def _():
     b = lead("Saatler Türkiye saatidir. Sıradaki etkinliği `/etkinlik` ile görürsün.")
+    b += shot("meteor", "Meteor Yağmuru", "Meteor Yağmuru: meydana düşen göktaşına birlikte vurulur.")
     b += sec("Program", table(["Etkinlik", "Her gün", "Ne olur"], [
         ["Altın Saat", "12:30 ve 20:30", "30 dakika herkes 2 kat kazanır"],
         ["Kaçak Köstebekler", "14:00 ve 18:00", "Spawn'da köstebek yakalama"],
@@ -230,6 +239,7 @@ def _():
       "Gardırop Sandığından çıkan kıyafet, efekt, unvan, pet, binek, kazma, tema, 19 gruplık stil efektleri ve emote animasyonlarının tam listesi.")
 def _():
     b = lead("Hepsi yalnızca görünüştür, kazancını değiştirmez. [Gardırop Sandığı](../baron-kasalar/#gardirop-sandigi)ndan çıkar. Yüzdeler hiçbirine sahip değilkenki şanstır; kalıcı bir kozmetiği kazandıkça o çekilişten düşer ve diğerlerinin şansı artar.")
+    b += shot("gardirop", "Gardırop menüsü", "Gardırop: her bölümde sahip olduklarını seçersin.") + shot("emote", "Emote animasyonu", "Emote oynatan bir madenci.")
     b += sec("Dolap ve kombin", p("`/gardirop` ile açılan dolap koleksiyon menüsüdür: her bölümde kaç parçaya sahip olduğunu (x/y) görürsün. Dolabın altındaki **Kombin 1-3** düğmeleri seçili kozmetiklerini üç yuvaya kaydeder: boşsa ya da **Shift** ile tıklarsan kaydeder, doluysa tıklayınca giyer. Sahip olmadığın parça atlanır."))
     b += sec('Kıyafetler', p('Kalıcı. Madencinin üstündeki görünüm.') + table(['Ad', 'Sandıktan çıkma şansı'], [['Korsan', '%1,7'], ['Ninja', '%1,5'], ['Noel Baba', '%1,4'], ['Aşçı', '%1,7'], ['İtfaiyeci', '%1,5'], ['Kovboy', '%1,5'], ['Şövalye', '%1,2'], ['Viking', '%1,2'], ['Büyücü', '%1'], ['Balkabağı', '%1'], ['Astronot', '%0,85'], ['Robot', '%0,85'], ['Melek', '%0,51'], ['Şeytan', '%0,51'], ['Kral', '%0,34'], ['Altın Baron', '%0,17']], num=(1,)))
     b += sec('Vuruş efektleri', p('Kalıcı. Kayaya vururken çıkan parçacıklar.') + table(['Ad', 'Sandıktan çıkma şansı'], [['Nota', '%1,7'], ['Kar Tanesi', '%1,7'], ['Zümrüt Işığı', '%1,7'], ['Alev', '%1,5'], ['Büyü Harfleri', '%1,5'], ['Elektrik', '%1,3'], ['Kalp', '%1,2'], ['Işık Huzmesi', '%1,2'], ['Lav Damlası', '%1,2'], ['Kiraz Yaprağı', '%1'], ['Cadı Tozu', '%1'], ['Parıltı', '%0,67'], ['Portal', '%0,5'], ['Ruh Ateşi', '%0,5'], ['Sculk Ruhu', '%0,33'], ['Totem Patlaması', '%0,17']], num=(1,)))
