@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "18 Aralık 2026", "title": "Wiki Ana Sayfası Yenilendi", "desc": "Sunucu seçimi yatay kartlara geçti; Cevher Baronu sayfalarına ipuçları ve sık sorulanlar eklendi", "href": "baron/",
+     "ekle": ["Sunucu seçimi artık yatay ve temaya uygun", "Cevher Baronu rehberlerine ilk 10 dakika, ipuçları ve sık sorulanlar"]},
     {"date": "18 Aralık 2026", "title": "Wiki'de Sunucu Seçimi ve Detaylı Anlatımlar", "desc": "Skyblock ve Cevher Baronu için ayrı wiki girişi; Skyblock sayfalarının hepsi adım adım anlatım, örnek hesap ve sık sorulan sorularla genişledi", "href": "ucus/",
      "ekle": ["Ana sayfada sunucu seçimi: Skyblock ya da Cevher Baronu", "Madencilik Şansı, Maden, Meteor, Kitler, Rütbeler, Meslekler, Kasalar ve daha fazlası detaylandı", "Tüm Skyblock rehber sayfalarına adımlar, tablolar, ipuçları ve sık sorulanlar eklendi"]},
     {"date": "18 Aralık 2026", "title": "Cevher Baronu Rehberi", "desc": "Yeni maden imparatorluğu oyunu: damarlar, galeriler, prestij, kasalar, kozmetikler ve etkinlikler", "href": "cevher-baronu/",

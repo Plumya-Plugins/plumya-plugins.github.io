@@ -73,6 +73,24 @@ def _():
         ("Çıkış", "Odanın girişindeki kemere sağ tıkla; tünelin önüne dönersin."),
         ("Deprem", "Galeri kazı güçleri depremde sıfırlanır; kat kilitleri prestije bağlı olduğu için açık kalır."),
     ]) + p("Kasa anahtarlarını **toplu açmak** için Baron Kasası ya da Gardırop Sandığı menüsündeki **Hepsini Aç** düğmesini kullan: elindeki anahtarların hepsi (en çok 100) animasyonsuz açılır, çıkanlar özetlenir."))
+    # ZENGIN:cevher-baronu
+    b += sec("İlk 10 dakikan", steps([
+        ("Vur", "Madene `/maden` ile git, kayaya sol tıkla ve tuşu basılı tut."),
+        ("Taş damarını al", "İlk damar Taş. Paran yettikçe sol tıkla 1, sağ tıkla 10 seviye al; shift + tık paranın yettiği kadar alır."),
+        ("Sırayla aç", "Kömür, Bakır, Kalay… Her damar bir öncekini ister."),
+        ("Günlük Kasa'yı aç", "Spawn'a dönüp `/gunluk` yaz; anahtar istemez."),
+        ("Oto Kırıcıyı hedefle", "Oto Kırıcı 1. seviye Kömür damarını ister; çalışınca senin yerine vurur."),
+    ]))
+    b += sec("İpuçları", ul([
+        "Ambar dolunca kendiliğinden satılmaz; taşan cevher boşa gider. Konveyör alırsan cevher anında satılır.",
+        "Oto Kırıcı 12 saat çalışıp durur; panosuna sol tıklayarak yeniden başlatırsın.",
+        "Altın Saat'te (12:30 ve 20:30) herkes 2 kat kazanır; Hızlandırıcıyı bu saatlere sakla.",
+        "Ziyaretteyken bir madenin kayasına vurursan sahibi 5 dakika x2 kazanır; günde bir kez yapabilirsin.",
+    ]))
+    b += sec("Sık sorulanlar", details("Oyundan çıkınca maden çalışır mı?", p("Yalnızca rütbeliler için, normal hızın %25'iyle: VIP 2, MVIP 6, PVIP 10 saate kadar.")) +
+             details("Deprem yapınca neyi kaybederim?", p("Para, damarlar, Kaya, Oto Kırıcı, Ambar, Konveyör, Bütün Maden ve galeri kazı güçleri sıfırlanır. Temalar, kozmetikler, başarımlar ve koleksiyon kalır.")) +
+             details("Galerinin üst katları neden kilitli?", p("Kat 1 açıktır; her üst kat 1 deprem daha ister (Kat 2 için 1, Kat 5 için 4).")) +
+             details("Komutları nereden görürüm?", p("`/yardim` komut listesini açar.")))
     return b
 
 
@@ -97,6 +115,16 @@ def _():
         ["Haftanın Çalışkanları", "Bu hafta oyunda geçirdiğin süre"],
         ["Haftanın Beğenilenleri", "Bu hafta aldığın beğeni"],
     ]) + p("`/siralama` hepsini gösterir; spawn'daki heykeller de sırayla ilk 5'i gösterir. Haftalık listeler **pazartesi** sıfırlanır."))
+    # ZENGIN:baron-prestij
+    b += sec("Deprem öncesi kontrol listesi", ul([
+        "20 damarın hepsi 100. seviye mi?",
+        "Oto Kırıcı 5/5, Kaya 25/25, Ambar 15/15 mi?",
+        "Eksikleri `/deprem` yazarak görürsün.",
+        "Hızlandırıcı ve Zaman Yolculuğu gibi kalıcı eşyalar sıfırlanmaz; ama onaydan sonra geri dönüş yoktur.",
+    ]))
+    b += sec("Sık sorulanlar", details("Prestij çarpanı neye uygulanır?", p("Gelirine. Her deprem çarpanı 1,25 ile çarpar; en çok x4 olur (7. depremden sonra artmaz).")) +
+             details("Başarımlar sıfırlanır mı?", p("Hayır. Başarımlar, koleksiyon, günlük seri ve istatistikler depremde kalır.")) +
+             details("Haftalık sıralamalar ne zaman sıfırlanır?", p("Pazartesi.")))
     return b
 
 
@@ -130,6 +158,16 @@ def _():
                  ["Pet", "%10", "30 gün", "8"], ["Unvan", "%8", "Kalıcı", "12"], ["Kazma görünümü", "%7", "30 gün", "8"],
                  ["Maden teması", "%7", "Kalıcı", "11"], ["Binek", "%4", "30 gün", "5"],
              ], num=(1, 3)) + p("Kazandıklarını `/gardirop` (kombinler dahil), `/pet`, `/binek` ve `/tema` ile seçersin. Hepsinin listesi: [Kozmetikler](../baron-kozmetikler/)."), anchor="gardirop-sandigi")
+    # ZENGIN:baron-kasalar
+    b += sec("Hangi kasa ne için", table(["Kasa", "Anahtar", "Ne verir"], [
+        ["Günlük Kasa", "Gerekmez; günde bir", "Para, hızlandırıcı, anahtar"],
+        ["Baron Kasası", "Başarım, etkinlik, günlük kasa", "Para, boost, kalıcı kazanç, koleksiyon parçası"],
+        ["Gardırop Sandığı", "Mağaza ya da VIP", "Yalnızca kozmetik"],
+    ]))
+    b += sec("Sık sorulanlar", details("Günlük Kasa ne zaman yenilenir?", p("Gece 00:00'da (Türkiye saati).")) +
+             details("Serimi kaybeder miyim?", p("Seri, art arda her gün açmana bağlıdır; atladığın gün seri kesilir. Seri 7'nin katı günlerde nadir şansı ayrıca 2 katına çıkarır.")) +
+             details("Çok anahtarı tek tek mi açacağım?", p("Hayır. Kasa menüsündeki Hepsini Aç düğmesi elindeki anahtarların hepsini (en çok 100) animasyonsuz açar.")) +
+             details("Aynı kozmetik tekrar çıkar mı?", p("Hayır. Sahip olduğun kalıcı kozmetikler tekrar çıkmaz.")))
     return b
 
 
@@ -150,6 +188,15 @@ def _():
         ["1.", "10 dakikalık üretim", "2 Baron anahtarı"], ["2.", "5 dakikalık üretim", "1 Baron anahtarı"], ["3.", "3 dakikalık üretim", "1 Baron anahtarı"],
     ]))
     b += sec("Sohbet Oyunu", p("Oyunda en az **2 kişi** varken karışık harf, cümle yazma ya da işlem sorusu gelir; **45 saniyen** var. Ödül 2 dakikalık üretim ve 1 hızlandırıcı. Aynı kişi üst üste iki kez kazanamaz."))
+    # ZENGIN:baron-etkinlikler
+    b += sec("Günlük akış", table(["Saat", "Etkinlik"], [
+        ["12:30", "Altın Saat (30 dk, herkes 2 kat)"], ["14:00", "Kaçak Köstebekler"], ["16:00", "Meteor Yağmuru"],
+        ["18:00", "Kaçak Köstebekler"], ["20:30", "Altın Saat (30 dk, herkes 2 kat)"], ["21:00", "Meteor Yağmuru"],
+    ]) + p("Aralarda 25 dakikada bir sohbet oyunu gelir."))
+    b += sec("Sık sorulanlar", details("Sıradaki etkinliği nasıl görürüm?", p("`/etkinlik` yaz; spawn'daki etkinlik panosu da geri sayımı gösterir.")) +
+             details("Meteorda ödül almak için ne gerekir?", p("En az 5 darbe vurmalısın. Göktaşı kırılamazsa pay yarıya iner.")) +
+             details("Sıralama ödülü kimlere verilir?", p("En az 4 kişi puan aldıysa ilk üçe. Aynı bağlantıdaki hesaplardan yalnız biri ödül alır.")) +
+             details("Sohbet oyunu için kaç kişi gerekir?", p("Oyunda en az 2 kişi olmalı; cevap için 45 saniyen var.")))
     return b
 
 
@@ -170,6 +217,12 @@ def _():
     b += sec('Oynama süresi', table(['Başarım', 'Şart', 'Ödül'], [['Isınma Turu', '30 dakika oyunda kal', '30 saniyelik üretim · 1 anahtar'], ['Vardiya', '1 saat oyunda kal', '1,2 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Mesaiye Devam', '5 saat oyunda kal', '2,5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Kıdemli', '10 saat oyunda kal', '5 dakikalık üretim · 2 zaman yolculuğu · 1 anahtar'], ['Madenin Demirbaşı', '25 saat oyunda kal', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Ömür Törpüsü', '50 saat oyunda kal', '6,2 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Taş Devri', '100 saat oyunda kal', '7,5 dakikalık üretim · 2 hızlandırıcı · 1 anahtar'], ['Madenle Bir', '200 saat oyunda kal', '15 dakikalık üretim · 3 hızlandırıcı · 2 zaman yolculuğu · 1 anahtar']]))
     b += sec('Deprem', table(['Başarım', 'Şart', 'Ödül'], [['Sarsılmaz', '1 kez deprem yap', '5 hızlandırıcı · 3 zaman yolculuğu · 2 anahtar'], ['Artçı Sarsıntı', '2 kez deprem yap', '5 hızlandırıcı · 2 zaman yolculuğu · 1 anahtar'], ['Fay Hattı', '3 kez deprem yap', '6 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar'], ['Yer Kabuğu', '5 kez deprem yap', '8 hızlandırıcı · 3 zaman yolculuğu · 2 anahtar'], ['Kıyamet Ustası', '10 kez deprem yap', '12 hızlandırıcı · 5 zaman yolculuğu · 3 anahtar']]))
     b += sec('Çevrimdışı kazanç', table(['Başarım', 'Şart', 'Ödül'], [['Uyurken Kazanan', 'Çevrimdışıyken 1.00M kazan', '1,2 dakikalık üretim · 1 anahtar'], ['Gece Vardiyası', 'Çevrimdışıyken 1.00B kazan', '3,8 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Rüyada Servet', 'Çevrimdışıyken 1.00T kazan', '7,5 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar']]))
+    # ZENGIN:baron-basarimlar
+    b += sec("Sık sorulanlar", details("Ödülü nasıl alırım?", p("Şart tamamlanınca ödül kendiliğinden gelir; ayrıca almana gerek yok.")) +
+             details("Başarımlar nerede görünür?", p("`/basarimlar`, spawn'daki Başarım Kürsüsü ve L tuşundaki başarımlar ekranında.")) +
+             details("Depremde başarımlarım gider mi?", p("Hayır, kalır.")) +
+             details("Tablodaki anahtar hangisi?", p("Baron Kasası anahtarı."))
+    )
     return b
 
 
@@ -205,4 +258,9 @@ def _():
     b += sec('AFK Animasyonu', p('Bir süre kıpırdamayınca karakterin oynar.') + table(['Ad', 'Sandıktan çıkma şansı'], [['Oturma', '%0,4'], ['Uyuma', '%0,35'], ['Kamp Ateşi', '%0,26'], ['Kitap Okuma', '%0,26'], ['Balık Tutma', '%0,22'], ['Yıldız İzleme', '%0,18'], ['Oturarak Çay', '%0,22']], num=(1,)))
     b += sec('Giriş Animasyonu', p('Oyuna girerken oynar.') + table(['Ad', 'Sandıktan çıkma şansı'], [['Gökten Düşme', '%0,22'], ['Portaldan Çıkma', '%0,18']], num=(1,)))
     b += sec('Çıkış Animasyonu', p('Oyundan çıkarken oynar.') + table(['Ad', 'Sandıktan çıkma şansı'], [['Uçup Gitme', '%0,22'], ['Işınlanma Işığı', '%0,18']], num=(1,)))
+    # ZENGIN:baron-kozmetikler
+    b += sec("Sık sorulanlar", details("Kozmetikler kazancımı artırır mı?", p("Hayır. Hepsi yalnızca görünüştür.")) +
+             details("Süreli kozmetik bitince ne olur?", p("Pet, binek ve kazma görünümleri 30 gün geçerlidir; diğer kozmetikler kalıcıdır.")) +
+             details("Seçimleri nasıl kaydederim?", p("`/gardirop` altındaki Kombin 1-3 düğmeleri seçili kozmetiklerini kaydeder, sonra tek tıkla yüklersin.")) +
+             details("Nereden seçerim?", p("`/gardirop`, `/pet`, `/binek` ve `/tema`.")))
     return b
