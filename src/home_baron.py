@@ -21,7 +21,7 @@ JOURNEY = [
 ]
 
 COMMANDS = [
-    ("/maden", "Maden menüsünü aç ya da madene dön."),
+    ("/maden", "Madeninin başına ışınlan."),
     ("/visit <oyuncu>", "Başkasının madenini gez."),
     ("/gardirop", "Kozmetik koleksiyonun."),
     ("/gunluk", "Günlük kasayı aç."),

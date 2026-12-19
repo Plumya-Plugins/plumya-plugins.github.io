@@ -30,7 +30,7 @@ def _():
     ]))
     b += sec("Envanterindeki eşyalar", p("**Maden Menüsü** kitabı menüyü, **Kozmetikler** dolabını, yatak ya da pusula spawn ile maden arasında geçişi açar. Envanterdeki bu eşyalar yerinden oynamaz.") +
              p("**Madenci Kazması** damar açtıkça görünüş olarak yükselir:") + table(['Kazma', 'Açık damar sayısı'], [['Tahta kazma', '1 – 3'], ['Taş kazma', '4 – 6'], ['Bakır kazma', '7 – 9'], ['Demir kazma', '10 – 12'], ['Altın kazma', '13 – 15'], ['Elmas kazma', '16 – 18'], ['Netherite kazma', '19 – 20']], num=(1,)))
-    b += sec("Maden menüsü", p("Envanterindeki **Maden Menüsü** kitabıyla ya da madendeyken `/maden` yazarak açılır. Damarlarda **sol tık** 1 seviye, **sağ tık** 10 seviye, **shift + tık** paranın yettiği kadar alır. Madendeki duvar düğmeleri de aynı işi görür."))
+    b += sec("Maden menüsü", p("Envanterindeki **Maden Menüsü** kitabıyla açılır. Damarlarda **sol tık** 1 seviye, **sağ tık** 10 seviye, **shift + tık** paranın yettiği kadar alır. Madendeki duvar düğmeleri de aynı işi görür."))
     b += sec("Yükseltmeler", table(["Yükseltme", "Ne yapar"], [
         ["**Kaya** (25 seviye)", "Her seviye vuruş başı kazancı %4 artırır. Vuruş değeri madencilerinin üretimiyle de büyür."],
         ["**Oto Kırıcı** (5 seviye)", "Saniyede 0,25 · 0,5 · 1 · 1,5 · 2,5 vuruş. Sırasıyla Kömür, Kalay, Altın, Kızıltaş ve Yakut damarını ister. Bir kez açılınca **12 saat** çalışır, sonra durur: panosuna **sol tıklayarak** (ya da maden menüsünde sağ tıkla) yeniden 12 saate başlatırsın; her çalıştırma 12 saatlik vuruşlarının %10'u kadar para alır."],
@@ -55,7 +55,7 @@ def _():
     b += sec("Arkadaş ve lonca", p("`/friend` arkadaş listesini, `/fm <oyuncu> <mesaj>` arkadaşına mesajı, `/lonca` lonca menüsünü, `/lc <mesaj>` lonca sohbetini açar. `/msg <oyuncu> <mesaj>` ile özel mesaj atarsın."))
     b += sec("Temalar", p("`/tema` ya da spawn'daki **Tema Atölyesi** ile madeninin görünümünü değiştirirsin. Temalar yalnızca görünüştür. Bir temaya **sağ tıklarsan** 15 saniye önizlersin. Yeni temalar [Gardırop Sandığı](../baron-kasalar/#gardirop-sandigi)ndan ya da mağazadan gelir."))
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
-        ["`/maden`", "Madenine gider; madendeyken menüyü açar."],
+        ["`/maden`, `/is`, `/ada`", "Nerede olursan ol madeninin başına ışınlar."],
         ["`/spawn`", "Meydana döner."],
         ["`/visit <oyuncu>` · `/begen`", "Maden ziyareti ve beğeni."],
         ["`/gunluk` · `/kasa`", "Günlük kasa ve sandıklar."],
@@ -159,7 +159,7 @@ def _():
                  ["Kalıcı kazanç", "+%1, +%2 ya da +%2,6 (toplamda en çok +%50)"],
                  ["Baron anahtarı", "1, 2 ya da 5 adet"],
                  ["Koleksiyon parçası", "1 adet"],
-             ]) + p("Kese, o kadar vuruşun kazandıracağı paradır.") + details("32 ödülün tamamı ve şansları", table(['Ödül', 'Şans'], [['100 Vuruşluk Kese', '%10'], ['50 Vuruşluk Kese', '%9,6'], ['Hızlandırıcı x2', '%9'], ['Zaman Yolculuğu', '%8'], ['250 Vuruşluk Kese', '%7'], ['500 Vuruşluk Kese', '%6'], ['2 Hızlandırıcı', '%6'], ['1.000 Vuruşluk Sandık', '%4'], ['3 Hızlandırıcı', '%4'], ['2 Zaman Yolculuğu', '%4'], ['1 Baron Anahtarı', '%4'], ['x2 Kazanç (30 dk)', '%3'], ['3 Zaman Yolculuğu', '%2,5'], ['Herkese 2x Para (10 dk)', '%2,4'], ['2.500 Vuruşluk Sandık', '%2'], ['5 Hızlandırıcı', '%2'], ['x2 Kazanç (1 saat)', '%2'], ['Koleksiyon Parçası', '%2'], ['Herkese 2x Hız (10 dk)', '%1,8'], ['2 Baron Anahtarı', '%1,5'], ['Kalıcı +%1 Kazanç', '%1,4'], ['5 Zaman Yolculuğu', '%1,2'], ['5.000 Vuruşluk Hazine', '%1'], ['Herkese 2x Para (30 dk)', '%1'], ['10 Hızlandırıcı', '%0,8'], ['x2 Kazanç (3 saat)', '%0,8'], ['Herkese 3x Para (10 dk)', '%0,8'], ['Herkese 2x Hız (30 dk)', '%0,8'], ['10 Zaman Yolculuğu', '%0,5'], ['Kalıcı +%2 Kazanç', '%0,5'], ['5 Baron Anahtarı', '%0,3'], ['Kalıcı +%2,6 Kazanç', '%0,1']], num=(1,))))
+             ]) + p("**Kaya Kırma** ödülü, kayaya o kadar kez vurmanın kazandıracağı parayı verir; tutarı parantez içinde yazar.") + details("32 ödülün tamamı ve şansları", table(['Ödül', 'Şans'], [['100 Kaya Kırma', '%10'], ['50 Kaya Kırma', '%9,6'], ['Hızlandırıcı x2', '%9'], ['Zaman Yolculuğu', '%8'], ['250 Kaya Kırma', '%7'], ['500 Kaya Kırma', '%6'], ['2 Hızlandırıcı', '%6'], ['1.000 Kaya Kırma', '%4'], ['3 Hızlandırıcı', '%4'], ['2 Zaman Yolculuğu', '%4'], ['1 Baron Anahtarı', '%4'], ['x2 Kazanç (30 dk)', '%3'], ['3 Zaman Yolculuğu', '%2,5'], ['Herkese 2x Para (10 dk)', '%2,4'], ['2.500 Kaya Kırma', '%2'], ['5 Hızlandırıcı', '%2'], ['x2 Kazanç (1 saat)', '%2'], ['Koleksiyon Parçası', '%2'], ['Herkese 2x Hız (10 dk)', '%1,8'], ['2 Baron Anahtarı', '%1,5'], ['Kalıcı +%1 Kazanç', '%1,4'], ['5 Zaman Yolculuğu', '%1,2'], ['5.000 Kaya Kırma', '%1'], ['Herkese 2x Para (30 dk)', '%1'], ['10 Hızlandırıcı', '%0,8'], ['x2 Kazanç (3 saat)', '%0,8'], ['Herkese 3x Para (10 dk)', '%0,8'], ['Herkese 2x Hız (30 dk)', '%0,8'], ['10 Zaman Yolculuğu', '%0,5'], ['Kalıcı +%2 Kazanç', '%0,5'], ['5 Baron Anahtarı', '%0,3'], ['Kalıcı +%2,6 Kazanç', '%0,1']], num=(1,))))
     b += sec("Gardırop Sandığı", p("Yalnızca görünüş verir. Anahtarı **mağazadan** alınır ya da **VIP** ile gelir. Sahip olduğun kalıcı kozmetikler tekrar çıkmaz.") +
              table(["Tür", "Şans", "Süre", "Çeşit"], [
                  ["Stil efektleri ve animasyonlar (19 grup)", "%30", "Kalıcı", "108"], ["Kıyafet", "%17", "Kalıcı", "16"], ["Vuruş efekti", "%17", "Kalıcı", "16"],
@@ -210,9 +210,9 @@ def _():
 
 
 @page("baron-basarimlar", "Başarım Listesi",
-      "Cevher Baronu'ndaki 79 başarımın tamamı: şartları ve ödülleri.")
+      "Cevher Baronu'ndaki 89 başarımın tamamı: şartları ve ödülleri.")
 def _():
-    b = lead("Toplam **79 başarım** var. Oyunda `/basarimlar` ile ilerlemeni görürsün; ödül, şart tamamlanınca kendiliğinden gelir. Tablodaki anahtarlar Baron Kasası anahtarıdır.")
+    b = lead("Toplam **89 başarım** var. Oyunda `/basarimlar` ile ilerlemeni görürsün; ödül, şart tamamlanınca kendiliğinden gelir. Tablodaki anahtarlar Baron Kasası anahtarıdır.")
     b += sec('Elle vuruş', table(['Başarım', 'Şart', 'Ödül'], [['İlk Darbe', 'Kayaya 1 kez vur', '10 para · 1 anahtar'], ['Kaya Kıran', 'Kayaya 100 kez vur', '15 saniyelik üretim (en az 100) · 1 hızlandırıcı · 1 anahtar'], ['Nasırlı Eller', 'Kayaya 500 kez vur', '45 saniyelik üretim · 1 anahtar'], ['Taş Yürek', 'Kayaya 1.000 kez vur', '2,5 dakikalık üretim · 1 hızlandırıcı · 1 zaman yolculuğu · 1 anahtar'], ['Balyoz', 'Kayaya 5.000 kez vur', '2,5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Dağ Deviren', 'Kayaya 10.000 kez vur', '3,8 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Kaya Kurdu', 'Kayaya 25.000 kez vur', '5 dakikalık üretim · 2 hızlandırıcı · 1 anahtar'], ['Demir Bilek', 'Kayaya 50.000 kez vur', '7,5 dakikalık üretim · 2 zaman yolculuğu · 1 anahtar']]))
     b += sec('Oto Kırıcı vuruşu', table(['Başarım', 'Şart', 'Ödül'], [['Makine Çalıştı', 'Oto Kırıcı 1.000 vuruş yapsın', '45 saniyelik üretim · 1 anahtar'], ['Yorulmaz Kazma', 'Oto Kırıcı 10.000 vuruş yapsın', '3,8 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Durmak Yok', 'Oto Kırıcı 50.000 vuruş yapsın', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Demir Yürek', 'Oto Kırıcı 250.000 vuruş yapsın', '7,5 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Sonsuz Motor', 'Oto Kırıcı 1.000.000 vuruş yapsın', '15 dakikalık üretim · 3 hızlandırıcı · 1 zaman yolculuğu · 1 anahtar']]))
     b += sec('Damar açma', table(['Başarım', 'Şart', 'Ödül'], [['İlk Damar', '1 damar aç', '150 para · 1 anahtar'], ['İki Ocaklı', '2 damar aç', '30 saniyelik üretim · 1 hızlandırıcı · 1 anahtar'], ['Yüzey Ustası', '4 damar aç', '1,2 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Derine Doğru', '6 damar aç', '1,9 dakikalık üretim · 1 anahtar'], ['Mağaracı', '8 damar aç', '2,5 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Yarı Yol', '10 damar aç', '3,8 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Derin Taş', '12 damar aç', '3,8 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Lav Kokusu', '14 damar aç', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Lav Fatihi', '16 damar aç', '6,2 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Köklere İniş', '18 damar aç', '7,5 dakikalık üretim · 2 hızlandırıcı · 1 anahtar'], ['Dünyanın Kalbi', '20 damar aç', '7,5 dakikalık üretim · 3 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar']]))
@@ -226,6 +226,7 @@ def _():
     b += sec('Oynama süresi', table(['Başarım', 'Şart', 'Ödül'], [['Isınma Turu', '30 dakika oyunda kal', '30 saniyelik üretim · 1 anahtar'], ['Vardiya', '1 saat oyunda kal', '1,2 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Mesaiye Devam', '5 saat oyunda kal', '2,5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Kıdemli', '10 saat oyunda kal', '5 dakikalık üretim · 2 zaman yolculuğu · 1 anahtar'], ['Madenin Demirbaşı', '25 saat oyunda kal', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Ömür Törpüsü', '50 saat oyunda kal', '6,2 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar'], ['Taş Devri', '100 saat oyunda kal', '7,5 dakikalık üretim · 2 hızlandırıcı · 1 anahtar'], ['Madenle Bir', '200 saat oyunda kal', '15 dakikalık üretim · 3 hızlandırıcı · 2 zaman yolculuğu · 1 anahtar']]))
     b += sec('Deprem', table(['Başarım', 'Şart', 'Ödül'], [['Sarsılmaz', '1 kez deprem yap', '5 hızlandırıcı · 3 zaman yolculuğu · 2 anahtar'], ['Artçı Sarsıntı', '2 kez deprem yap', '5 hızlandırıcı · 2 zaman yolculuğu · 1 anahtar'], ['Fay Hattı', '3 kez deprem yap', '6 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar'], ['Yer Kabuğu', '5 kez deprem yap', '8 hızlandırıcı · 3 zaman yolculuğu · 2 anahtar'], ['Kıyamet Ustası', '10 kez deprem yap', '12 hızlandırıcı · 5 zaman yolculuğu · 3 anahtar']]))
     b += sec('Çevrimdışı kazanç', table(['Başarım', 'Şart', 'Ödül'], [['Uyurken Kazanan', 'Çevrimdışıyken 1.00M kazan', '1,2 dakikalık üretim · 1 anahtar'], ['Gece Vardiyası', 'Çevrimdışıyken 1.00B kazan', '3,8 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Rüyada Servet', 'Çevrimdışıyken 1.00T kazan', '7,5 dakikalık üretim · 1 zaman yolculuğu · 1 anahtar']]))
+    b += sec('Av ve boss', table(['Başarım', 'Şart', 'Ödül'], [['İlk Av', '1 boss yen', '2,5 dakikalık üretim · 1 anahtar'], ['Boss Avcısı', '25 boss yen', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Yeraltı Efsanesi', '100 boss yen', '10 dakikalık üretim · 2 hızlandırıcı · 1 zaman yolculuğu · 2 anahtar'], ['Kusursuz Savaş', 'Hiç kalp kaybetmeden 1 boss yen', '3,8 dakikalık üretim · 1 anahtar'], ['Dokunulmaz', 'Hiç kalp kaybetmeden 10 boss yen', '7,5 dakikalık üretim · 1 hızlandırıcı · 1 zaman yolculuğu · 1 anahtar'], ['Her Kattan Boss', '5 katın bossunu da yen', '15 dakikalık üretim · 3 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar'], ['Pet Sahibi', '1 çarpan peti edin', '2,5 dakikalık üretim · 1 anahtar'], ['Tam Kadro', '5 çarpan peti edin', '15 dakikalık üretim · 2 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar'], ['Sadık Dost', 'Bir peti 10. seviyeye çıkar', '5 dakikalık üretim · 1 hızlandırıcı · 1 anahtar'], ['Pet Ustası', 'Bir peti 30. seviyeye çıkar', '15 dakikalık üretim · 3 hızlandırıcı · 2 zaman yolculuğu · 2 anahtar']]))
     # ZENGIN:baron-basarimlar
     b += sec("Sık sorulanlar", details("Ödülü nasıl alırım?", p("Şart tamamlanınca ödül kendiliğinden gelir; ayrıca almana gerek yok.")) +
              details("Başarımlar nerede görünür?", p("`/basarimlar`, spawn'daki Başarım Kürsüsü ve L tuşundaki başarımlar ekranında.")) +
@@ -273,4 +274,35 @@ def _():
              details("Süreli kozmetik bitince ne olur?", p("Pet, binek ve kazma görünümleri 30 gün geçerlidir; diğer kozmetikler kalıcıdır.")) +
              details("Seçimleri nasıl kaydederim?", p("`/gardirop` altındaki Kombin 1-3 düğmeleri seçili kozmetiklerini kaydeder, sonra tek tıkla yüklersin.")) +
              details("Nereden seçerim?", p("`/gardirop`, `/pet`, `/binek` ve `/tema`.")))
+    return b
+
+
+@page("baron-av-salonu", "Av Salonu ve Bosslar",
+      "3. depremden sonra açılan Av Salonu: yaratık avı, Boss Anahtarı, 5 boss, çarpan petleri ve günlük av kontratı.")
+def _():
+    b = lead("Av Salonu madenin altındaki savaş katlarıdır. Yaratık keserek **Boss Anahtarı** biriktirir, bossu yenip **çarpan peti** kazanırsın. Petler bütün kazancını kalıcı olarak artırır ve depremde silinmez.")
+    b += sec("Nasıl girilir?", p("Madendeki mor portala yürü: seni doğrudan **Kat 1**'e alır. Üst kata, salonun sonunda **Boss Kapısı**'nın yanındaki kat kapısından yürüyerek geçersin: Kat 1'den 2'ye, 2'den 3'e. Alt kata dönüş kapısı da çıkışın yanındadır. Kat kilidi deprem sayına bağlıdır; `/avsalon` menüsünde hangi katların açık olduğunu görürsün.") + table(["Kat", "Salon", "Boss", "Açılır"], [
+        ["1", "Çimen Ocağı", "Kaya Kurdu", "3. deprem"], ["2", "Yosunlu Kaya", "Pas Devi", "4. deprem"], ["3", "Derin Taş", "Prizma Ana", "5. deprem"],
+        ["4", "Kızıl Kaya", "Karanlık Vekil", "6. deprem"], ["5", "Kristal Salon", "Cevher Golemi", "7. deprem"],
+    ], num=(0,)))
+    b += sec("Salonda av", p("Yaratıklar iki yandan dalga dalga üstüne gelir, yalnız sen görürsün. **3 kalbin** var; vuruş yiyince bir kalp, elit vurursa iki kalp gider, kalpler bitince maden girişine dönersin. Kalpler zamanla dolar.") +
+             p("Çıkmak için güneydeki taş kemerin önündeki maden girişine yürü.") + table(["Yaratık", "Anahtar puanı"], [["Sürü", "1"], ["Hızlı", "3"], ["Elit", "5"]], num=(1,)) +
+             p("**360 puan = 1 Boss Anahtarı.** Her katın anahtarı ayrıdır, en çok **5** biriktirirsin."))
+    b += sec("Boss savaşı", p("Kuzeydeki **Boss Kapısı**'nda eğil: 1 anahtar harcanır ve arenaya girersin. Bossun saldırılarını yerdeki işaretlerden oku; burada da 3 kalbin var. Kapıya yürürsen savaştan kaçmış sayılırsın ve anahtar geri gelmez.") +
+             table(["Kat", "Boss canı", "Düşen pet", "Pet bonusu (Sv. 30)"], [
+                 ["1", "300", "Kaya Kurdu yavrusu", "+%15"], ["2", "345", "Pas Devi yavrusu", "+%25"], ["3", "397", "Prizma kedisi", "+%35"],
+                 ["4", "456", "Gölge Fener", "+%45"], ["5", "525", "Mini Golem", "+%60"]], num=(1,)))
+    b += sec("Çarpan petleri", p("Her boss kesişinde petin düşme şansı **%20**, en geç **25. kesişte** garanti. Pet zaten sendeyse kesiş XP verir: 100 XP, hiç kalp kaybetmeden kazanırsan 150 XP, pet tekrar düşerse +300 XP.") +
+             p("Petler en çok **30. seviyeye** çıkar. Beş pet de 30. seviyedeyken kazancın **x2,80** olur. Pet seviyesi salonda yaratık kesmeyi de kolaylaştırır: 6 vuruştan 1 vuruşa iner, 10. seviyede süpürme, 23. seviyede zincir vuruşu açılır.") +
+             p("`/avpet` menüsünden petlerini, XP'lerini ve toplam çarpanını görürsün. Seçtiğin petler başının etrafında uçar: oyuncu 1, VIP 2, MVIP 3, PVIP 5 pet gösterebilir. Bu yalnızca görünüştür, çarpana bütün petlerin sayılır."))
+    b += sec("Günlük Av Kontratı", p("Her gün yenilenir (Türkiye saatiyle gece yarısı). `/avpet` menüsünün üstünde görünür.") + table(["Görev", "Ödül"], [
+        ["Salonda 150 yaratık kes ve herhangi bir katta 1 boss yen", "10 dakikalık üretim, 1 hızlandırıcı, 1 Boss Anahtarı (son girdiğin kat)"]]))
+    b += sec("Av başarımları", table(["Başarım", "Şart"], [
+        ["İlk Av", "1 boss yen"], ["Boss Avcısı", "25 boss yen"], ["Yeraltı Efsanesi", "100 boss yen"], ["Kusursuz Savaş", "Hiç kalp kaybetmeden 1 boss yen"],
+        ["Dokunulmaz", "Hiç kalp kaybetmeden 10 boss yen"], ["Her Kattan Boss", "5 katın bossunu da yen"], ["Pet Sahibi", "1 pet edin"],
+        ["Tam Kadro", "5 pet edin"], ["Sadık Dost", "Bir peti 10. seviyeye çıkar"], ["Pet Ustası", "Bir peti 30. seviyeye çıkar"]]))
+    b += sec("Sık sorulanlar", details("Depremde petlerim gider mi?", p("Hayır. Petler, seviyeleri ve anahtarların depremden etkilenmez.")) +
+             details("Başkası benim yaratıklarımı görür mü?", p("Hayır. Salondaki yaratıkları ve bossu yalnız sen görürsün.")) +
+             details("Anahtar stoğum doluysa ne olur?", p("Çubuk dolu bekler; bir anahtar harcayınca dolmaya devam eder.")) +
+             details("Bossta yenilirsem?", p("Anahtar harcanmış olur; salona dönersin ve yeni anahtarla tekrar deneyebilirsin.")))
     return b
