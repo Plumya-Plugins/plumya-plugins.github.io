@@ -2,7 +2,7 @@
 
 NAV = [
     ("Başlangıç", ["baslangic", "komutlar", "menu-ve-warplar", "afk"]),
-    ("Cevher Baronu", ["cevher-baronu", "baron-prestij", "baron-basarimlar", "baron-av-salonu", "baron-kasalar", "baron-kozmetikler", "baron-etkinlikler"]),
+    ("Cevher Baronu", ["cevher-baronu", "baron-gorevler", "baron-prestij", "baron-basarimlar", "baron-av-salonu", "baron-kasalar", "baron-kozmetikler", "baron-etkinlikler"]),
     ("Ada", ["ada", "ucus", "liman", "domuz", "ada-yukseltmeleri", "cevher-ureteci", "ada-reklamlari", "ciftci", "skyblock-pass"]),
     ("Gelişim", ["gunluk-gorevler", "meslekler", "madencilik-sansi", "maden", "orman"]),
     ("Ekonomi", ["para-birimleri", "ruh-kupu", "magazalar", "piyasa", "teslimat", "acik-artirma-takas"]),

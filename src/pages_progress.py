@@ -13,7 +13,7 @@ def page(slug, title, desc):
 @page("gunluk-gorevler", "Günlük Görevler",
       "Sana özel 3 ada görevi ve ortak Mistik Görevler; Shard, Kırmızı Shard ve Mistik Puan kazandırır.")
 def _():
-    b = lead("`/quests` (takma adlar: `/dailyquests`, `/dquests`) **sana özel** günlük görevlerini açar: bir kolay, bir orta, bir zor. Herkesin görevi farklı olabilir. Görevler her gece yenilenir.")
+    b = lead("`/quests` (takma adlar: `/dailyquests`, `/dquests`) **sana özel** günlük görevlerini açar: bir kolay, bir orta, bir zor. Herkesin görevi farklı olabilir. Görevler her gece yenilenir. Aynı menüye spawndaki görev NPC'sinden ya da `/gorevler` menüsünün sağ altındaki **Ada Görevleri** kitabından da girilir. Görevi bitirdiğin anda ödülün verilir.")
     b += stats([("1 + 1 + 1", "Ada görevi"), ("+5.000", "Üçünü bitirme ödülü"), ("/gorevler", "Mistik Görevler")])
     b += sec("Ödüller", table(["Zorluk", "Shard", "Kırmızı Shard"], [
         [f"{badge('Kolay', 'easy')}", "1.000", "2"],
@@ -32,7 +32,7 @@ def _():
     b += sec("Orta görevler", ul([
         "10 enderman, 6 phantom, 3 cadı ya da 10 iskelet öldür",
         "3 kömür bloğu ya da 6 altın elma üret",
-        "Fırında altın ve demir külçesi erit",
+        "Fırında 48 altın ya da 96 demir külçesi erit",
         "32 nether kuvarsı, 64 netherrack kaz; jeneratöründe ancient debris kır",
         "3 balon balığı ye",
     ]))
@@ -45,8 +45,9 @@ def _():
     ]))
     b += callout("tip", "Jeneratör görevleri", "“Jeneratöründe …” yazan görevler [Cevher Üreteci](../cevher-ureteci/) ister. Üretecini yükseltmeden ancient debris ve End cevherleri çıkmaz. Nether ve End blokları Nether/End jeneratörlerinden de çıkar.")
     b += callout("info", "Kırmızı Shard nedir?", "Kırmızı Shard, demirhanede silah dövmek için kullanılan birimdir. Ayrıntı: [Para Birimleri](../para-birimleri/).")
+    b += callout("info", "Neler sayılmaz?", "Kendi koyduğun bloğu kırmak ve bir oyuncunun yere attığı eşyayı toplamak göreve sayılmaz. Yaratıcı ve izleyici modundayken görev ilerlemez.")
     # ZENGIN:gunluk-gorevler
-    b += sec("Mistik Görevler", p("`/gorevler` (ya da `/mistik`) Skyblock, Cevher Baronu ve Lobi'de **ortak** görev listesidir. Her gün **5 günlük** görev (2 Skyblock, 2 Baron, 1 Lobi) ve ayrıca **3 haftalık** görev vardır. Günlükler her gece, haftalıklar pazartesi yenilenir. Ödül **Mistik Puan**'dır.") + table(["Örnek görev", "Puan"], [
+    b += sec("Mistik Görevler", p("`/gorevler` (ya da `/mistik`) Skyblock, Cevher Baronu ve Lobi'de **ortak** görev listesidir. Her gün **5 günlük** görev (2 Skyblock, 2 Baron, 1 Lobi) ve ayrıca **3 haftalık** görev vardır. Günlükler her gece, haftalıklar pazartesi yenilenir. Ödül **Mistik Puan**'dır. Boss görevleri yalnızca [Av Salonu](../baron-av-salonu/) açık olan oyunculara görünür.") + table(["Örnek görev", "Puan"], [
         ["Skyblock'ta 20 dakika oyna", "25"],
         ["Mesleklerinde 300 işlem yap", "35"],
         ["Zindanda 3 kat bitir", "50"],

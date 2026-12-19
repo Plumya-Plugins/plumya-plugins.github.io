@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "19 Aralık 2026", "title": "Baron Günlük Görevleri", "desc": "Cevher Baronu'na sana özel günlük görevler geldi; görev menüleri yeni ikonlarla", "href": "baron-gorevler/",
+     "ekle": ["Baron'da /quests: kolay, orta, zor görev; üçünü bitirene 30 dk x2", "Av Salonu açık olanlara dördüncü görev", "Skyblock ve Baron görev menülerine özel ikonlar"],
+     "cikar": ["Boss görevleri artık yalnızca Av Salonu açık olanlara görünür"]},
     {"date": "19 Aralık 2026", "title": "Skyblock: Yeni Görevler, Nether/End ve Yeni Sistemler", "desc": "Sana özel görevler ve Mistik Görevler; Nether ve End adaları; Orman, Depo Domuzu, Teslimat, Sohbet ve Oy sayfaları", "href": "gunluk-gorevler/",
      "ekle": ["/quests ile sana özel 3 görev ve 5.000 Shard bitirme ödülü", "/gorevler: Skyblock, Baron ve Lobi'de ortak görevler, Gizemli Kutular", "Ada Nether ve End adaları; lav + nether tuğla çiti ve su + end çubuğu üreteçleri", "Orman, /domuz, /teslimat, sohbet etiketleri, /oy, /tamir", "Zindanda 3 can ve her patrondan sonra +1 can", "Her ada 1000 × 1000"],
      "cikar": ["Ada sınırı yükseltmesi kaldırıldı"]},

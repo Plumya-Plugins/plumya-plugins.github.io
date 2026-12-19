@@ -317,3 +317,24 @@ def _():
              details("Anahtar stoğum doluysa ne olur?", p("Çubuk dolu bekler; bir anahtar harcayınca dolmaya devam eder.")) +
              details("Bossta yenilirsem?", p("Anahtar harcanmış olur; salona dönersin ve yeni anahtarla tekrar deneyebilirsin.")))
     return b
+
+
+@page("baron-gorevler", "Baron Günlük Görevleri",
+      "Her gün sana özel kolay, orta ve zor maden görevi; para, x2 boost ve Baron Kasası anahtarı kazandırır.")
+def _():
+    b = lead("`/quests` yazınca **sana özel** maden görevlerin açılır: bir kolay, bir orta, bir zor. Herkesin görevi farklı olabilir ve her gece yenilenir. `/gorevler` menüsünün sağ altındaki **Maden Görevleri** kitabından da girilir. Görevi bitirdiğin anda ödülün verilir.")
+    b += stats([("1 + 1 + 1", "Günlük görev"), ("30 dk x2", "Üçünü bitirme ödülü"), ("/quests", "Menü")])
+    b += sec("Görevler ve ödüller", table(["Zorluk", "Her gün biri düşer", "Ödül"], [
+        [badge("Kolay", "easy"), "Elle 300 vuruş · 5 yükseltme · 15 dakika oyna", "500 taş kırma parası"],
+        [badge("Orta", "medium"), "Elle 1.500 vuruş · 20 yükseltme · 45 dakika oyna", "1.500 taş kırma parası + 10 dk x2"],
+        [badge("Zor", "hard"), "Elle 4.000 vuruş · 50 yükseltme · 90 dakika oyna · 1 yeni buluntu", "4.000 taş kırma parası + 1 Baron Kasası anahtarı"],
+        ["Üçünü de bitir", "—", "30 dakika sana özel x2"],
+    ]))
+    b += callout("info", "“Taş kırma parası” ne demek?", "Ödül sabit bir sayı değildir: o kadar kez elle vursaydın ne kazanacaksan onu alırsın. Madenin geliştikçe ödül de büyür.")
+    b += sec("Av Salonu görevi", p("**3. depreme** ulaşıp [Av Salonu](../baron-av-salonu/)'nu açtıysan her gün dördüncü bir görev daha gelir: 150 yaratık kes, 1 boss kes ya da hasar almadan 1 boss kes. Ödülü 4.000 taş kırma parası + 1 Baron Kasası anahtarıdır."))
+    b += sec("Mistik Görevler ve Gizemli Kutular", p("`/gorevler` menüsündeki ortak görevler **Mistik Puan** verir. Puanla **Lobi**'deki Gizemli Kutular'dan Baron ödülü alabilirsin; ödül Baron'a girdiğinde verilir.") + table(["Kutu", "Fiyat", "Baron için neler çıkabilir"], [
+        ["Sıradan", "100 puan", "300 ya da 600 taş kırma parası, Baron Kasası anahtarı, 15 dk x2"],
+        ["Nadir", "300 puan", "1.500 taş kırma parası, Baron Kasası anahtarı, 1 saat x2, herkese 15 dk x2"],
+        ["Efsanevi", "800 puan", "5.000 taş kırma parası, 3 Baron Kasası anahtarı, 3 saat x2, herkese 1 saat x2"],
+    ]))
+    return b
