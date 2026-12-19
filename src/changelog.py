@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "19 Aralık 2026", "title": "Baron: Silahlar ve Büyük Dalgalar", "desc": "Av Salonunda artık silahla savaşılıyor; dalgalar büyüdü, yaratıklar her yönden geliyor", "href": "baron-av-salonu/",
+     "ekle": ["Av Salonu ve boss savaşında silah: sağ tık ateş, sol tık şarjör", "Gardırop Sandığında 7 silah görünümü (güçleri aynı)", "Dalgalar 20 yaratıkla başlar, 7. dalgada 50 olur", "Yaratıklara ve bosslara özel modeller ve animasyonlar", "Madendeki Av Salonu portalı yenilendi"],
+     "cikar": ["Boss Anahtarı 360 yerine 500 puan", "Günlük kontrat 150 yerine 250 yaratık"]},
     {"date": "18 Aralık 2026", "title": "Wiki Ana Sayfası Yenilendi", "desc": "Sunucu seçimi yatay kartlara geçti; Cevher Baronu sayfalarına ipuçları ve sık sorulanlar eklendi", "href": "baron/",
      "ekle": ["Sunucu seçimi artık yatay ve temaya uygun", "Cevher Baronu rehberlerine ilk 10 dakika, ipuçları ve sık sorulanlar"]},
     {"date": "18 Aralık 2026", "title": "Wiki'de Sunucu Seçimi ve Detaylı Anlatımlar", "desc": "Skyblock ve Cevher Baronu için ayrı wiki girişi; Skyblock sayfalarının hepsi adım adım anlatım, örnek hesap ve sık sorulan sorularla genişledi", "href": "ucus/",
