@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "19 Aralık 2026", "title": "Skyblock: Yeni Görevler, Nether/End ve Yeni Sistemler", "desc": "Sana özel görevler ve Mistik Görevler; Nether ve End adaları; Orman, Depo Domuzu, Teslimat, Sohbet ve Oy sayfaları", "href": "gunluk-gorevler/",
+     "ekle": ["/quests ile sana özel 3 görev ve 5.000 Shard bitirme ödülü", "/gorevler: Skyblock, Baron ve Lobi'de ortak görevler, Gizemli Kutular", "Ada Nether ve End adaları; lav + nether tuğla çiti ve su + end çubuğu üreteçleri", "Orman, /domuz, /teslimat, sohbet etiketleri, /oy, /tamir", "Zindanda 3 can ve her patrondan sonra +1 can", "Her ada 1000 × 1000"],
+     "cikar": ["Ada sınırı yükseltmesi kaldırıldı"]},
     {"date": "19 Aralık 2026", "title": "Baron: Silahlar ve Büyük Dalgalar", "desc": "Av Salonunda artık silahla savaşılıyor; dalgalar büyüdü, yaratıklar her yönden geliyor", "href": "baron-av-salonu/",
      "ekle": ["Av Salonu ve boss savaşında silah: sağ tık ateş, sol tık şarjör", "Gardırop Sandığında 7 silah görünümü (güçleri aynı)", "Dalgalar 20 yaratıkla başlar, 7. dalgada 50 olur", "Yaratıklara ve bosslara özel modeller ve animasyonlar", "Madendeki Av Salonu portalı yenilendi"],
      "cikar": ["Boss Anahtarı 360 yerine 500 puan", "Günlük kontrat 150 yerine 250 yaratık"]},

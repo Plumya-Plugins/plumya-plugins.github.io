@@ -19,7 +19,7 @@ def _():
         ("`/menu` ile ana panele bak", "Tüm sistemlere tek ekrandan ulaşırsın: ada yöneticisi, kasa listesi, rütbe paneli, kit yöneticisi, özel büyüler, mağaza, günlük görevler ve oyuncu ayarları."),
         ("Kitini al", "`/kits` menüsünden **Yemek** ve **Başlangıç** kitlerini al. Yemek kiti 30 dakikada bir, diğerleri haftada bir alınır. Ayrıntı: [Kitler](../kitler/)."),
         ("Adanı kur", "`/is create` yaz ve açılan menüden **Normal Ada**'ya tıkla. Sonra `/is go` ile adana dönebilirsin."),
-        ("Günlük görevleri aç", "`/dq` ile bugünün üç görevini gör. Her görev Shard ve **Kırmızı Shard** verir. Ayrıntı: [Günlük Görevler](../gunluk-gorevler/)."),
+        ("Günlük görevleri aç", "`/quests` ile bugünün üç görevini gör. Her görev Shard ve **Kırmızı Shard** verir. Ayrıntı: [Günlük Görevler](../gunluk-gorevler/)."),
     ]))
     b += sec("Sonraki adımlar", steps([
         ("Bir meslek seç", "`/meslek` ile meslek seç. Aynı anda **1** meslek yapabilirsin (rütbeyle artar). Ayrıntı: [Meslekler](../meslekler/)."),
@@ -32,7 +32,7 @@ def _():
                  "Her gün **günlük görevleri** bitir, **meteor** ve **ejderha** etkinliklerinin saatlerini [Etkinlikler](../meteor/) sayfasından not al, boş zamanında zindan çek. Shard ve Kırmızı Shard buradan gelir.")
     # ZENGIN:baslangic
     b += sec("İlk hafta planı", table(["Gün", "Yapılacak"], [
-        ["1. gün", "Ada kur, kitleri al, `/dq` görevlerini yap, meslek seç"],
+        ["1. gün", "Ada kur, kitleri al, `/quests` görevlerini yap, meslek seç"],
         ["2-3. gün", "Cevher üretecini yükselt, Skyblock Pass adımlarını ilerlet"],
         ["Sonrası", "İlk Zindan Anahtarınla zindana gir, çekirdekleri `/forge` ile dövdür"],
     ]))
@@ -54,6 +54,12 @@ def _():
         ["`/duyuru ac` · `/duyuru kapat`", "Sohbetteki ipucu duyurularını açar veya kapatır."],
         ["`/yenilikler`", "Son güncellemeleri anlatan kitabı açar."],
         ["`/vipol`", "1 haftalık ücretsiz VIP. Her oyuncu bir kez kullanabilir."],
+        ["`/oy` · `/vote`", "Oy ver, ödül al. Ayrıntı: [Oy Ver](../oy/)."],
+        ["`/lobi`", "Lobiye gider."],
+        ["`/tamir`", "Elindeki eşyayı Shard ile tamir eder (önce fiyatı gösterir)."],
+        ["`/domuz` · `/pv`", "Depo domuzu. Ayrıntı: [Depo Domuzu](../domuz/)."],
+        ["`/teslimat`", "Sezonluk teslimat. Ayrıntı: [Teslimat](../teslimat/)."],
+        ["`/gk` · `/ak` · `/lk` · `/pk`", "Sohbet kanalları. Ayrıntı: [Sohbet](../sohbet/)."],
         ["`/muzik`", "Spawn, orman ve maden müziğini açar veya kapatır."],
         ["`/warp` · `/warps`", "Warp menüsünü açar. `/warp <ad>` ile doğrudan ışınlanırsın. Liste: [Menü ve Warplar](../menu-ve-warplar/)."],
         ["`/shop`", "Mağaza listesini açar."],
@@ -85,7 +91,8 @@ def _():
     ]))
     b += callout("note", None, "`/is` komutunun takma adları: `/island`, `/islands`.")
     b += sec("Gelişim", table(["Komut", "Ne yapar"], [
-        ["`/dq` · `/dailyquests` · `/quests`", "Günlük görevler."],
+        ["`/quests` · `/dailyquests`", "Sana özel günlük görevler. Ayrıntı: [Günlük Görevler](../gunluk-gorevler/)."],
+        ["`/gorevler` · `/mistik`", "Ortak Mistik Görevler."],
         ["`/meslek`", "Meslekler."],
         ["`/forge`", "Demirci menüsü."],
     ]))
@@ -121,7 +128,7 @@ def _():
     b += sec("En çok kullanılan beş komut", ul([
         "`/menu`: Her şeye tek ekrandan ulaşırsın.",
         "`/spawn` ve `/is go`: Merkeze ve adana dönersin.",
-        "`/dq`: Günlük görevlerin.",
+        "`/quests`: Günlük görevlerin.",
         "`/shop` ve `/sell`: Alışveriş ve satış.",
         "`/takvim`: Etkinlik saatleri.",
     ]))

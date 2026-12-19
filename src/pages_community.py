@@ -388,3 +388,73 @@ def _():
              details("Aynı oyuncuyu tekrar raporlayabilir miyim?", p("Rapor sonuçlanana kadar ikinci kez raporlayamazsın.")) +
              details("İnceleme daveti ne işe yarar?", p("Tekrarı izleyip oy verirsin. Oyun yetkili kararıyla aynıysa 1 Kredi alırsın (günde en fazla 5 vaka).")))
     return b
+
+
+@page("orman", "Orman",
+      "Farm bölgesindeki portaldan ormana gir: ağaç kes, orman coini topla, baltanı geliştir.")
+def _():
+    b = lead("Ormana **farm bölgesindeki portaldan** girilir. İlk baltanı **Oduncu Ustası** verir.")
+    b += sec("Nasıl işler", ul([
+        "Beş ağaç türü vardır: **meşe, huş, ladin, akasya, kiraz**. Balta seviyen yükseldikçe yeni türler açılır.",
+        "Kesilen her ağaç kendi **orman coinini** düşürür; ağaç 40-70 saniye sonra yenilenir.",
+        "Coinlerle baltanı geliştirirsin: **hız, bereket, çifte, hazine** ve senin için ağaç kesen **klonlar**.",
+    ]))
+    b += sec("Orman marketi", table(["Ürün", "Fiyat"], [
+        ["Usta Baltası", "64 kiraz coini"], ["10.000 Shard", "36 ladin coini"], ["25 Ruh Küpü", "60 ladin coini"],
+        ["5 Kırmızı Shard", "30 akasya coini"], ["AFK Anahtarı (günde 3)", "50 akasya coini"],
+        ["Rastgele Büyü Kitabı", "40 akasya coini"], ["Tavuk Spawner (günde 1)", "64 kiraz coini"],
+    ]))
+    return b
+
+
+@page("domuz", "Depo Domuzu",
+      "Yanında uçan domuz: sırtındaki sandık senin ek deponudur.")
+def _():
+    b = lead("`/domuz` yazınca sırtında sandık taşıyan uçan bir domuz seni takip eder. Domuza **sağ tıklayınca** kendi depon açılır.")
+    b += table(["Komut", "Ne yapar"], [
+        ["`/domuz`", "Domuzu çağırır."], ["`/domuz git`", "Domuzu gönderir."],
+        ["`/pv [sayfa]`", "Depoyu doğrudan açar."],
+    ])
+    b += sec("Depo sayfaları", p("İlk sayfa bedavadır. En fazla **20 sayfa** olur; ek sayfalar Shard ile alınır. İkinci sayfa 5.000 Shard'dır, fiyat her sayfada artar (20. sayfa 750.000 Shard)."))
+    b += callout("note", None, "Domuz ve depo, düello, zindan ve ada etkinliği alanlarında kapalıdır.")
+    return b
+
+
+@page("teslimat", "Teslimat",
+      "45 günlük sezonlarda istenen ürünleri teslim et, aşama ve sıralama ödülü al.")
+def _():
+    b = lead("`/teslimat` (ya da `/teslim`) menüsünde sezonun istekleri listelenir. Ürünleri teslim ettikçe ilerlersin. Sezon **45 gün** sürer.")
+    b += sec("Kategoriler", p("Her kategoride sezon başına **3 ürün** istenir: **Tarım, Maden, Hayvan, Liman, Balıkçılık**."))
+    b += sec("Aşama ödülleri (her kategoride)", table(["İlerleme", "Ödül"], [
+        ["%25", "10.000 Shard"], ["%50", "25.000 Shard"], ["%75", "50.000 Shard"], ["%100", "100.000 Shard"],
+    ], num=(1,)) + p("Sezon bitince almadığın aşama ödülleri kendiliğinden verilir."))
+    b += sec("Sıralama ödülleri", table(["Sıra", "Kişisel (her kategori)", "Lonca (genel)"], [
+        ["1.", "1000 Kredi", "200.000 Shard"], ["2.", "500 Kredi", "100.000 Shard"], ["3.", "250 Kredi", "50.000 Shard"],
+    ]) + p("Lonca ödülü, o sezon teslimat yapmış her üyeye verilir."))
+    return b
+
+
+@page("sohbet", "Sohbet",
+      "Sohbet kanalları ve sohbete eşya, konum, para gibi bilgileri ekleme.")
+def _():
+    b = lead("Sohbette kanal seçebilir ve mesajının içine etiketlerle bilgi ekleyebilirsin.")
+    b += sec("Kanallar", table(["Komut", "Kanal"], [
+        ["`/gk [mesaj]`", "Genel"], ["`/ak [mesaj]`", "Ada"], ["`/lk [mesaj]`", "Lonca (sunucular arası)"], ["`/pk [mesaj]`", "Parti"],
+    ]) + p("Mesaj yazmadan kullanırsan o kanala geçersin."))
+    b += sec("Etiketler", table(["Yaz", "Sohbette görünen"], [
+        ["[item]", "Elindeki eşya"], ["[envanter]", "Envanterin (tıklanınca açılır)"], ["[ender]", "Ender sandığın"], ["[zirh]", "Zırhın"],
+        ["[para]", "Bakiyen"], ["[ada]", "Adan"], ["[lonca]", "Loncan"], ["[konum]", "Bulunduğun dünya"], ["[ping]", "Gecikmen"], ["[sure]", "Oyun süren"],
+    ]) + p("Bir mesajda en fazla **3** etiket kullanılır."))
+    return b
+
+
+@page("oy", "Oy Ver ve Ücretsiz VIP",
+      "/oy ile oy verip ödül al, /vipol ile bir kereliğine 1 haftalık VIP kazan.")
+def _():
+    b = lead("`/oy` (ya da `/vote`) oy adresini gösterir. Oyun, **oynadığın her sunucuda** ayrı ödül verir; ödülü o sunucuya girdiğinde alırsın.")
+    b += table(["Sunucu", "Oy ödülü"], [
+        ["Skyblock", "1 Tomurcuk PlumKasa anahtarı"], ["Lobi", "50 Mistik Puan"], ["Cevher Baronu", "Herkese 2 saat x2 kazanç"],
+    ])
+    b += p("Ödülü **7 gün** içinde almalısın.")
+    b += sec("Ücretsiz VIP", p("`/vipol` ile her oyuncu **bir kez** 1 haftalık VIP alır. Skyblock, Lobi ve Baron'da çalışır; hak tektir."))
+    return b

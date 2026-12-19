@@ -14,7 +14,7 @@ def page(slug, title, desc):
       "Sonu olmayan üç zindan kulesi: anahtarla giriş, her 10 seviyede dev patron, kişiye özel sandıklar ve sıralama.")
 def _():
     b = lead("Zindan, partinle ya da tek başına çıktığın **sonu olmayan bir kuledir**. Her seviye bir kattır; katı temizleyince merdivenle yukarı çıkarsın. **Her 10 seviyede bir dev patron** seni bekler. Ne kadar yükselirsen sıralamada o kadar üstte olursun.")
-    b += stats([("∞", "Seviye"), ("10", "Patron aralığı"), ("1–4", "Parti boyutu"), ("1", "Can")])
+    b += stats([("∞", "Seviye"), ("10", "Patron aralığı"), ("1–4", "Parti boyutu"), ("3", "Can")])
     b += sec("Giriş", steps([
         ("Anahtarı al", "Girmek için envanterinde **1 Zindan Anahtarı** olmalı. Anahtar kasalardan, Skyblock Pass'ten ve zindan ödüllerinden gelir."),
         ("Menüyü aç", "`/dungeon` (ya da `/warp` menüsündeki zindan düğmesi) zindan menüsünü açar."),
@@ -34,11 +34,11 @@ def _():
         ("Yaratıklar", "Yaratıklar katın her yerinde dalgalar hâlinde doğar. Sağ üstteki çubuk kalan yaratık sayısını gösterir."),
         ("Patron", "10, 20, 30… seviyelerde o zindanın **dev patronu** çıkar. Önce kısa bir **giriş sahnesi** izlersin, sonra savaş başlar. Patron arada yardımcı yaratıklar da çağırır."),
         ("Yukarı devam", "Patron ölünce sandığını al ve **merdivenle yürüyerek** 11. kata çık. Mola, geri sayım ya da ışınlanma yoktur. Girdiğin zindan sonuna kadar **aynı zindan** olarak sürer."),
-        ("Zorluk", "Her 10 seviyede yaratıkların canı **%35**, hasarı **%20** artar ve her katta **3 yaratık daha** çıkar. Patronun canı **%60**, hasarı **%20** artar. Üst sınır yoktur."),
+        ("Zorluk", "Her 10 seviyede yaratıklar güçlenir ve öldürmen gereken yaratık sayısı artar (en çok **60**, aynı anda sahada en çok **20**). Yaratıklar her seviyede biraz hızlanır. Patronun canı **%60**, hasarı **%20** artar. Üst sınır yoktur."),
         ("Parti büyüklüğü", "Kalabalık partide yaratık sayısı (kişi başı **%30**) ve patron canı (kişi başı **%75**) artar."),
     ]))
     b += sec("Kurallar", kv([
-        ("Can", "Herkesin **1 canı** vardır. Ölürsen zindandan çıkarsın."),
+        ("Can", "Herkesin **3 canı** vardır, her patrondan sonra **+1 can** gelir. Canların biterse zindandan çıkarsın."),
         ("Süre", "Bir seviye **15 dakika** içinde temizlenmezse zindan biter."),
         ("Bitiş", "Herkes çıkınca ya da canlar bitince zindan kapanır. Açmadığın sandıklar envanterine eklenir ve ulaştığın seviye sıralamaya yazılır."),
         ("Bloklar", "Blok **kıramaz** ve **yerleştiremezsin**."),
@@ -71,7 +71,7 @@ def _():
         ["**Yeşil Çekirdek**", "4. kattan itibaren"],
         ["**Karanlık Çekirdek**", "6. kattan itibaren"],
         ["Tomurcuk / Çiçek / Meyve PlumKasa anahtarı", "Tomurcuk her kat, Çiçek 5., Meyve 8. kattan itibaren"],
-    ]) + callout("tip", "Patron ödülü", "Patronu yenince **üç çekirdek de garantidir** (Karanlık Çekirdek iki tane) ve büyük Shard ödülü gelir. Her 10 seviyede Shard ödülü **%50** büyür."))
+    ]) + callout("tip", "Patron ödülü", "Patronu yenince **üç çekirdek de garantidir** (Karanlık Çekirdek iki tane) ve büyük Shard ödülü gelir. Her 10 seviyede para ödülü **%80** büyür."))
     b += sec("Sıralama", p("Zindanda ulaştığın **en yüksek seviye** kaydedilir. `/dungeon top` ilk 10'u, kendi en iyi seviyeni ve sıranı gösterir. Sıralama zindan menüsünde de var.") + table(["Komut", "Ne yapar"], [
         ["`/dungeon`", "Zindan menüsü"],
         ["`/dungeon start`", "Menüsüz zindan başlatır (anahtar gerekir)"],

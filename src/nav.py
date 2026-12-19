@@ -3,12 +3,12 @@
 NAV = [
     ("Başlangıç", ["baslangic", "komutlar", "menu-ve-warplar", "afk"]),
     ("Cevher Baronu", ["cevher-baronu", "baron-prestij", "baron-basarimlar", "baron-av-salonu", "baron-kasalar", "baron-kozmetikler", "baron-etkinlikler"]),
-    ("Ada", ["ada", "ucus", "liman", "ada-yukseltmeleri", "cevher-ureteci", "ada-reklamlari", "ciftci", "skyblock-pass"]),
-    ("Gelişim", ["gunluk-gorevler", "meslekler", "madencilik-sansi", "maden"]),
-    ("Ekonomi", ["para-birimleri", "ruh-kupu", "magazalar", "piyasa", "acik-artirma-takas"]),
+    ("Ada", ["ada", "ucus", "liman", "domuz", "ada-yukseltmeleri", "cevher-ureteci", "ada-reklamlari", "ciftci", "skyblock-pass"]),
+    ("Gelişim", ["gunluk-gorevler", "meslekler", "madencilik-sansi", "maden", "orman"]),
+    ("Ekonomi", ["para-birimleri", "ruh-kupu", "magazalar", "piyasa", "teslimat", "acik-artirma-takas"]),
     ("Zindan & Ekipman", ["zindanlar", "demirci", "ozel-esyalar", "buyuler", "kasalar", "kitler"]),
     ("Etkinlikler", ["etkinlik-takvimi", "meteor", "ejderha", "piyango", "mezat", "altin-tavsan", "para-agaci", "kayrak-tasi"]),
-    ("Topluluk", ["rutbeler", "duello", "lonca", "parti", "minionlar-spawnerlar", "cift-bolgesi"]),
+    ("Topluluk", ["rutbeler", "oy", "sohbet", "duello", "lonca", "parti", "minionlar-spawnerlar", "cift-bolgesi"]),
     ("Genel", ["giris-kayit", "kurallar", "sss", "rapor"]),
 ]
 

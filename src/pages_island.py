@@ -29,7 +29,7 @@ def _():
         ("Ortak çalışan (coop)", "**8** kişi."),
         ("Huni (hopper) sınırı", "**8** adet. Yükseltmeyle 64'e çıkar."),
         ("Vagon sınırı", "**4** adet. Yükseltmeyle 32'ye çıkar."),
-        ("Ada sınırı", "Başlangıçta **100 × 100**; [yükseltmelerle](../ada-yukseltmeleri/) **300 × 300**'e kadar."),
+        ("Ada sınırı", "Her ada baştan **1000 × 1000** blok; büyütmek için yükseltme almana gerek yok."),
     ]))
     b += sec("Sık kullanılan komutlar", table(["Komut", "Ne yapar"], [
         ["`/is create`", "Ada kurma menüsünü açar."],
@@ -48,7 +48,7 @@ def _():
              chips(["Kâşif", "Çiftçi", "Balıkçı", "Madenci", "Avcı"]) +
              p("Her kategoride adım adım ilerleyen görevler vardır; tamamladıkça ödül verir."))
     b += sec("Ada ile ilgili diğer sistemler", cards([
-        ("Ada Yükseltmeleri", "Sınır, üye, ekin hızı, spawner hızı ve daha fazlası.", "../ada-yukseltmeleri/", "Sayfa"),
+        ("Ada Yükseltmeleri", "Üye, ekin hızı, spawner hızı ve daha fazlası.", "../ada-yukseltmeleri/", "Sayfa"),
         ("Cevher Üreteci", "Taş üretecinin hangi cevheri verdiğini değiştir.", "../cevher-ureteci/", "Sayfa"),
         ("Ada Reklamları", "Adanı sunucuya duyur, ziyaretçi çek.", "../ada-reklamlari/", "Sayfa"),
     ]))
@@ -56,14 +56,9 @@ def _():
 
 
 @page("ada-yukseltmeleri", "Ada Yükseltmeleri",
-      "Ada sınırı, üye sayısı, ekin hızı, spawner hızı, mob düşürme ve limit yükseltmelerinin fiyatları.")
+      "Üye sayısı, ekin hızı, spawner hızı, mob düşürme ve limit yükseltmelerinin fiyatları.")
 def _():
-    b = lead("`/is upgrade` menüsünden yükseltmeleri **Shard** ile alırsın. Her yükseltme 4 seviyedir; tabloda bir seviyenin altında yazan fiyat, bir **sonraki** seviyeye geçmenin bedelidir.")
-    b += sec("Sınır büyüklüğü", table(["Geçiş", "Yeni ada sınırı", "Fiyat"], [
-        ["Seviye 1 → 2", "150 × 150 blok", "30.000"],
-        ["Seviye 2 → 3", "200 × 200 blok", "80.000"],
-        ["Seviye 3 → 4", "300 × 300 blok", "150.000"],
-    ], num=(2,)))
+    b = lead("`/is upgrade` menüsünden yükseltmeleri **Shard** ile alırsın. Her yükseltme 4 seviyedir; tabloda bir seviyenin altında yazan fiyat, bir **sonraki** seviyeye geçmenin bedelidir. Menüde tek sıra vardır: ortadaki düğme [Cevher Üreteci](../cevher-ureteci/) menüsünü açar, iki yanında yükseltmeler durur.")
     b += sec("Üye sınırı", table(["Geçiş", "Üye sayısı", "Fiyat"], [
         ["Başlangıç", "4", "—"],
         ["Seviye 1 → 2", "8", "100.000"],
@@ -94,11 +89,11 @@ def _():
     b += callout("info", None, "Cevher üretecinin yükseltmesi ayrı bir sistemdir: [Cevher Üreteci](../cevher-ureteci/).")
     # ZENGIN:ada-yukseltmeleri
     b += sec("Toplam maliyet", p("Tabloların fiyatlarını toplayarak bir yükseltmenin en üst seviyeye kaç Shard tuttuğunu görebilirsin.") + table(["Yükseltme", "Toplam (Shard)"], [
-        ["Sınır büyüklüğü", "260.000"], ["Üye sınırı", "900.000"], ["Ekin büyümesi", "1.600.000"],
+        ["Üye sınırı", "900.000"], ["Ekin büyümesi", "1.600.000"],
         ["Spawner hızı", "4.000.000"], ["Gelişmiş düşürme", "8.000.000"], ["Huni ve vagon (her biri)", "13.000.000"],
     ], num=(1,)))
     b += sec("Hangi sırayla alınır", ul([
-        "**Önce sınır ve üye:** Ucuzdur ve adanı büyütür, arkadaşlarını davet etmeni sağlar.",
+        "**Önce üye:** Ucuzdur ve arkadaşlarını davet etmeni sağlar.",
         "**Sonra ekin:** Çiftçilikle uğraşıyorsan 100.000 Shard ile başlayan ekin hızı hızlı geri döner.",
         "**En son spawner, düşürme, huni:** Bunlar en pahalı olanlardır; adan üretim yapmaya başlayınca al.",
     ]))
@@ -112,7 +107,11 @@ def _():
 def _():
     b = lead("Lav ile suyun buluştuğu yerde oluşan taş üreteci artık cevher de verir. `/generator` (kısa: `/gen`) menüsünden seviyeni Shard ile yükseltirsin. Oranlar yüzdedir.")
     b += callout("info", None, "Üreteç; **Cobblestone**, **Stone** ve **Basalt** oluşumlarında çalışır. Yükseltmek için bir adada olman gerekir.")
-    b += callout("note", "Nether ve End kapalı", "Sunucuda Nether ve End dünyaları açık değildir. Netherrack, Nether cevherleri ve End taşı gibi bloklar **kendi adanda**, aşağıdaki Nether ve End üreteçlerinden çıkar.")
+    b += callout("note", "Nether ve End adaları", "Her adanın kendi **Nether** ve **End** adası vardır. Adanda obsidyen portal kurup içinden geçince Nether adana gidersin. Nether adandaki **End portalı çerçevelerine ender gözü** koyunca End adana geçiş açılır. Netherrack, Nether cevherleri ve End taşı ayrıca aşağıdaki Nether ve End üreteçlerinden de çıkar.")
+    b += sec("Nether ve End'de üreteç kurma", table(["Ada", "Malzeme", "Çıkan"], [
+        ["Nether", "**Lav** + **Nether tuğla çiti**", "Netherrack ve üreteç seviyene göre Nether cevherleri"],
+        ["End", "**Su** + **End çubuğu**", "End taşı ve üreteç seviyene göre cevherler"],
+    ]) + p("Çitin (ya da çubuğun) yanında **boş bir blok** bırak ve sıvının o boşluğa akmasını sağla: `lav → boşluk → çit`. Akan sıvı boşlukta bloğu oluşturur; kırınca yenisi gelir."))
     b += sec("Overworld", table(["Seviye", "Fiyat", "Çıkanlar"], [
         ["1", "—", "Taş %100"],
         ["2", "1.000", "Taş %85 · Kömür %15"],
@@ -146,7 +145,7 @@ def _():
     ]))
     b += sec("Sık sorulanlar", details("Yükseltme için adada mı olmalıyım?", p("Evet, yükseltmek için bir adada olman gerekir.")) +
              details("Hangi oluşumlarda çalışır?", p("Cobblestone, Stone ve Basalt oluşumlarında.")) +
-             details("Nether ve End'e gitmeden Nether blokları nasıl alırım?", p("Nether ve End dünyaları kapalıdır; bu bloklar kendi adanda Nether/End üreteçlerinden çıkar.")))
+             details("Nether ve End adalarına nasıl giderim?", p("Adanda obsidyenden bir Nether portalı kur ve içinden geç; kendi Nether adana gidersin. Oradaki End portalı çerçevelerine ender gözü koyunca End adana geçebilirsin. Nether ve End blokları kendi adandaki üreteçlerden de çıkar.")))
     return b
 
 
