@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "21 Aralık 2026", "title": "BoxPvP Rehberi", "desc": "Yeni sunucu BoxPvP için dokuz sayfa: madenler, ekipman, savaş, rütbeler, lonca, kasalar, market ve görevler", "href": "boxpvp/",
+     "ekle": ["20 madenin jeton kurları ve 20 seviyelik ekipman fiyatları", "Kelle Avı, hafta sonu zincirleme av, ödüller ve hedef değişimi", "Ekipman hasarı, onarım, /stats ve /siralama", "Bölge savaşı, lonca güçleri ve Atlantida", "Altı kasanın bütün ödülleri ve şansları"]},
     {"date": "19 Aralık 2026", "title": "Baron Günlük Görevleri", "desc": "Cevher Baronu'na sana özel günlük görevler geldi; görev menüleri yeni ikonlarla", "href": "baron-gorevler/",
      "ekle": ["Baron'da /quests: kolay, orta, zor görev; üçünü bitirene 30 dk x2", "Av Salonu açık olanlara dördüncü görev", "Skyblock ve Baron görev menülerine özel ikonlar"],
      "cikar": ["Boss görevleri artık yalnızca Av Salonu açık olanlara görünür"]},

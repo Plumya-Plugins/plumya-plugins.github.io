@@ -28,7 +28,7 @@ from nav import NAV, SERVERS, server_of  # noqa: E402
 STYLE_REVISION = hashlib.sha256(Path(ROOT, "assets", "style.css").read_bytes()).hexdigest()[:10]
 SCRIPT_REVISION = hashlib.sha256(Path(ROOT, "assets", "app.js").read_bytes()).hexdigest()[:10]
 
-PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community", "pages_baron"]
+PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community", "pages_baron", "pages_boxpvp"]
 
 ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
@@ -100,7 +100,7 @@ def topbar(prefix):
 
 
 def server_home(server, prefix):
-    return f"{prefix}{server}/"
+    return prefix + {sid: path for sid, _, path in SERVERS}[server]
 
 
 def switcher(prefix, server):
@@ -180,10 +180,11 @@ def page_html(pages, order, slug):
 def home_html(pages, server):
     import home
     import home_baron
+    import home_boxpvp
     prefix = "../"
-    mod = home if server == "skyblock" else home_baron
-    title = "Skyblock" if server == "skyblock" else "Cevher Baronu"
-    out = head(title, mod.DESC, prefix, f"{server}/")
+    mod = {"skyblock": home, "boxpvp": home_boxpvp, "baron": home_baron}[server]
+    title = {sid: name for sid, name, _ in SERVERS}[server]
+    out = head(title, mod.DESC, prefix, {sid: path for sid, _, path in SERVERS}[server])
     out += f'<body data-root="{prefix}" data-server="{server}">\n' + topbar(prefix)
     out += '<div class="shell">\n' + sidenav(pages, prefix, "index", server)
     out += '<div><main id="main">' + mod.render(S, prefix) + "</main>" + footer() + "</div></div>\n"
@@ -233,9 +234,10 @@ def main():
     write("index.html", pick_html())
     write("skyblock/index.html", home_html(pages, "skyblock"))
     write("baron/index.html", home_html(pages, "baron"))
+    write("box/index.html", home_html(pages, "boxpvp"))
     write("404.html", not_found_html(pages))
     index = []
-    urls = ["", "skyblock/", "baron/"]
+    urls = ["", "skyblock/", "box/", "baron/"]
     for s in order:
         write(f"{s}/index.html", page_html(pages, order, s))
         pg = pages[s]

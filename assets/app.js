@@ -7,19 +7,19 @@
   (function () {
     var sv = document.body.getAttribute("data-server");
     try {
-      if (sv === "skyblock" || sv === "baron") localStorage.setItem("plumya-server", sv);
+      if (sv === "skyblock" || sv === "boxpvp" || sv === "baron") localStorage.setItem("plumya-server", sv);
       else if (sv === "ortak") {
         var st = localStorage.getItem("plumya-server");
-        if (st === "skyblock" || st === "baron") {
+        if (st === "skyblock" || st === "boxpvp" || st === "baron") {
           document.querySelectorAll(".nav-group[data-server]").forEach(function (g) {
             var d = g.getAttribute("data-server");
             if (d !== "ortak" && d !== st) g.hidden = true;
           });
           var home = document.querySelector(".sidenav a[data-home]");
-          if (home) home.setAttribute("href", base + st + "/");
+          if (home) home.setAttribute("href", base + (st === "boxpvp" ? "box" : st) + "/");
           document.querySelectorAll(".srv-switch a").forEach(function (a) {
             a.removeAttribute("aria-current");
-            if (a.getAttribute("href") === base + st + "/") a.setAttribute("aria-current", "true");
+            if (a.getAttribute("href") === base + (st === "boxpvp" ? "box" : st) + "/") a.setAttribute("aria-current", "true");
           });
         }
       }
