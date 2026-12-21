@@ -7,7 +7,7 @@ SERVERS = [
     {"id": "skyblock", "title": "Skyblock", "path": "skyblock/", "img": "assets/wiki-island.webp",
      "desc": "Kendi adanı kur, çiftçilik ve madencilikle büyüt, zindanlara in, ekonomide ticaret yap.",
      "topics": ["Ada ve yükseltmeler", "Meslekler ve günlük görevler", "Zindanlar, demirci, büyüler", "Piyasa, mağaza, mezat", "Etkinlikler ve loncalar"]},
-    {"id": "boxpvp", "title": "BoxPvP", "path": "box/", "img": "assets/wiki-spawn.webp",
+    {"id": "boxpvp", "title": "BoxPvP", "path": "box/", "img": "assets/boxpvp/arena.webp",
      "desc": "Blok kaz, jetona çevir, ekipmanını 20 seviye yükselt ve güvenli bölgenin dışında savaş.",
      "topics": ["Madenler ve ekipman", "Savaş kuralları ve kelle avı", "Rütbeler ve haftalık sezon", "Bölge savaşları ve Atlantida", "Kasalar ve görevler"]},
     {"id": "baron", "title": "Cevher Baronu", "path": "baron/", "img": "assets/baron/spawn.webp",

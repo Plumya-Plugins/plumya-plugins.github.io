@@ -4,11 +4,10 @@ from changelog import CHANGELOG
 
 DESC = "BoxPvP rehberi: madenler, 20 seviyeli ekipman, savaş kuralları, rütbeler, bölge savaşları ve kasalar."
 
-# TODO açılışta oyun içi BoxPvP görüntüleriyle değiştir (assets/boxpvp/)
 GUIDES = [
-    ("boxpvp-madenler", "Madenler ve hazine", "20 madenin jeton kurları, hazine bloğu ve akşam 2 kat para.", "wiki-spawn.webp"),
-    ("boxpvp-savas", "Savaş kuralları", "Ölüm, Kelle Avı, hafta sonu zincirleme av ve düello.", "wiki-spawn.webp"),
-    ("boxpvp-kasalar", "Kasalar", "Günlük Kasa, beş anahtarlı kasa ve bütün şanslar.", "wiki-spawn.webp"),
+    ("boxpvp-madenler", "Madenler ve hazine", "20 madenin jeton kurları, hazine bloğu ve akşam 2 kat para.", "boxpvp/arena.webp"),
+    ("boxpvp-savas", "Savaş kuralları", "Ölüm, Kelle Avı, hafta sonu zincirleme av ve düello.", "boxpvp/arena.webp"),
+    ("boxpvp-kasalar", "Kasalar", "Günlük Kasa, beş anahtarlı kasa ve bütün şanslar.", "boxpvp/arena.webp"),
 ]
 
 JOURNEY = [("boxpvp", "Bal Madeni'ni kaz"), ("boxpvp-ekipman", "Ekipmanını yükselt"), ("boxpvp-madenler", "Değerli madenlere git"), ("boxpvp-rutbeler", "Rütbe atla"), ("boxpvp-lonca", "Bölge savaşı"), ("boxpvp-market", "Market ve depolar"), ("boxpvp-gorevler", "Günlük görevler")]
@@ -18,7 +17,7 @@ COMMANDS = [("/bolge", "Madenlere ışınlan."), ("/demirci", "Ekipmanını yük
 
 def render(settings, prefix=""):
     guides = "".join(
-        f'<article class="wiki-feature"><img src="{prefix}assets/{image}" alt="" width="1600" height="900" loading="lazy">'
+        f'<article class="wiki-feature"><img src="{prefix}assets/{image}" alt="" width="1920" height="1032" loading="lazy">'
         f'<div><h2>{esc(title)}</h2><p>{esc(desc)}</p><a href="{prefix}{slug}/" aria-label="{esc(title)} rehberini aç">Rehberi aç <span aria-hidden="true">→</span></a></div></article>'
         for slug, title, desc, image in GUIDES
     )
@@ -28,7 +27,7 @@ def render(settings, prefix=""):
                       for i in [c for c in CHANGELOG if c["href"].startswith("boxpvp")][:5])
     return f'''<div class="wiki-home">
 <section class="wiki-hero" aria-labelledby="wiki-title">
-  <img class="wiki-hero-scene" src="{prefix}assets/wiki-spawn.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <img class="wiki-hero-scene" src="{prefix}assets/boxpvp/arena.webp" alt="BoxPvP arenasında karlı dağlar, orman ve maden bölgeleri" width="1920" height="1032" fetchpriority="high">
   <div class="wiki-hero-copy">
     <h1 id="wiki-title"><img src="{prefix}assets/plumya-wordmark.png" width="256" height="62" alt="Plumya"> <span>BoxPvP Wiki</span></h1>
     <p>Blok kaz, jetona çevir, ekipmanını yükselt. Güvenli bölgenin dışında herkes rakibin.</p>
