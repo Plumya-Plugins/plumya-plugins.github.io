@@ -11,7 +11,7 @@ def page(slug, title, desc):
 
 
 @page("rutbeler", "Rütbeler",
-      "VIP, MVIP ve PVIP rütbeleri: kit, açık artırma slotu ve ruh küpü çarpanı.")
+      "VIP, MVIP ve PVIP rütbeleri: Skyblock, Baron, BoxPvP için tüm avantajların karşılaştırma tablosu.")
 def _():
     b = lead("Üç ücretli rütbe vardır. Rütbeler mağaza sitesinden alınır. `/rank` ile avantajları oyun içinde de görürsün. Rütbesiz başlangıç düzeyi **Tutorial**'dır.")
     b += table(["", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
@@ -21,6 +21,41 @@ def _():
         ["Aynı anda meslek", "2", "3", "4"],
     ])
     b += callout("info", "Rütbe rozetleri", "Rütben sohbette, tab listesinde ve kafanın üstünde renkli bir rozetle görünür. Bakır, Demir, Altın, Elmas ve Zümrüt kademelerinde **I / II** seviyesi rozetin sağındaki koyu bölmede yazar.")
+    b += sec("Rütbeleri karşılaştır", p("Hangi rütbede ne var, yan yana gör. **Rütbesiz** sütunu rütbesi olmayan oyuncunun durumudur. Rütbeler birikir: MVIP, VIP'in; PVIP de MVIP'in her şeyini içerir."))
+    b += sec("Skyblock", table(["", "Rütbesiz", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
+        ["Haftalık kit", "Yok", "`vip` kiti", "`mvip` kiti", "`pvip` kiti"],
+        ["Açık artırma ilan slotu", "2", "4", "6", "8"],
+        ["Açık artırma ilan süresi", "48 saat", "60 saat", "72 saat", "96 saat"],
+        ["Açık artırma ilan ücreti", "500", "450", "400", "300"],
+        ["Ruh küpü çarpanı", "x1", "x2", "x3", "x4"],
+        ["Aynı anda meslek", "1", "2", "3", "4"],
+        ["Ev sayısı", "3", "5", "7", "10"],
+        ["Minion limiti", "5", "8", "12", "16"],
+        ["Uçuş hızı", "Yok", "Hız 2", "Hız 3", "Hız 3"],
+        ["Süresiz uçuş", "Yok", "Yok", "Yok", "Var"],
+        ["Her yerde uçuş", "Yok", "Yok", "Yok", "Var"],
+        ["Uçuş efekti", "Yok", "4 efekt", "8 efekt", "11 efektin hepsi"],
+        ["Ağaç kesici", "Yok", "Yok", "Var", "Var"],
+        ["Kozmetik", "Yok", "Ay Tüyü", "+ Altın Hale", "+ Taç, Evcil, Gece Kristali"],
+        ["`/workbench` ve `/feed` (`/feed` 5 dk beklemeli)", "Yok", "Var", "Var", "Var"],
+        ["`/anvil` ve `/heal` (`/heal` 10 dk beklemeli)", "Yok", "Yok", "Var", "Var"],
+        ["`/ec` (ender sandığı)", "Yok", "Yok", "Yok", "Var"],
+        ["VIP Davet reklam şablonu", "Yok", "Var", "Var", "Var"],
+    ], caption="Skyblock avantajları"))
+    b += sec("Cevher Baronu", table(["", "Rütbesiz", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
+        ["Çevrimdışı kazım", "Yok", "Var", "Var", "Var"],
+        ["`/kozmetikanahtar`: Gardırop Sandığı anahtarı", "Yok", "14 günde bir", "14 günde bir", "14 günde bir"],
+    ], caption="Cevher Baronu avantajları"))
+    b += sec("BoxPvP", table(["", "Rütbesiz", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
+        ["Rütbe kiti", "Üye kiti", "`vip` kiti", "`mvip` kiti", "`pvip` kiti"],
+        ["Kit bekleme süresi", "1 saat (üye kiti)", "24 saat", "20 saat", "12 saat"],
+        ["Kit eşya onarımı", "Yok", "1", "1", "2"],
+        ["`/ec` (ender sandığı)", "Yok", "Var", "Var", "Var"],
+    ], caption="BoxPvP avantajları"))
+    b += sec("Her sunucuda", table(["", "Rütbesiz", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
+        ["Rütbe rozeti (sohbet, tab, kafanın üstü)", "Yok", "Var", "Var", "Var"],
+        ["Mesaj rengi (`/sohbetrenk`)", "Yok", "6 renk", "12 renk", "18 renk (6'sı gradyan)"],
+    ], caption="Skyblock, Baron, BoxPvP ve lobide ortak avantajlar") + p("`/sohbetrenk` menüsünde renkler rütbeye göre sıralıdır. Kilitli renklerin üstünde hangi rütbe gerektiği yazar."))
     b += sec("Avantajlar", cards([
         ("Haftalık kit", "Rütbene özel kit 7 günde bir alınır. [Kitler](../kitler/)", None, "Kit"),
         ("Daha çok ilan", "Açık artırmada aynı anda 4, 6 ya da 8 ilan. [Açık Artırma](../acik-artirma-takas/)", None, "Ekonomi"),
