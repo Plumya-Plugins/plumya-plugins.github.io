@@ -13,13 +13,7 @@ def page(slug, title, desc):
 @page("rutbeler", "Rütbeler",
       "VIP, MVIP ve PVIP rütbeleri: Skyblock, Baron, BoxPvP için tüm avantajların karşılaştırma tablosu.")
 def _():
-    b = lead("Üç ücretli rütbe vardır. Rütbeler mağaza sitesinden alınır. `/rank` ile avantajları oyun içinde de görürsün. Rütbesiz başlangıç düzeyi **Tutorial**'dır.")
-    b += table(["", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
-        ["Kit erişimi", "`vip`", "`mvip`", "`pvip`"],
-        ["Açık artırma slotu", "4", "6", "8"],
-        ["Ruh küpü çarpanı", "x2", "x3", "x4"],
-        ["Aynı anda meslek", "2", "3", "4"],
-    ])
+    b = lead("Üç ücretli rütbe vardır. Rütbeler mağaza sitesinden alınır. Skyblock'ta `/rank` ile rütbe panelini de açabilirsin. Rütbesiz başlangıç düzeyi **Tutorial**'dır.")
     b += callout("info", "Rütbe rozetleri", "Rütben sohbette, tab listesinde ve kafanın üstünde renkli bir rozetle görünür. Bakır, Demir, Altın, Elmas ve Zümrüt kademelerinde **I / II** seviyesi rozetin sağındaki koyu bölmede yazar.")
     b += sec("Rütbeleri karşılaştır", p("Hangi rütbede ne var, yan yana gör. **Rütbesiz** sütunu rütbesi olmayan oyuncunun durumudur. Rütbeler birikir: MVIP, VIP'in; PVIP de MVIP'in her şeyini içerir."))
     b += sec("Skyblock", table(["", "Rütbesiz", badge('VIP', 'elite'), badge('MVIP', 'legend'), badge('PVIP', 'lethal')], [
