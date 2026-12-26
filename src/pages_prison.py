@@ -82,7 +82,7 @@ def _():
     ]) + p("Maden menüsü (**Emmi**) bütün madenleri ve kilitlerini gösterir.") + gorsel("menu-maden", "Emmi'nin maden menüsü"))
     b += sec("Özel maden", p("**Kazıcı** rütbesinden itibaren kendine ait bir maden adan olur. Blokları o anki rütbenin bloklarıdır, değeri 1,15 katından başlar. 10 seviyeye kadar yükseltilir, her seviye +0,05 ekler.") +
              p("`/ozelmaden davet <oyuncu>` ile arkadaşını çağırırsın, o da `/ozelmaden katil <senin adın>` yazar. `/ozelmaden kapat` herkesi çıkarır."))
-    b += sec("Maden yenilenmesi", p("Çukurun yarısından fazlası kazılınca maden kendiliğinden dolar. Az kazılsa bile belli bir süre sonra yenilenir."))
+    b += sec("Maden yenilenmesi", p("Sen kazarken senden uzaktaki kazılmış yerler parça parça dolar. Madende kimse kalmayınca tamamı yenilenir."))
     return b
 
 
@@ -101,12 +101,12 @@ def _():
         ["Patlayıcı", "100", "3", "20.000", "Blok patlatır, 50'den sonra 5x5x5"],
         ["Damar", "100", "4", "16.000", "Bitişik aynı cevherleri toplar"],
         ["Anahtar Bulucu", "50", "5", "24.000", "Kazarken kasa anahtarı bulur"],
-        ["Matkap", "100", "8", "48.000", "Bir katın tamamını siler"],
+        ["Matkap", "100", "8", "48.000", "Kırdığın katta 5x5 alanı siler"],
         ["Lazer", "100", "10", "40.000", "Baktığın yöne tek sıra 4 blok kırar"],
         ["Göktaşı", "50", "14", "80.000", "Gökten taş düşer: krater ve para"],
-        ["Nükleer", "50", "20", "160.000", "Dev bir küreyi yok eder"],
+        ["Nükleer", "50", "20", "160.000", "Küre şeklinde bir alanı yok eder"],
     ], num=(1, 2, 3)))
-    b += sec("Seri", p("Ara vermeden (4 saniyeden kısa aralıklarla) kazdıkça çarpanın büyür.") + table(["Kesintisiz blok", "Kazanç"], [["50", "x1,1"], ["150", "x1,25"], ["400", "x1,5"]], num=(0, 1)))
+    b += sec("Seri", p("Ara vermeden (4 saniyeden kısa aralıklarla) kazdıkça çarpanın büyür.") + table(["Kesintisiz blok", "Kazanç"], [["50", "x1,02"], ["150", "x1,04"], ["400", "x1,06"]], num=(0, 1)))
     return b
 
 
@@ -124,7 +124,7 @@ def _():
     b += sec("Sürpriz bloklar", table(["Blok", "Kırınca"], [
         ["**Altın blok**", "Para ve 5 küre birden."], ["**Sandık bloğu**", "Sahil ya da Korsan anahtarı, Fiş ya da büyük para."],
     ]) + p("Yalnız sana görünür ve 20 saniye bekler."))
-    b += sec("Çılgınlık", p("Nadiren her şey mora döner: **20 saniye** boyunca kazancın **x3**.") + gorsel("cilginlik", "Bütün maden mor, üstte Çılgınlık Kazanç x3 çubuğu"))
+    b += sec("Çılgınlık", p("Nadiren her şey mora döner: **10 saniye** boyunca kazancın **x3**.") + gorsel("cilginlik", "Bütün maden mor, üstte Çılgınlık Kazanç x3 çubuğu"))
     b += sec("Şarj, ışın ve büyü küpü", p("Elle kırdığın her blok ekranın üstündeki şarjı doldurur (3.000 blok). Şarjı iki şekilde harcarsın:") + kv([
         ("Işın", "Kazman elindeyken **sağ tıkı basılı tut**. Işının değdiği bloklar boyanır; boyalı bloğu kırınca fazla kazanırsın. Dolu şarj yaklaşık 12 saniye yanar."),
         ("Büyü küpü", "Şarj tam doluyken `Q`'ya bas. Çıkan küpe 5 kez vur, içinden rastgele bir büyü çıksın."),
@@ -135,7 +135,7 @@ def _():
     b += sec("Küpten çıkan büyüler", table(["Büyü", "Ne yapar"], [
         ["Dev Kazmalar", "12 saniye etrafında dönüp kazar."], ["Çılgınlık", "Her taraf mor, kazanç x3."], ["Işın Fırtınası", "10 saniye baktığın yeri ışın deler."],
         ["Meteor Yağmuru", "Gökten dört taş iner."], ["Yıldırım Fırtınası", "10 saniye yıldırımlar krater açar."], ["Kara Delik", "Çevresindeki blokları yutar."],
-        ["Dev Matkap", "Altındaki 6 katı siler."], ["Para Yağmuru", "8 saniye gökten para yağar."], ["Nükleer", "Üç büyük patlama."],
+        ["Dev Matkap", "Altına 5x5, 6 blok derin kuyu açar."], ["Para Yağmuru", "8 saniye gökten para yağar."], ["Nükleer", "Üç patlama."],
     ]))
     b += sec("Sunucu etkinlikleri", p("Her **20 dakikada** bir, 3 dakika süren bir etkinlik açılır.") + table(["Etkinlik", "Ne olur"], [
         ["2 Kat Fiş", "Kazdığın Fiş ikiye katlanır."], ["2 Kat Satış", "Para kazancı ikiye katlanır."], ["Küre Yağmuru", "Küreler 5 kat sık çıkar."], ["Göktaşı Yağmuru", "Madendeki herkesin yanına göktaşı düşer."],
