@@ -102,7 +102,7 @@ def _():
         ["Damar", "100", "4", "16.000", "Bitişik aynı cevherleri toplar"],
         ["Anahtar Bulucu", "50", "5", "24.000", "Kazarken kasa anahtarı bulur"],
         ["Matkap", "100", "8", "48.000", "Bir katın tamamını siler"],
-        ["Lazer", "100", "10", "40.000", "Baktığın yöne tünel açar"],
+        ["Lazer", "100", "10", "40.000", "Baktığın yöne tek sıra 4 blok kırar"],
         ["Göktaşı", "50", "14", "80.000", "Gökten taş düşer: krater ve para"],
         ["Nükleer", "50", "20", "160.000", "Dev bir küreyi yok eder"],
     ], num=(1, 2, 3)))
