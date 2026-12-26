@@ -29,7 +29,7 @@ def _():
         ("Kaz", "Kazman maden bloklarını tek vuruşta kırar. Bloklar envanterine dolmaz; çanta yok."),
         ("Satışı bekle", "Kazandığın ilk bloktan **60 saniye** sonra hepsi birden satılır. Para hesabına yatar ve ekranda bir **fiş** görünür."),
         ("Rütbe atla", "Spawn'da **Eduardo**'ya sağ tıkla. Her rütbe yeni bir maden ve bir Sahil anahtarı verir."),
-        ("Kazmanı güçlendir", "Kazdıkça kazman seviye atlar. Topladığın **Fiş** ile Büyücü'den büyü alırsın."),
+        ("Kazmanı güçlendir", "Topladığın **Fiş** ile Büyücü'den kazmana büyü alırsın."),
         ("Tahliye ol", "Sultan rütbesinden sonra Tahliye satın alırsın. Ayrıntı: [Madenler ve rütbeler](../prison-madenler/#tahliye)."),
     ]))
     b += sec("Satış fişi", p("Fiş kazdığın blok değerini, büyülerden gelen kısmı, çarpanını ve toplamı gösterir. Birkaç saniye ekranda kalır.") +
@@ -37,7 +37,7 @@ def _():
     b += sec("Para ve Fiş", table(["", "Para", "Fiş"], [
         ["Nereden gelir", "Blok satışı, küreler, sürprizler, kasalar", "Elle kırdığın her 4 blokta 1, küreler, sürprizler, kasalar"],
         ["Ne alır", "Rütbe, Tahliye, özel maden yükseltmesi", "Kazma büyüleri, pet yumurtası"],
-    ]) + p("Büyülerin kırdığı bloklar para verir ama Fiş ve kazma XP'sini dörtte bir oranında verir."))
+    ]) + p("Büyülerin kırdığı bloklar para verir ama Fiş'i dörtte bir oranında verir."))
     b += sec("Spawn'da kimler var", table(["Kim", "Ne yapar"], [
         ["**Emmi**", "Maden menüsü."], ["**Eduardo**", "Rütbe atlama ve Tahliye."], ["**Büyücü** (Kazma Menüsü)", "Kazma büyüleri."],
         ["**Luna**", "Petler."], ["**Yusuf**", "Özel maden."], ["**Reis**", "Lonca."], ["**Dayı**", "Görevler."],
@@ -86,16 +86,16 @@ def _():
     return b
 
 
-@page("prison-kazma", "Kazma ve Büyüler", "Kazma seviyesi, Fiş ile alınan 12 büyü ve seri çarpanı.")
+@page("prison-kazma", "Kazma ve Büyüler", "Fiş ile alınan 12 büyü ve seri çarpanı.")
 def _():
-    b = lead("Kazman kazdıkça seviye atlar (en çok 100). Seviye yeni büyülerin kilidini açar; büyüler Fiş ile alınır ve Tahliye'de silinmez.")
-    b += sec("Kazma", p("Yalnız maden bloklarını kırar ve onları tek vuruşta kırar. Görünüşü 5, 10, 15 ve 25. seviyede değişir. Seviye çubuğu kazmanın açıklamasındadır."))
+    b = lead("Büyüler Fiş ile alınır ve Tahliye'de silinmez. Rütben yükseldikçe yeni büyülerin kilidi açılır (Tahliye olduktan sonra hepsi açıktır).")
+    b += sec("Kazma", p("Yalnız maden bloklarını kırar ve onları tek vuruşta kırar. Herkeste elmas kazmadır; görünüşünü kozmetikle değiştirebilirsin. Aldığın büyüler kazmanın açıklamasında yazar."))
     b += sec("Büyü alma", p("Spawn'daki **Büyücü**'ye sağ tıkla. Sol tık bir seviye, sağ tık en çok on seviye alır. Fiyat her seviyede artar.") +
              gorsel("menu-buyu", "Kazma büyüleri menüsü, Servet büyüsünün açıklaması açık"))
-    b += sec("Büyüler", table(["Büyü", "En çok", "Kazma seviyesi", "İlk fiyat (Fiş)", "Etkisi"], [
+    b += sec("Büyüler", table(["Büyü", "En çok", "Açılan rütbe no", "İlk fiyat (Fiş)", "Etkisi"], [
         ["Servet", "100", "1", "6.000", "Her blok seviye başına %2 daha değerli"],
         ["Fişçi", "100", "1", "10.000", "Seviye başına %2 daha çok Fiş"],
-        ["Usta", "50", "1", "12.000", "Kazma daha hızlı seviye atlar"],
+        ["Usta", "50", "1", "12.000", "Kristal şarjı seviye başına %2 daha hızlı dolar"],
         ["Küre Avcısı", "50", "2", "14.000", "Küreler daha sık çıkar"],
         ["Mor Göz", "50", "2", "14.000", "Mor damar daha sık gelir"],
         ["Patlayıcı", "100", "3", "20.000", "Blok patlatır, 50'den sonra 5x5x5"],
@@ -116,7 +116,7 @@ def _():
     b += sec("Küreler", p("Kazarken mercan renkli küreler fırlar. Hepsi aynı görünür; tıklayınca ne çıktığı belli olur. 15 saniye içinde almazsan kaybolur.") +
              gorsel("kure", "Madenin kenarında havada duran mercan renkli küreler") +
              table(["İçinden", "Ne verir", "Şans"], [
-                 ["Hız", "1-20 saniye hızlı koşu ve vuruş başına 3 blok", "%35"], ["Para", "Madenine göre para", "%40"], ["Fiş", "Kazma seviyene göre Fiş", "%17"],
+                 ["Hız", "1-20 saniye hızlı koşu ve vuruş başına 3 blok", "%35"], ["Para", "Madenine göre para", "%40"], ["Fiş", "Rütbene göre Fiş", "%17"],
                  ["Patlama", "8 saniye 3x3x3 kazı", "%6"], ["Anahtar", "1 Sahil anahtarı", "%2"],
              ], num=(2,)))
     b += sec("Mor damar", p("Yanındaki 3-5 blok mora döner. **12 saniye** içinde hepsini kırarsan para ödülü alırsın. Art arda tamamladıkça ödül x1,5, x2 ve x3 olur.") +
@@ -149,14 +149,14 @@ def _():
     b += sec("Kasalar", p("Spawn'ın güneybatısındaki sandıklara **sağ tık** açar, **sol tık** ödülleri gösterir. `/kasa` yazıp menüden de açabilirsin.") +
              gorsel("kasalar", "Çardağın altındaki kasa sandıkları") +
              table(["Ödül", "Şans", "Sahil", "Korsan", "Efsane"], [
-                 ["Para", "%34", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%30", "400", "1.600", "6.000"], ["Kazma XP", "%18", "1.500", "6.000", "22.500"],
+                 ["Para", "%34", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%30", "400", "1.600", "6.000"], ["Kristal Şarjı (taşan Fiş olur)", "%18", "500", "2.000", "3.000"],
                  ["Üst anahtar", "%8", "Korsan", "Efsane", "2 Efsane"], ["Pet yumurtası", "%7", "1", "1", "1"], ["Büyük ödül", "%3", "5.000 blok değeri", "20.000", "75.000"],
              ]) + p("Para ödülleri rütbene göre büyür: tablodaki sayı, madenindeki ortalama blok değeriyle çarpılır.") + gorsel("menu-kasa", "Kasa ödülleri menüsü"))
     b += sec("Petler", p("Yanına aldığın pet başının çevresinde uçar ve sen kazdıkça seviye atlar (en çok 20). Pet yumurtası **150.000 Fiş**.") +
              gorsel("pet", "Oyuncunun yanında uçan ahtapot pet") +
              table(["Pet", "Etkisi", "1. seviye", "Her seviye"], [
                  ["Maymun", "Satış kazancı", "%10", "+%2"], ["Papağan", "Fiş", "%15", "+%4"], ["Yengeç", "Blok değeri", "%10", "+%2"],
-                 ["Kaplumbağa", "Kazma XP", "%20", "+%5"], ["Ahtapot", "Büyü tetiklenme şansı", "%8", "+%2"], ["Altın Kedi", "Anahtar bulma şansı", "%25", "+%8"],
+                 ["Kaplumbağa", "Şarj hızı", "%20", "+%5"], ["Ahtapot", "Büyü tetiklenme şansı", "%8", "+%2"], ["Altın Kedi", "Anahtar bulma şansı", "%25", "+%8"],
              ]) + gorsel("menu-pet", "Pet menüsü"))
     b += sec("Kozmetik", p("Kazma görünümü, parıltı, sohbet ünvanı, yürüyüş izi ve kazı efekti. **Yalnız görünüştür**, kazanca etkisi yoktur.") +
              p("Kozmetik Sandığı anahtarı yalnız **VIP, MVIP ve PVIP** rütbelere, 2 haftada bir verilir. Bazı kozmetikler doğrudan rütbeye özeldir.") + gorsel("menu-kozmetik", "Kozmetik menüsü"))
