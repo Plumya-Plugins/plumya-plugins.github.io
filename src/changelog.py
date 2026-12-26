@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "27 Aralık 2026", "title": "Prison: Kazı Güncellemesi", "desc": "Kanca, klonlar, yeni büyü görünümleri ve daha akıcı madenler; Prison rehberi de wikide", "href": "prison/",
+     "ekle": ["Kazı alanında Shift ile kanca", "Kristal küpünden klonlar: skinini taşıyan kopyalar seninle kazar", "Kırılan bloklar azar azar geri gelir; %60 kalınca maden yenilenir", "Karadelik, göktaşı, nükleer ve çılgınlık için yeni görünümler", "Rütbe atlayınca yeni madene animasyonlu geçiş", "Kasa çarkı menüyü kapatsan da döner", "Para 5 saniyede bir yatar, fiş dakikada bir gelir"],
+     "cikar": ["Kazma seviyesi kalktı; büyüler artık rütbeyle açılır", "Lazer artık tek sıra 4 blok kırar", "Seri çarpanı en çok x1,06"]},
     {"date": "22 Aralık 2026", "title": "Rütbe Karşılaştırma Tablosu", "desc": "VIP, MVIP ve PVIP avantajları sunucu sunucu yan yana", "href": "rutbeler/",
      "ekle": ["Skyblock, Cevher Baronu, BoxPvP ve ortak avantajlar için karşılaştırma tabloları", "Mesaj rengi menüsü (/sohbetrenk) ve Baron için 14 günde bir kozmetik anahtarı"]},
     {"date": "21 Aralık 2026", "title": "BoxPvP Rehberi", "desc": "Yeni sunucu BoxPvP için dokuz sayfa: madenler, ekipman, savaş, rütbeler, lonca, kasalar, market ve görevler", "href": "boxpvp/",

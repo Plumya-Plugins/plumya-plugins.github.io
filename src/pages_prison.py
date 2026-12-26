@@ -27,7 +27,7 @@ def _():
     b += sec("Nasıl oynanır", steps([
         ("Madene in", "`/maden` yazınca açık olan en yüksek madenine gidersin. Spawn'daki güney kapısından geçmek de aynı işi görür."),
         ("Kaz", "Kazman maden bloklarını tek vuruşta kırar. Bloklar envanterine dolmaz; çanta yok."),
-        ("Satışı bekle", "Kazandığın ilk bloktan **60 saniye** sonra hepsi birden satılır. Para hesabına yatar ve ekranda bir **fiş** görünür."),
+        ("Parayı al", "Kazdığın blokların parası **5 saniyede bir** hesabına yatar. **60 saniyede bir** o sürenin toplamını gösteren bir **fiş** görünür."),
         ("Rütbe atla", "Spawn'da **Eduardo**'ya sağ tıkla. Her rütbe yeni bir maden ve bir Sahil anahtarı verir."),
         ("Kazmanı güçlendir", "Topladığın **Fiş** ile Büyücü'den kazmana büyü alırsın."),
         ("Tahliye ol", "Sultan rütbesinden sonra Tahliye satın alırsın. Ayrıntı: [Madenler ve rütbeler](../prison-madenler/#tahliye)."),
@@ -51,8 +51,8 @@ def _():
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
-    b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Değeri birikir ve 60 saniyede bir satılır.")) +
-             details("Kanca nasıl atılır?", p("Madendeyken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
+    b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Kendiliğinden satılır; para 5 saniyede bir hesabına yatar.")) +
+             details("Kanca nasıl atılır?", p("Madenin kazı alanındayken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
              details("Kazmamı atabilir miyim?", p("Hayır. `Q` tuşu kazmayı atmaz; şarj doluyken büyü küpünü çağırır.")) +
              details("Ölebilir miyim?", p("Hayır. Prison'da hasar ve açlık yok.")))
     return b
@@ -147,7 +147,7 @@ def _():
 @page("prison-kasalar", "Kasalar, Petler ve Kozmetik", "Üç kasa ve ödülleri, altı pet, görünüş kozmetikleri, lonca ve görevler.")
 def _():
     b = lead("Anahtarlar rütbe atlarken, kürelerden, sürprizlerden ve Anahtar Bulucu büyüsünden gelir.")
-    b += sec("Kasalar", p("Spawn'ın güneybatısındaki sandıklara **sağ tık** açar, **sol tık** ödülleri gösterir. `/kasa` yazıp menüden de açabilirsin.") +
+    b += sec("Kasalar", p("Spawn'ın güneybatısındaki sandıklara **sağ tık** açar, **sol tık** ödülleri gösterir. `/kasa` yazıp menüden de açabilirsin. Çark dönerken menüyü kapatsan da açılış sürer, ödülün ekrana ve sohbete yazılır.") +
              gorsel("kasalar", "Çardağın altındaki kasa sandıkları") +
              table(["Ödül", "Şans", "Sahil", "Korsan", "Efsane"], [
                  ["Para", "%34", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%30", "400", "1.600", "6.000"], ["Kristal Şarjı (taşan Fiş olur)", "%18", "500", "2.000", "3.000"],
