@@ -28,7 +28,7 @@ from nav import NAV, SERVERS, server_of  # noqa: E402
 STYLE_REVISION = hashlib.sha256(Path(ROOT, "assets", "style.css").read_bytes()).hexdigest()[:10]
 SCRIPT_REVISION = hashlib.sha256(Path(ROOT, "assets", "app.js").read_bytes()).hexdigest()[:10]
 
-PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community", "pages_baron", "pages_boxpvp"]
+PAGE_MODULES = ["pages_start", "pages_island", "pages_progress", "pages_economy", "pages_combat", "pages_events", "pages_community", "pages_baron", "pages_boxpvp", "pages_prison"]
 
 ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
@@ -181,8 +181,9 @@ def home_html(pages, server):
     import home
     import home_baron
     import home_boxpvp
+    import home_prison
     prefix = "../"
-    mod = {"skyblock": home, "boxpvp": home_boxpvp, "baron": home_baron}[server]
+    mod = {"skyblock": home, "boxpvp": home_boxpvp, "prison": home_prison, "baron": home_baron}[server]
     title = {sid: name for sid, name, _ in SERVERS}[server]
     out = head(title, mod.DESC, prefix, {sid: path for sid, _, path in SERVERS}[server])
     out += f'<body data-root="{prefix}" data-server="{server}">\n' + topbar(prefix)
@@ -235,9 +236,10 @@ def main():
     write("skyblock/index.html", home_html(pages, "skyblock"))
     write("baron/index.html", home_html(pages, "baron"))
     write("box/index.html", home_html(pages, "boxpvp"))
+    write("prison-sunucu/index.html", home_html(pages, "prison"))
     write("404.html", not_found_html(pages))
     index = []
-    urls = ["", "skyblock/", "box/", "baron/"]
+    urls = ["", "skyblock/", "box/", "prison-sunucu/", "baron/"]
     for s in order:
         write(f"{s}/index.html", page_html(pages, order, s))
         pg = pages[s]

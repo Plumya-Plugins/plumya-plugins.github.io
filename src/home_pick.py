@@ -1,7 +1,7 @@
 """Plumya Wiki: sunucu seçme sayfası (kök anasayfa)."""
 from lib import esc
 
-DESC = "Plumya Wiki: Skyblock, BoxPvP ya da Cevher Baronu rehberini seç."
+DESC = "Plumya Wiki: Skyblock, BoxPvP, Prison ya da Cevher Baronu rehberini seç."
 
 SERVERS = [
     {"id": "skyblock", "title": "Skyblock", "path": "skyblock/", "img": "assets/wiki-island.webp",
@@ -10,6 +10,9 @@ SERVERS = [
     {"id": "boxpvp", "title": "BoxPvP", "path": "box/", "img": "assets/boxpvp/arena.webp",
      "desc": "Blok kaz, jetona çevir, ekipmanını 20 seviye yükselt ve güvenli bölgenin dışında savaş.",
      "topics": ["Madenler ve ekipman", "Savaş kuralları ve kelle avı", "Rütbeler ve haftalık sezon", "Bölge savaşları ve Atlantida", "Kasalar ve görevler"]},
+    {"id": "prison", "title": "Prison", "path": "prison-sunucu/", "img": "assets/prison/spawn-ust.webp",
+     "desc": "Madende kaz, rütbe atla, büyü al ve Tahliye ol. Test aşamasında.",
+     "topics": ["Madenler ve rütbeler", "Kazma büyüleri", "Küreler, mor damar ve ışın", "Kasalar ve petler", "Özel maden"]},
     {"id": "baron", "title": "Cevher Baronu", "path": "baron/", "img": "assets/baron/spawn.webp",
      "desc": "Dev kayaya vur, damarlar aç, madencilerin senin için kazsın. Deprem yap, güçlenerek yeniden başla.",
      "topics": ["Kaya, damar ve yükseltmeler", "Galeriler ve Oto Kırıcı", "Deprem (prestij)", "Kasalar ve kozmetikler", "Emote ve animasyonlar"]},
@@ -32,6 +35,7 @@ def render(settings):
     <div class="wiki-hero-actions">
       <a class="btn primary" href="skyblock/">Skyblock <span aria-hidden="true">→</span></a>
       <a class="btn secondary" href="box/">BoxPvP</a>
+      <a class="btn secondary" href="prison-sunucu/">Prison</a>
       <a class="btn secondary" href="baron/">Cevher Baronu</a>
     </div>
   </div>
