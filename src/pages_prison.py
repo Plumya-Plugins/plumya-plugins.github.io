@@ -52,6 +52,7 @@ def _():
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
     b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Değeri birikir ve 60 saniyede bir satılır.")) +
+             details("Kanca nasıl atılır?", p("Madendeyken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
              details("Kazmamı atabilir miyim?", p("Hayır. `Q` tuşu kazmayı atmaz; şarj doluyken büyü küpünü çağırır.")) +
              details("Ölebilir miyim?", p("Hayır. Prison'da hasar ve açlık yok.")))
     return b
@@ -133,7 +134,7 @@ def _():
         ["1 kişi", "Mor", "x3"], ["2 kişi", "Kırmızı", "x4"], ["3 kişi", "Turuncu", "x5"], ["4 kişi", "Sarı", "x6"],
     ], num=(2,)))
     b += sec("Küpten çıkan büyüler", table(["Büyü", "Ne yapar"], [
-        ["Dev Kazmalar", "12 saniye etrafında dönüp kazar."], ["Çılgınlık", "Her taraf mor, kazanç x3."], ["Klonlar", "6 saniye üç kopyan seninle kazar."],
+        ["Dev Kazmalar", "12 saniye etrafında dönüp kazar."], ["Çılgınlık", "Her taraf mor, kazanç x3."], ["Klonlar", "12 saniye altı kopyan seninle kazar."],
         ["Meteor Yağmuru", "Gökten dört taş iner."], ["Yıldırım Fırtınası", "10 saniye yıldırımlar krater açar."], ["Kara Delik", "Çevresindeki blokları yutar."],
         ["Dev Matkap", "Altına 5x5, 6 blok derin kuyu açar."], ["Para Yağmuru", "8 saniye gökten para yağar."], ["Nükleer", "Üç patlama."],
     ]))
