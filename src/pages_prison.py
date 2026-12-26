@@ -82,7 +82,7 @@ def _():
     ]) + p("Maden menüsü (**Emmi**) bütün madenleri ve kilitlerini gösterir.") + gorsel("menu-maden", "Emmi'nin maden menüsü"))
     b += sec("Özel maden", p("**Kazıcı** rütbesinden itibaren kendine ait bir maden adan olur. Blokları o anki rütbenin bloklarıdır, değeri 1,15 katından başlar. 10 seviyeye kadar yükseltilir, her seviye +0,05 ekler.") +
              p("`/ozelmaden davet <oyuncu>` ile arkadaşını çağırırsın, o da `/ozelmaden katil <senin adın>` yazar. `/ozelmaden kapat` herkesi çıkarır."))
-    b += sec("Maden yenilenmesi", p("Sen kazarken senden uzaktaki kazılmış yerler parça parça dolar. Madende kimse kalmayınca tamamı yenilenir."))
+    b += sec("Maden yenilenmesi", p("Kırılan bloklar (büyüyle kırılanlar da) 20 saniye sonra azar azar geri gelir. Blokların %60'ı kalınca maden tek seferde yenilenir."))
     return b
 
 
@@ -117,7 +117,7 @@ def _():
              gorsel("kure", "Madenin kenarında havada duran mercan renkli küreler") +
              table(["İçinden", "Ne verir", "Şans"], [
                  ["Hız", "1-20 saniye hızlı koşu ve vuruş başına 3 blok", "%35"], ["Para", "Madenine göre para", "%40"], ["Fiş", "Rütbene göre Fiş", "%17"],
-                 ["Patlama", "8 saniye 3x3x3 kazı", "%6"], ["Anahtar", "1 Sahil anahtarı", "%2"],
+                 ["Patlama", "Sıradaki 3 blok 3x3x3 patlar", "%6"], ["Anahtar", "1 Sahil anahtarı", "%2"],
              ], num=(2,)))
     b += sec("Mor damar", p("Yanındaki 3-5 blok mora döner. **12 saniye** içinde hepsini kırarsan para ödülü alırsın. Art arda tamamladıkça ödül x1,5, x2 ve x3 olur.") +
              gorsel("mor-damar", "Madende mora dönmüş bloklar ve ekranın üstünde Mor damar çubuğu"))
@@ -133,7 +133,7 @@ def _():
         ["1 kişi", "Mor", "x3"], ["2 kişi", "Kırmızı", "x4"], ["3 kişi", "Turuncu", "x5"], ["4 kişi", "Sarı", "x6"],
     ], num=(2,)))
     b += sec("Küpten çıkan büyüler", table(["Büyü", "Ne yapar"], [
-        ["Dev Kazmalar", "12 saniye etrafında dönüp kazar."], ["Çılgınlık", "Her taraf mor, kazanç x3."], ["Işın Fırtınası", "10 saniye baktığın yeri ışın deler."],
+        ["Dev Kazmalar", "12 saniye etrafında dönüp kazar."], ["Çılgınlık", "Her taraf mor, kazanç x3."], ["Klonlar", "6 saniye üç kopyan seninle kazar."],
         ["Meteor Yağmuru", "Gökten dört taş iner."], ["Yıldırım Fırtınası", "10 saniye yıldırımlar krater açar."], ["Kara Delik", "Çevresindeki blokları yutar."],
         ["Dev Matkap", "Altına 5x5, 6 blok derin kuyu açar."], ["Para Yağmuru", "8 saniye gökten para yağar."], ["Nükleer", "Üç patlama."],
     ]))
@@ -160,7 +160,7 @@ def _():
              ]) + gorsel("menu-pet", "Pet menüsü"))
     b += sec("Kozmetik", p("Kazma görünümü, parıltı, sohbet ünvanı, yürüyüş izi ve kazı efekti. **Yalnız görünüştür**, kazanca etkisi yoktur.") +
              p("Kozmetik Sandığı anahtarı yalnız **VIP, MVIP ve PVIP** rütbelere, 2 haftada bir verilir. Bazı kozmetikler doğrudan rütbeye özeldir.") + gorsel("menu-kozmetik", "Kozmetik menüsü"))
-    b += sec("Lonca", p("Skyblock'taki loncan Prison'da da geçer. Lonca seviyesi başına satış kazancı **+%1** artar (en çok +%20) ve her 3.000 blokta loncana XP kazandırırsın. Lonca Skyblock'ta kurulur."))
+    b += sec("Lonca", p("Skyblock'taki loncan Prison'da da geçer. Lonca seviyesi başına satış kazancı **+%1** artar (en çok +%20) ve her 30.000 blokta loncana 20 XP kazandırırsın. Lonca Skyblock'ta kurulur."))
     b += sec("Günlük görevler", table(["Görev", "Ne yapacaksın", "Puan"], [
         ["Ada Sakini", "Prison'da 15 dakika oyna", "25"], ["Ada Madencisi", "Elle 2.000 blok kaz", "35"], ["Küre Peşinde", "6 küreye tıkla", "40"], ["Mor Avı", "3 mor damar tamamla", "45"],
     ], num=(2,)))
