@@ -29,7 +29,7 @@ def _():
         ("Kaz", "Kazman maden bloklarını tek vuruşta kırar. Bloklar envanterine dolmaz; çanta yok."),
         ("Parayı al", "Kazdığın blokların parası **5 saniyede bir** hesabına yatar. **60 saniyede bir** o sürenin toplamını gösteren bir **fiş** görünür."),
         ("Rütbe atla", "Spawn'da **Eduardo**'ya sağ tıkla. Her rütbe yeni bir maden ve bir Sahil anahtarı verir."),
-        ("Kazmanı güçlendir", "Topladığın **Fiş** ile Büyücü'den kazmana büyü alırsın."),
+        ("Kazmanı güçlendir", "Topladığın **Fiş** ile Kazma Menüsü'nden kazmana büyü alırsın."),
         ("Tahliye ol", "Sultan rütbesinden sonra Tahliye satın alırsın. Ayrıntı: [Madenler ve rütbeler](../prison-madenler/#tahliye)."),
     ]))
     b += sec("Öğretici", p("İlk girişte ekranın üstünde sıradaki görevi gösteren bir çubuk çıkar, anlatımı sohbete yazılır. Oyunu kilitlemez; istediğin zaman `/prison ogretici kapat` ile kapatır, `/prison ogretici bastan` ile yeniden başlatırsın."))
@@ -40,7 +40,7 @@ def _():
         ["Ne alır", "Rütbe, Tahliye, özel maden yükseltmesi", "Kazma büyüleri, pet yumurtası"],
     ]) + p("Büyülerin kırdığı bloklar para verir ama Fiş'i dörtte bir oranında verir."))
     b += sec("Spawn'da kimler var", table(["Kim", "Ne yapar"], [
-        ["**Emmi**", "Maden menüsü."], ["**Eduardo**", "Rütbe atlama ve Tahliye."], ["**Büyücü** (Kazma Menüsü)", "Kazma büyüleri."],
+        ["**Emmi**", "Maden menüsü."], ["**Eduardo**", "Rütbe atlama ve Tahliye."], ["**Kazma Menüsü** (örsteki kazma)", "Kazma büyüleri."],
         ["**Luna**", "Petler."], ["**Yusuf**", "Özel maden."], ["**Reis**", "Lonca."], ["**Dayı**", "Görevler."],
     ]))
     b += gorsel("eduardo", "Spawn'da Eduardo adlı görevli")
@@ -92,7 +92,7 @@ def _():
 def _():
     b = lead("Büyüler Fiş ile alınır ve Tahliye'de silinmez. Rütben yükseldikçe yeni büyülerin kilidi açılır (Tahliye olduktan sonra hepsi açıktır).")
     b += sec("Kazma", p("Yalnız maden bloklarını kırar ve onları tek vuruşta kırar. Herkeste elmas kazmadır; görünüşünü kozmetikle değiştirebilirsin. Aldığın büyüler kazmanın açıklamasında yazar."))
-    b += sec("Büyü alma", p("Spawn'daki **Büyücü**'ye sağ tıkla. Sol tık bir seviye, sağ tık en çok on seviye alır. Fiyat her seviyede artar.") +
+    b += sec("Büyü alma", p("Spawn'daki örse saplı **Kazma Menüsü**'ne sağ tıkla. Sol tık bir seviye, sağ tık en çok on seviye alır. Fiyat her seviyede artar.") +
              gorsel("menu-buyu", "Kazma büyüleri menüsü, Servet büyüsünün açıklaması açık"))
     b += sec("Büyüler", table(["Büyü", "En çok", "Açılan rütbe no", "İlk fiyat (Fiş)", "Etkisi"], [
         ["Servet", "100", "1", "6.000", "Her blok seviye başına %2 daha değerli"],
