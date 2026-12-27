@@ -49,7 +49,7 @@ def _():
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
         ["`/prison`", "Ana menü. Envanterin son gözündeki eşyaya sağ tıklamak da açar."], ["`/maden`", "Açık olan en yüksek madenine gidersin."],
         ["`/maden 1` … `/maden 20` · `/maden t1` … `t4`", "Belirli bir madene gidersin."], ["`/spawn`", "Spawn'a döner."],
-        ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."],
+        ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
     b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Kendiliğinden satılır; para 5 saniyede bir hesabına yatar.")) +
@@ -118,7 +118,7 @@ def _():
     b += sec("Küreler", p("Kazarken mercan renkli küreler fırlar. Hepsi aynı görünür; tıklayınca ne çıktığı belli olur. 15 saniye içinde almazsan kaybolur.") +
              gorsel("kure", "Madenin kenarında havada duran mercan renkli küreler") +
              table(["İçinden", "Ne verir", "Şans"], [
-                 ["Hız", "1-20 saniye hızlı koşu ve vuruş başına 3 blok", "%35"], ["Para", "Madenine göre para", "%40"], ["Fiş", "Rütbene göre Fiş", "%17"],
+                 ["Hız", "1-20 saniye hızlı koşu, hızlı kazma ve tek sırada 3 blok", "%35"], ["Para", "Madenine göre para", "%40"], ["Fiş", "Rütbene göre Fiş", "%17"],
                  ["Patlama", "Sıradaki 3 blok 3x3x3 patlar", "%6"], ["Anahtar", "1 Sahil anahtarı", "%2"],
              ], num=(2,)))
     b += sec("Mor damar", p("Yanındaki 3-5 blok mora döner. **12 saniye** içinde hepsini kırarsan para ödülü alırsın. Art arda tamamladıkça ödül x1,5, x2 ve x3 olur.") +
@@ -154,6 +154,12 @@ def _():
                  ["Para", "%34", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%30", "400", "1.600", "6.000"], ["Kristal Şarjı (taşan Fiş olur)", "%18", "500", "2.000", "3.000"],
                  ["Üst anahtar", "%8", "Korsan", "Efsane", "2 Efsane"], ["Pet yumurtası", "%7", "1", "1", "1"], ["Büyük ödül", "%3", "5.000 blok değeri", "20.000", "75.000"],
              ]) + p("Para ödülleri rütbene göre büyür: tablodaki sayı, madenindeki ortalama blok değeriyle çarpılır.") + gorsel("menu-kasa", "Kasa ödülleri menüsü"))
+    b += sec("Minyonlar", p("`/minyon` yazınca ya da Prison menüsünden açılır. Minyon madende yanında durur; sen kazdıkça o da kazar, sen durunca durur.") +
+             table(["", "Ayrıntı"], [
+                 ["Fiyat", "**10.000 Fiş**"], ["Birleştirme", "3 aynı seviye 1 üst seviye olur (en çok 5): 10 dk, 1 sa, 4 sa, 12 sa"],
+                 ["Yükseltme", "Hız ve kazanç, 10'ar seviye; her seviye %3. Fiyat 5.000'den 50.000 Fiş'e, süre 5 dakikadan 24 saate"],
+                 ["Yanında çalışan", "Başta 1, Defineci rütbesinde 2, 1. Tahliye'de 3"],
+             ]) + p("Aynı anda tek birleştirme ya da yükseltme yapılır; süre oyundan çıkınca da işler."))
     b += sec("Petler", p("Yanına aldığın pet başının çevresinde uçar ve sen kazdıkça seviye atlar (en çok 20). Pet yumurtası **150.000 Fiş**.") +
              gorsel("pet", "Oyuncunun yanında uçan ahtapot pet") +
              table(["Pet", "Etkisi", "1. seviye", "Her seviye"], [
