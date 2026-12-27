@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "27 Aralık 2026", "title": "Prison: Öğretici ve Yeni Çarpan", "desc": "İlk kez girenlere adım adım öğretici; seri çarpanı x2,50'ye kadar çıkıyor", "href": "prison/",
+     "ekle": ["İlk girişte her şeyi gösteren öğretici; gidilecek karakter parlar", "Çarpan x1,00'dan x2,50'ye; kazmayı bırakınca 10 saniyelik geri sayım", "Eduardo'da rütbe atlayınca yeni madene kamera geçişi"],
+     "cikar": ["Hız küresi artık Haste vermiyor", "Hız etkisi yalnız kazdığın sırayı kırar, alt sıraya taşmaz"]},
     {"date": "27 Aralık 2026", "title": "Prison: Kazı Güncellemesi", "desc": "Kanca, klonlar, yeni büyü görünümleri ve daha akıcı madenler; Prison rehberi de wikide", "href": "prison/",
      "ekle": ["Kazı alanında Shift ile kanca", "Kristal küpünden klonlar: skinini taşıyan kopyalar seninle kazar", "Kırılan bloklar azar azar geri gelir; %60 kalınca maden yenilenir", "Karadelik, göktaşı, nükleer ve çılgınlık için yeni görünümler", "Rütbe atlayınca yeni madene animasyonlu geçiş", "Kasa çarkı menüyü kapatsan da döner", "Para 5 saniyede bir yatar, fiş dakikada bir gelir"],
      "cikar": ["Kazma seviyesi kalktı; büyüler artık rütbeyle açılır", "Lazer artık tek sıra 4 blok kırar", "Eski seri basamakları kalktı"]},
