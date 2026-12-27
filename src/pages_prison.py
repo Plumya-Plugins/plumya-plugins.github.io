@@ -32,6 +32,7 @@ def _():
         ("Kazmanı güçlendir", "Topladığın **Fiş** ile Büyücü'den kazmana büyü alırsın."),
         ("Tahliye ol", "Sultan rütbesinden sonra Tahliye satın alırsın. Ayrıntı: [Madenler ve rütbeler](../prison-madenler/#tahliye)."),
     ]))
+    b += sec("Öğretici", p("İlk girişte ekranın üstünde sıradaki görevi gösteren bir çubuk çıkar, anlatımı sohbete yazılır. Oyunu kilitlemez; istediğin zaman `/prison ogretici kapat` ile kapatır, `/prison ogretici bastan` ile yeniden başlatırsın."))
     b += sec("Satış fişi", p("Fiş kazdığın blok değerini, büyülerden gelen kısmı, çarpanını ve toplamı gösterir. Birkaç saniye ekranda kalır.") +
              gorsel("fis", "Ekranın ortasında Plumya Prison satış fişi: kazılan blok, büyü, çarpan, toplam ve karekod"))
     b += sec("Para ve Fiş", table(["", "Para", "Fiş"], [
