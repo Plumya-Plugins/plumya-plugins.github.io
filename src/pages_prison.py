@@ -107,7 +107,7 @@ def _():
         ["Göktaşı", "50", "14", "80.000", "Gökten taş düşer: krater ve para"],
         ["Nükleer", "50", "20", "160.000", "Küre şeklinde bir alanı yok eder"],
     ], num=(1, 2, 3)))
-    b += sec("Seri çarpanı", p("Çarpan x1,00'dan başlar; elle kırdığın her 20 blokta 0,01 artar, en çok **x2,50** olur. Ekranın üstündeki çubuk 10 saniyelik geri sayımı gösterir ve her kırışta yenilenir. Sayım biterse çarpan saniyede 0,01 düşer. Başka madene ya da spawn'a geçmek çarpanı sıfırlamaz; oyundan çıkınca sıfırlanır."))
+    b += sec("Seri çarpanı", p("Çarpan x1,00'dan başlar; elle kırdığın her 20 blokta 0,01 artar, en çok **x2,50** olur. Kazmayı bırakınca ekranın üstündeki çubukta 10 saniyelik geri sayım başlar; yeniden kazarsan sayım iptal olur. Sayım biterse çarpan saniyede 0,01 düşer. Başka madene ya da spawn'a geçmek çarpanı sıfırlamaz; oyundan çıkınca sıfırlanır."))
     return b
 
 
