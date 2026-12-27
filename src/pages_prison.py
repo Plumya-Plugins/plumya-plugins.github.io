@@ -64,12 +64,12 @@ def _():
     b = lead("Her rütbenin kendi adası ve kendi blokları vardır. Rütben yükseldikçe madendeki bloklar değerlenir.")
     b += gorsel("maden", "Bir rütbe madeninin yukarıdan görünüşü: ortada kazı çukuru, çevresinde ada")
     b += sec("Rütbe fiyatları", p("Fiyat, o rütbeye geçmek için ödediğin paradır. Sultan'dan sonrası Tahliye'dir.") + table(["#", "Rütbe", "Bölge", "Fiyat"], [
-        ["1", "Çaylak", "Sahil köyü", "Başlangıç"], ["2", "Miço", "Sahil köyü", "16.000"], ["3", "Balıkçı", "Sahil köyü", "28.000"], ["4", "Dalgıç", "Sahil köyü", "42.000"], ["5", "Gemici", "Sahil köyü", "47.000"],
-        ["6", "Kazıcı", "Harabeler", "75.000"], ["7", "Madenci", "Harabeler", "150.000"], ["8", "Kâşif", "Harabeler", "210.000"], ["9", "Arkeolog", "Harabeler", "310.000"], ["10", "Defineci", "Harabeler", "400.000"],
-        ["11", "Tayfa", "Korsan limanı", "550.000"], ["12", "Yağmacı", "Korsan limanı", "990.000"], ["13", "Topçu", "Korsan limanı", "1.700.000"], ["14", "Dümenci", "Korsan limanı", "2.300.000"], ["15", "Kaptan", "Korsan limanı", "3.600.000"],
-        ["16", "Muhafız", "Kale", "6.500.000"], ["17", "Şövalye", "Kale", "10.000.000"], ["18", "Komutan", "Kale", "17.000.000"], ["19", "Amiral", "Kale", "28.000.000"], ["20", "Sultan", "Kale", "57.000.000"],
+        ["1", "Çaylak", "Sahil köyü", "Başlangıç"], ["2", "Miço", "Sahil köyü", "28.000"], ["3", "Balıkçı", "Sahil köyü", "49.000"], ["4", "Dalgıç", "Sahil köyü", "74.000"], ["5", "Gemici", "Sahil köyü", "82.000"],
+        ["6", "Kazıcı", "Harabeler", "130.000"], ["7", "Madenci", "Harabeler", "260.000"], ["8", "Kâşif", "Harabeler", "370.000"], ["9", "Arkeolog", "Harabeler", "540.000"], ["10", "Defineci", "Harabeler", "700.000"],
+        ["11", "Tayfa", "Korsan limanı", "960.000"], ["12", "Yağmacı", "Korsan limanı", "1.700.000"], ["13", "Topçu", "Korsan limanı", "3.000.000"], ["14", "Dümenci", "Korsan limanı", "4.000.000"], ["15", "Kaptan", "Korsan limanı", "6.300.000"],
+        ["16", "Muhafız", "Kale", "11.500.000"], ["17", "Şövalye", "Kale", "17.500.000"], ["18", "Komutan", "Kale", "30.000.000"], ["19", "Amiral", "Kale", "49.000.000"], ["20", "Sultan", "Kale", "100.000.000"],
     ], num=(3,)) + p("Her rütbe **1 Sahil anahtarı**, her 5 rütbede bir de **1 Korsan anahtarı** verir.") + gorsel("menu-rutbe", "Eduardo'nun rütbe menüsü"))
-    b += sec("Tahliye", p("Sultan olduktan sonra **100.000.000** ödeyip Tahliye olursun. Rütben Çaylak'a ve paran sıfıra döner; kazman, büyülerin, petlerin ve Fiş'in kalır.") + kv([
+    b += sec("Tahliye", p("Sultan olduktan sonra **175.000.000** ödeyip Tahliye olursun. Rütben Çaylak'a ve paran sıfıra döner; kazman, büyülerin, petlerin ve Fiş'in kalır.") + kv([
         ("Kalıcı bonus", "Her Tahliye satış kazancına **+%2,5** ekler."),
         ("Hediye", "1 **Efsane anahtarı**."),
         ("Zorluk", "Her Tahliye'den sonra bütün fiyatlar ilk fiyatların beşte biri kadar artar."),

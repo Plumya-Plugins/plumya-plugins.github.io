@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "27 Aralık 2026", "title": "Prison: Rütbe Fiyatları", "desc": "Yeni seri çarpanıyla kazanç arttığı için rütbe fiyatları 1,75 katına çıktı", "href": "prison-madenler/",
+     "ekle": ["İlk rütbe 28.000, Sultan 100.000.000, Tahliye 175.000.000"],
+     "cikar": ["Eski rütbe fiyatları"]},
     {"date": "27 Aralık 2026", "title": "Prison: Öğretici ve Yeni Çarpan", "desc": "İlk kez girenlere adım adım öğretici; seri çarpanı x2,50'ye kadar çıkıyor", "href": "prison/",
      "ekle": ["İlk girişte her şeyi gösteren öğretici; gidilecek karakter parlar", "Çarpan x1,00'dan x2,50'ye; kazmayı bırakınca 10 saniyelik geri sayım", "Eduardo'da rütbe atlayınca yeni madene kamera geçişi"],
      "cikar": ["Hız küresi artık Haste vermiyor", "Hız etkisi yalnız kazdığın sırayı kırar, alt sıraya taşmaz"]},
