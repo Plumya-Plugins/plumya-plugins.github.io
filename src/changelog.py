@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: Yeni Ffa Arenası", "desc": "Sıfırdan yapılan yüzen ada arenası; dövüşe tepeden atlayarak giriyorsun", "href": "prison/",
+     "ekle": ["Meydan, okçu kuleleri ve taş kapılarla yeni Ffa haritası", "Tepedeki halkadan atlayarak başlama; inene kadar hasar yok"],
+     "cikar": ["Eski Ffa haritası"]},
     {"date": "29 Aralık 2026", "title": "Prison: Envanter Düzeni", "desc": "Kazmanı ve menü eşyasını istediğin göze taşıyabilirsin", "href": "prison/",
      "ekle": ["Kazma ve menü eşyasının yerini değiştirebilirsin, yerleri hatırlanır"]},
     {"date": "29 Aralık 2026", "title": "Prison: Kazma Pazarı", "desc": "Kazmanı büyüleriyle sat, başkasının kazmasını al", "href": "prison/",
