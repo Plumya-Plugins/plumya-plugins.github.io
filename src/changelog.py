@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: Kırma Efektleri ve Sesleri", "desc": "Kasalardan 30 günlük blok kırma efekti ve sesi çıkıyor", "href": "prison-kasalar/",
+     "ekle": ["6 yeni kırma efekti: Kristal Kırığı, Mercan Halka, Yıldız Sarmalı, Şimşek, Havai Fişek, Lav Patlaması", "6 kırma sesi: Arp Ezgisi, Ametist, Cam Kırığı, Baloncuk, Sikke Şıngırtısı, Kedi", "Sahil, Korsan ve Efsane kasalarından 30 günlük çıkar, /kozmetik menüsünden takılır"]},
     {"date": "29 Aralık 2026", "title": "Prison: Arena Görevlilerine Yeni Eşyalar", "desc": "Dört görevli artık kendi arenasını anlatan eşyayı tutuyor", "href": "prison/",
      "ekle": ["Ws görevlisine düello kalkanı, Ffa görevlisine savaş yayı", "PvP madeni görevlisine cevher balyozu, turnuva hakemine şampiyon kupası"]},
     {"date": "29 Aralık 2026", "title": "Prison: Zırh Barı ve Arena Düzeltmeleri", "desc": "Dövüşte zırhın görünüyor, spawn görevlileri ve PvP madeni düzeltildi", "href": "prison/",

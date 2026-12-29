@@ -172,8 +172,9 @@ def _():
     b += sec("Kasalar", p("Spawn'ın güneybatısındaki sandıklara **sağ tık** açar, **sol tık** ödülleri gösterir. `/kasa` yazıp menüden de açabilirsin. Çark dönerken menüyü kapatsan da açılış sürer, ödülün ekrana ve sohbete yazılır.") +
              gorsel("kasalar", "Çardağın altındaki kasa sandıkları") +
              table(["Ödül", "Şans", "Sahil", "Korsan", "Efsane"], [
-                 ["Para", "%34", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%30", "400", "1.600", "6.000"], ["Kristal Şarjı (taşan Fiş olur)", "%18", "500", "2.000", "3.000"],
-                 ["Üst anahtar", "%8", "Korsan", "Efsane", "2 Efsane"], ["Pet yumurtası", "%7", "1", "1", "1"], ["Büyük ödül", "%3", "5.000 blok değeri", "20.000", "75.000"],
+                 ["Para", "%32", "600 blok değeri", "2.400", "9.000"], ["Fiş", "%28", "400", "1.600", "6.000"], ["Kristal Şarjı (taşan Fiş olur)", "%16", "500", "2.000", "3.000"],
+                 ["Üst anahtar", "%7", "Korsan", "Efsane", "2 Efsane"], ["Pet yumurtası", "%7", "1", "1", "1"], ["Büyük ödül", "%3", "5.000 blok değeri", "20.000", "75.000"],
+                 ["Kırma efekti (30 gün)", "%4", "1", "1", "1"], ["Kırma sesi (30 gün)", "%3", "1", "1", "1"],
              ]) + p("Para ödülleri rütbene göre büyür: tablodaki sayı, madenindeki ortalama blok değeriyle çarpılır.") + gorsel("menu-kasa", "Kasa ödülleri menüsü"))
     b += sec("Minyonlar", p("`/minyon` yazınca ya da Prison menüsünden açılır. Sen madendeyken minyonların madende kendi başlarına dolaşıp kendi hızlarıyla kazar. 3 dakika boyunca bakışın ve yerin değişmezse (AFK) mola verirler, kıpırdayınca devam ederler.") +
              table(["", "Ayrıntı"], [
@@ -188,6 +189,7 @@ def _():
                  ["Kaplumbağa", "Şarj hızı", "%20", "+%5"], ["Ahtapot", "Büyü tetiklenme şansı", "%8", "+%2"], ["Altın Kedi", "Anahtar bulma şansı", "%25", "+%8"],
              ]) + gorsel("menu-pet", "Pet menüsü"))
     b += sec("Kozmetik", p("Kazma görünümü, parıltı, sohbet ünvanı, yürüyüş izi ve kazı efekti. **Yalnız görünüştür**, kazanca etkisi yoktur.") +
+             p("**Kırma efektleri ve sesleri** üç normal kasadan çıkar ve **30 gün** sürer; aynısı tekrar çıkarsa süresine 30 gün eklenir. Efektler: Kristal Kırığı, Mercan Halka, Yıldız Sarmalı, Şimşek, Havai Fişek, Lav Patlaması. Sesler (yalnız sen duyarsın): Arp Ezgisi, Ametist, Cam Kırığı, Baloncuk, Sikke Şıngırtısı, Kedi. `/kozmetik` menüsünden seçilir.") +
              p("Kozmetik Sandığı anahtarı yalnız **VIP, MVIP ve PVIP** rütbelere, 2 haftada bir verilir. Bazı kozmetikler doğrudan rütbeye özeldir.") + gorsel("menu-kozmetik", "Kozmetik menüsü"))
     b += sec("Lonca", p("Skyblock'taki loncan Prison'da da geçer. Lonca seviyesi başına satış kazancı **+%1** artar (en çok +%20) ve her 30.000 blokta loncana 20 XP kazandırırsın. Lonca Skyblock'ta kurulur."))
     b += sec("Günlük görevler", table(["Görev", "Ne yapacaksın", "Puan"], [
