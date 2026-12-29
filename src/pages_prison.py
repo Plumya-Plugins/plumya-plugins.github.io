@@ -182,12 +182,11 @@ def _():
                  ["Yükseltme", "Hız ve kazanç, 10'ar seviye; her seviye %3. Fiyat 5.000'den 50.000 Fiş'e, süre 5 dakikadan 24 saate"],
                  ["Madende çalışan", "Başta 1, Defineci rütbesinde 2, 1. Tahliye'de 3"],
              ]) + p("Aynı anda tek birleştirme ya da yükseltme yapılır; süre oyundan çıkınca da işler."))
-    b += sec("Petler", p("Yanına aldığın pet başının çevresinde uçar ve sen kazdıkça seviye atlar (en çok 20). Pet yumurtası **150.000 Fiş**.") +
-             gorsel("pet", "Oyuncunun yanında uçan ahtapot pet") +
+    b += sec("Petler", p("Yanına aldığın petin kafası sağ omzunun yanında seninle gelir, üstünde adı ve seviyesi yazar; sen kazdıkça seviye atlar (en çok 20). Pet yumurtası **150.000 Fiş**.") +
              table(["Pet", "Etkisi", "1. seviye", "Her seviye"], [
                  ["Maymun", "Satış kazancı", "%10", "+%2"], ["Papağan", "Fiş", "%15", "+%4"], ["Yengeç", "Blok değeri", "%10", "+%2"],
                  ["Kaplumbağa", "Şarj hızı", "%20", "+%5"], ["Ahtapot", "Büyü tetiklenme şansı", "%8", "+%2"], ["Altın Kedi", "Anahtar bulma şansı", "%25", "+%8"],
-             ]) + gorsel("menu-pet", "Pet menüsü"))
+             ]))
     b += sec("Kozmetik", p("Kazma görünümü, parıltı, sohbet ünvanı, yürüyüş izi ve kazı efekti. **Yalnız görünüştür**, kazanca etkisi yoktur.") +
              p("**Kırma efektleri ve sesleri** üç normal kasadan çıkar ve **30 gün** sürer; aynısı tekrar çıkarsa süresine 30 gün eklenir. Yakındaki herkes görür ve duyar. `/kozmetik` menüsünden takılır. Aynı anda normal oyuncu 1, VIP 2, MVIP 3, PVIP 4 efekt ve aynı sayıda ses takabilir.") +
              p("**Efektler:** Kristal Kırığı, Mercan Halka, Yıldız Sarmalı, Şimşek, Havai Fişek, Lav Patlaması, Gökkuşağı Kemeri, Hortum, Kara Delik, Ruh Küresi, Altın Yağmuru, Kar Fırtınası, Su Sıçraması, Aşk Patlaması.") +
