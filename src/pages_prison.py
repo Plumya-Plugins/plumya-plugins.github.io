@@ -48,7 +48,7 @@ def _():
     b += sec("Top 5", p("Kalenin kapısının arkasındaki salonda ilk beş oyuncu dans ederek sergilenir. Liste 20 saniyede bir değişir: **En Çok Aranan** (Tahliye ve rütbe), **En Zengin** ve **En Çalışkan** (kazılan blok).") +
              gorsel("top5", "Kale kapısının üstünde Top 5 tabelası"))
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
-        ["`/prison`", "Ana menü. Envanterin son gözündeki eşyaya sağ tıklamak da açar."], ["`/maden`", "Açık olan en yüksek madenine gidersin."],
+        ["`/prison`", "Ana menü. Envanterindeki menü eşyasına sağ tıklamak da açar."], ["`/maden`", "Açık olan en yüksek madenine gidersin."],
         ["`/maden 1` … `/maden 20` · `/maden t1` … `t4`", "Belirli bir madene gidersin."], ["`/spawn`", "Spawn'a döner."],
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
         ["`/ah`", "Kazma pazarı. `/ah sat <fiyat>` elindeki kazmayı satışa koyar."], ["`/kazmam`", "Takılı kazman ve yedeklerin."],

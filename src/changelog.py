@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: Envanter Düzeni", "desc": "Kazmanı ve menü eşyasını istediğin göze taşıyabilirsin", "href": "prison/",
+     "ekle": ["Kazma ve menü eşyasının yerini değiştirebilirsin, yerleri hatırlanır"]},
     {"date": "29 Aralık 2026", "title": "Prison: Kazma Pazarı", "desc": "Kazmanı büyüleriyle sat, başkasının kazmasını al", "href": "prison/",
      "ekle": ["/ah: kazma pazarı, /ah sat <fiyat> ile satışa koy", "/kazmam: yedek kazmaların", "Kazma artık ilk madendeki Rıfkı'dan bedava alınıyor"],
      "cikar": ["Girişte kendiliğinden verilen kazma"]},
