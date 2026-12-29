@@ -183,6 +183,7 @@ def _():
                  ["Madende çalışan", "Başta 1, Defineci rütbesinde 2, 1. Tahliye'de 3"],
              ]) + p("Aynı anda tek birleştirme ya da yükseltme yapılır; süre oyundan çıkınca da işler."))
     b += sec("Petler", p("Yanına aldığın petin kafası sağ omzunun yanında seninle gelir, üstünde adı ve seviyesi yazar; sen kazdıkça seviye atlar (en çok 20). Pet yumurtası **150.000 Fiş**.") +
+             p("Aynı anda normal oyuncu 1, **VIP 2, MVIP 3, PVIP 4** pet alabilir. Yanındaki her petin etkisi işler ve hepsi seviye atlar; petler sağında alt alta dizilir.") +
              table(["Pet", "Etkisi", "1. seviye", "Her seviye"], [
                  ["Maymun", "Satış kazancı", "%10", "+%2"], ["Papağan", "Fiş", "%15", "+%4"], ["Yengeç", "Blok değeri", "%10", "+%2"],
                  ["Kaplumbağa", "Şarj hızı", "%20", "+%5"], ["Ahtapot", "Büyü tetiklenme şansı", "%8", "+%2"], ["Altın Kedi", "Anahtar bulma şansı", "%25", "+%8"],
