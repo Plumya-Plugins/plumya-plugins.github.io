@@ -50,8 +50,12 @@ def _():
         ["`/prison`", "Ana menü. Envanterin son gözündeki eşyaya sağ tıklamak da açar."], ["`/maden`", "Açık olan en yüksek madenine gidersin."],
         ["`/maden 1` … `/maden 20` · `/maden t1` … `t4`", "Belirli bir madene gidersin."], ["`/spawn`", "Spawn'a döner."],
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
+        ["`/ws`", "Ws arenası sırasına girer; tekrar yazınca çıkar. `top`, `sira`, `ayril`."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
+    b += sec("Ws arenası", p("`/ws` yazıp sıraya girersin. İki kişi olunca dövüş 3 saniyelik geri sayımla başlar. **Kazanan arenada kalır**, sıradaki rakip girer. Kimse ölmez, kaybeden spawn'a döner ve eşyasını kaybetmez.") +
+             p("Herkes aynı kitle dövüşür: büyülü demir zırh, demir kılıç, yay, 12 ok, 5 altın elma. Dövüş 3 dakikayı geçerse canı çok olan kazanır. Aynı rakibi 10 dakika içinde yeniden yenmek seriye sayılmaz.") +
+             table(["Seri", "Ödül (günde bir kez)"], [["3", "2.000 Fiş"], ["5", "1 Sahil anahtarı"], ["10", "1 Korsan anahtarı"]], num=(0,)))
     b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Kendiliğinden satılır; para 5 saniyede bir hesabına yatar.")) +
              details("Kanca nasıl atılır?", p("Madenin kazı alanındayken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
              details("Kazmamı atabilir miyim?", p("Hayır. `Q` tuşu kazmayı atmaz; şarj doluyken büyü küpünü çağırır.")) +
