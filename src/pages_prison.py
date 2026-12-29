@@ -26,6 +26,7 @@ def _():
     b += gorsel("spawn-ust", "Prison spawn adası, ortada PLUMYA Prison yazısı ve kale")
     b += sec("Nasıl oynanır", steps([
         ("Madene in", "`/maden` yazınca açık olan en yüksek madenine gidersin. Spawn'daki güney kapısından geçmek de aynı işi görür."),
+        ("Kazmanı al", "İlk madendeki **Rıfkı**'ya sağ tıkla; sana bedava, büyüsüz bir kazma verir."),
         ("Kaz", "Kazman maden bloklarını tek vuruşta kırar. Bloklar envanterine dolmaz; çanta yok."),
         ("Parayı al", "Kazdığın blokların parası **5 saniyede bir** hesabına yatar. **60 saniyede bir** o sürenin toplamını gösteren bir **fiş** görünür."),
         ("Rütbe atla", "Spawn'da **Eduardo**'ya sağ tıkla. Her rütbe yeni bir maden ve bir Sahil anahtarı verir."),
@@ -41,7 +42,7 @@ def _():
     ]) + p("Büyülerin kırdığı bloklar para verir ama Fiş'i dörtte bir oranında verir."))
     b += sec("Spawn'da kimler var", table(["Kim", "Ne yapar"], [
         ["**Emmi**", "Maden menüsü."], ["**Eduardo**", "Rütbe atlama ve Tahliye."], ["**Kazma Menüsü** (örsteki kazma)", "Kazma büyüleri."],
-        ["**Luna**", "Petler."], ["**Yusuf**", "Özel maden."], ["**Reis**", "Lonca."], ["**Dayı**", "Görevler."],
+        ["**Luna**", "Petler."], ["**Yusuf**", "Özel maden."], ["**Reis**", "Lonca."], ["**Dayı**", "Görevler."], ["**Rıfkı** (ilk madende)", "Kazması olmayana bedava kazma."],
     ]))
     b += gorsel("eduardo", "Spawn'da Eduardo adlı görevli")
     b += sec("Top 5", p("Kalenin kapısının arkasındaki salonda ilk beş oyuncu dans ederek sergilenir. Liste 20 saniyede bir değişir: **En Çok Aranan** (Tahliye ve rütbe), **En Zengin** ve **En Çalışkan** (kazılan blok).") +
@@ -50,12 +51,16 @@ def _():
         ["`/prison`", "Ana menü. Envanterin son gözündeki eşyaya sağ tıklamak da açar."], ["`/maden`", "Açık olan en yüksek madenine gidersin."],
         ["`/maden 1` … `/maden 20` · `/maden t1` … `t4`", "Belirli bir madene gidersin."], ["`/spawn`", "Spawn'a döner."],
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
+        ["`/ah`", "Kazma pazarı. `/ah sat <fiyat>` elindeki kazmayı satışa koyar."], ["`/kazmam`", "Takılı kazman ve yedeklerin."],
         ["`/ws`", "Ws arenası sırasına girer; tekrar yazınca çıkar. `top`, `sira`, `ayril`."],
         ["`/pvpmaden`", "PvP madeni açıkken girer. `/pvpmaden ayril` torbanın yarısını kaybettirir."],
         ["`/turnuva`", "Turnuva kaydı açıkken katılır; tekrar yazınca çekilir. `/turnuva durum`."],
         ["`/ffa`", "Ffa arenasına girer; tekrar yazınca çıkar. `/ffa top` sıralama."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
+    b += sec("Kazma pazarı", p("Kazmanı büyüleriyle birlikte başka oyunculara satabilirsin. `/ah sat 50k` elindeki kazmayı pazara koyar (`50000`, `50.000` ve `2,5m` de olur). `/ah` pazarı açar; bir ilana tıklayıp onaylayınca satın alırsın, kendi ilanına tıklarsan geri çekersin.") +
+             table(["Kural", "Değer"], [["Satış komisyonu", "%5"], ["İlan süresi", "48 saat; satılmazsa depona döner"], ["En çok ilan", "5"], ["Depodaki yedek kazma", "en çok 5"]]) +
+             p("Aldığın kazma, takılı kazman yoksa eline gelir, varsa depona gider; `/kazmam` menüsünden takarsın. Rütbenin henüz açmadığı büyüler **uykuda** kalır, rütbe atlayınca çalışır. Kazman yokken kazamazsın; yedeğin de yoksa **Rıfkı** bedava verir. Satıştan gelen para, oyunda olmasan da hesabına yatar."))
     b += sec("Ws arenası", p("`/ws` yazıp sıraya girersin. İki kişi olunca dövüş 3 saniyelik geri sayımla başlar. **Kazanan arenada kalır**, sıradaki rakip girer. Kimse ölmez, kaybeden spawn'a döner ve eşyasını kaybetmez.") +
              p("Herkes aynı kitle dövüşür: büyülü demir zırh, demir kılıç, yay, 12 ok, 5 altın elma. Dövüş 3 dakikayı geçerse canı çok olan kazanır. Aynı rakibi 10 dakika içinde yeniden yenmek seriye sayılmaz.") +
              table(["Seri", "Ödül (günde bir kez)"], [["3", "2.000 Fiş"], ["5", "1 Sahil anahtarı"], ["10", "1 Korsan anahtarı"]], num=(0,)))
@@ -106,7 +111,7 @@ def _():
 @page("prison-kazma", "Kazma ve Büyüler", "Fiş ile alınan 12 büyü ve seri çarpanı.")
 def _():
     b = lead("Büyüler Fiş ile alınır ve Tahliye'de silinmez. Rütben yükseldikçe yeni büyülerin kilidi açılır (Tahliye olduktan sonra hepsi açıktır).")
-    b += sec("Kazma", p("Yalnız maden bloklarını kırar ve onları tek vuruşta kırar. Herkeste elmas kazmadır; görünüşünü kozmetikle değiştirebilirsin. Aldığın büyüler kazmanın açıklamasında yazar."))
+    b += sec("Kazma", p("Yalnız maden bloklarını kırar ve onları tek vuruşta kırar. İlk madendeki Rıfkı'dan alınan elmas kazmadır; görünüşünü kozmetikle değiştirebilirsin, [kazma pazarında](../prison/) satabilirsin. Aldığın büyüler kazmanın açıklamasında yazar."))
     b += sec("Büyü alma", p("Spawn'daki örse saplı **Kazma Menüsü**'ne sağ tıkla. Sol tık bir seviye, sağ tık en çok on seviye alır. Fiyat her seviyede artar.") +
              gorsel("menu-buyu", "Kazma büyüleri menüsü, Servet büyüsünün açıklaması açık"))
     b += sec("Büyüler", table(["Büyü", "En çok", "Açılan rütbe no", "İlk fiyat (Fiş)", "Etkisi"], [
