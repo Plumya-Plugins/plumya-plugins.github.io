@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: PvP Madeni", "desc": "10 kişi olunca açılan etkinlik: kaz, dövüş, torbanla sağ çık", "href": "prison/",
+     "ekle": ["/pvpmaden: ortadaki cevherleri kaz, mor kapıdan sağ çık", "Ölürsen torbanın yarısı öldürene gider"]},
     {"date": "29 Aralık 2026", "title": "Prison: Ffa Arenası", "desc": "/ffa ile herkes herkese karşı arena açıldı", "href": "prison/",
      "ekle": ["/ffa: gir, dövüş, ölünce hemen yeniden doğ", "Her 5 seride Fiş ödülü ve ffa sıralaması"]},
     {"date": "29 Aralık 2026", "title": "Prison: Ws Arenası", "desc": "/ws ile teke tek arena: kazanan kalır, seri yapana ödül", "href": "prison/",

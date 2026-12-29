@@ -51,6 +51,7 @@ def _():
         ["`/maden 1` … `/maden 20` · `/maden t1` … `t4`", "Belirli bir madene gidersin."], ["`/spawn`", "Spawn'a döner."],
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
         ["`/ws`", "Ws arenası sırasına girer; tekrar yazınca çıkar. `top`, `sira`, `ayril`."],
+        ["`/pvpmaden`", "PvP madeni açıkken girer. `/pvpmaden ayril` torbanın yarısını kaybettirir."],
         ["`/ffa`", "Ffa arenasına girer; tekrar yazınca çıkar. `/ffa top` sıralama."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
@@ -59,6 +60,9 @@ def _():
              table(["Seri", "Ödül (günde bir kez)"], [["3", "2.000 Fiş"], ["5", "1 Sahil anahtarı"], ["10", "1 Korsan anahtarı"]], num=(0,)))
     b += sec("Ffa arenası", p("`/ffa` ile girersin; herkes herkese karşı, ws ile aynı kitle. Ölen hemen arenada yeniden doğar ve 3 saniye korunur (saldırırsa koruma biter). Öldürünce canın dolar, 1 altın elma ve 4 ok gelir.") +
              p("Her **5 seride 1.000 Fiş** kazanırsın (günde en çok 5 kez). Aynı kişiyi 10 dakika içinde yeniden öldürmek sayılmaz. Vurulduktan sonraki 10 saniyede çıkmak ölüm sayılır."))
+    b += sec("PvP madeni", p("Sunucuda **10 kişi** olunca açılan etkinlik; 15 dakika sürer, kapandıktan sonra en az 1 saat bekler. `/pvpmaden` ile girersin, herkes aynı kiti ve aynı maden kazmasını alır.") +
+             p("Kazdığın cevher **torbanda** birikir. Mor kapıda 5 saniye vurulmadan beklersen sağ çıkar, hepsini alırsın. Ölürsen torbanın yarısı öldürene gider; kapıyı kullanmadan çıkarsan da yarısını kaybedersin. Süre dolduğunda içeride sağ kalan torbasının tamamını alır.") +
+             table(["Cevher başına", "Kazancın"], [["Para", "Kendi madenindeki blok değerinin 6 katı"], ["Fiş", "1"]]))
     b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Kendiliğinden satılır; para 5 saniyede bir hesabına yatar.")) +
              details("Kanca nasıl atılır?", p("Madenin kazı alanındayken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
              details("Kazmamı atabilir miyim?", p("Hayır. `Q` tuşu kazmayı atmaz; şarj doluyken büyü küpünü çağırır.")) +
