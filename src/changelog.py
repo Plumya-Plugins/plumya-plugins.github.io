@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: Ffa Arenası", "desc": "/ffa ile herkes herkese karşı arena açıldı", "href": "prison/",
+     "ekle": ["/ffa: gir, dövüş, ölünce hemen yeniden doğ", "Her 5 seride Fiş ödülü ve ffa sıralaması"]},
     {"date": "29 Aralık 2026", "title": "Prison: Ws Arenası", "desc": "/ws ile teke tek arena: kazanan kalır, seri yapana ödül", "href": "prison/",
      "ekle": ["/ws: herkes aynı kitle dövüşür, kazanan arenada kalır", "3, 5 ve 10 seride Fiş ve kasa anahtarı", "Spawn ve madenlerin etrafında dünya sınırı", "Restartta Fiş'in sıfırlanmasına yol açan hata giderildi"]},
     {"date": "27 Aralık 2026", "title": "Prison: Minyonlar Artık Kendi Başına", "desc": "Minyonlar seni takip etmiyor; madende kendi hızlarıyla kazıyor", "href": "prison-kasalar/",
