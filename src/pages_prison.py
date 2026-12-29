@@ -43,6 +43,7 @@ def _():
     b += sec("Spawn'da kimler var", table(["Kim", "Ne yapar"], [
         ["**Emmi**", "Maden menüsü."], ["**Eduardo**", "Rütbe atlama ve Tahliye."], ["**Kazma Menüsü** (örsteki kazma)", "Kazma büyüleri."],
         ["**Luna**", "Petler."], ["**Yusuf**", "Özel maden."], ["**Reis**", "Lonca."], ["**Dayı**", "Görevler."], ["**Rıfkı** (ilk madende)", "Kazması olmayana bedava kazma."],
+        ["**Rüstem**, **Murat**", "Ws ve Ffa arenaları (spawn meydanının kuzeyi)."], ["**Cemal**, **Selim**", "PvP madeni ve turnuva."],
     ]))
     b += gorsel("eduardo", "Spawn'da Eduardo adlı görevli")
     b += sec("Top 5", p("Kalenin kapısının arkasındaki salonda ilk beş oyuncu dans ederek sergilenir. Liste 20 saniyede bir değişir: **En Çok Aranan** (Tahliye ve rütbe), **En Zengin** ve **En Çalışkan** (kazılan blok).") +

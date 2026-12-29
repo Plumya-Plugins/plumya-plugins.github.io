@@ -6,6 +6,10 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "29 Aralık 2026", "title": "Prison: Arena Görevlileri ve Can Barı", "desc": "Spawn'dan arenalara NPC ile gidiliyor, dövüşte canın görünüyor", "href": "prison/",
+     "ekle": ["Spawn'da Ws, Ffa, PvP madeni ve turnuva görevlileri", "Arenalarda can barı"],
+     "duzelt": ["Rıfkı'ya tıklayınca kazma verilmiyordu"],
+     "cikar": ["Spawn'daki Ws sıralama yazısı"]},
     {"date": "29 Aralık 2026", "title": "Prison: Yeni Ws ve PvP Madeni Haritaları", "desc": "Tribünlü düello meydanı ve yeni cevher ocağı", "href": "prison/",
      "ekle": ["Ws ve turnuva için surlu, tribünlü yeni arena", "PvP madeni için iskeleli, kaya siperli yeni ocak"],
      "cikar": ["Eski Ws ve PvP madeni haritaları"]},
