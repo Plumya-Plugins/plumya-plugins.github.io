@@ -52,6 +52,7 @@ def _():
         ["`/kasa`", "Kasaları sandığın yanına gitmeden açarsın."], ["`/pet`", "Petlerin."], ["`/kozmetik`", "Kozmetiklerin."], ["`/minyon`", "Minyonların."],
         ["`/ws`", "Ws arenası sırasına girer; tekrar yazınca çıkar. `top`, `sira`, `ayril`."],
         ["`/pvpmaden`", "PvP madeni açıkken girer. `/pvpmaden ayril` torbanın yarısını kaybettirir."],
+        ["`/turnuva`", "Turnuva kaydı açıkken katılır; tekrar yazınca çekilir. `/turnuva durum`."],
         ["`/ffa`", "Ffa arenasına girer; tekrar yazınca çıkar. `/ffa top` sıralama."],
         ["`/ozelmaden`", "Özel maden: `git`, `davet`, `katil`, `kapat`."], ["`/etkinlik`", "Süren ya da sıradaki sunucu etkinliği."],
     ]) + gorsel("menu-ana", "Prison ana menüsü"))
@@ -63,6 +64,9 @@ def _():
     b += sec("PvP madeni", p("Sunucuda **10 kişi** olunca açılan etkinlik; 15 dakika sürer, kapandıktan sonra en az 1 saat bekler. `/pvpmaden` ile girersin, herkes aynı kiti ve aynı maden kazmasını alır.") +
              p("Kazdığın cevher **torbanda** birikir. Mor kapıda 5 saniye vurulmadan beklersen sağ çıkar, hepsini alırsın. Ölürsen torbanın yarısı öldürene gider; kapıyı kullanmadan çıkarsan da yarısını kaybedersin. Süre dolduğunda içeride sağ kalan torbasının tamamını alır.") +
              table(["Cevher başına", "Kazancın"], [["Para", "Kendi madenindeki blok değerinin 6 katı"], ["Fiş", "1"]]))
+    b += sec("Turnuva", p("Her gün **21:00**'de kayıt açılır ve 3 dakika sürer. `/turnuva` ile katılırsın. Teke tek eleme; herkes ws kitiyle dövüşür. Maç 3 dakikayı geçerse canı çok olan kazanır.") +
+             table(["Derece", "Ödül"], [["Birinci", "1 Efsane anahtarı"], ["İkinci", "1 Korsan anahtarı"], ["Katılan herkes", "2.000 Fiş"]]) +
+             p("Ödüller en az **8 kişiyle** oynanan turnuvada verilir."))
     b += sec("Sık sorulanlar", details("Kazdığım bloklar nereye gidiyor?", p("Hiçbir yere. Kendiliğinden satılır; para 5 saniyede bir hesabına yatar.")) +
              details("Kanca nasıl atılır?", p("Madenin kazı alanındayken Shift'e bas; baktığın bloğa doğru çekilirsin (en çok 40 blok).")) +
              details("Kazmamı atabilir miyim?", p("Hayır. `Q` tuşu kazmayı atmaz; şarj doluyken büyü küpünü çağırır.")) +
