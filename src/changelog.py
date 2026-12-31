@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "31 Aralık 2026", "title": "Prison: Oyun Sesleri", "desc": "Kasalardan 12 yeni kırma sesi çıkıyor", "href": "prison-kasalar/",
+     "ekle": ["Orb toplama, tecrübe şişesi, seviye atlama, örs düşüşü, patlama, ışınlanma sesleri", "Totem, ok isabeti, kalkan, alet kırılması, balçık ve sandık sesleri"]},
     {"date": "30 Aralık 2026", "title": "Prison: VIP'lere Birden Fazla Pet", "desc": "VIP'ler aynı anda birden fazla pet alabiliyor; kırma efektleri sadeleşti", "href": "prison-kasalar/",
      "ekle": ["VIP 2, MVIP 3, PVIP 4 pet aynı anda", "Yanındaki her petin etkisi işler, hepsi seviye atlar", "Kırma efektleri daha sade: takılı olanlar sırayla görünür"]},
     {"date": "30 Aralık 2026", "title": "Prison: Yeni Pet Görünümü", "desc": "Petler artık sağ omzunun yanında gelen kafalar", "href": "prison-kasalar/",

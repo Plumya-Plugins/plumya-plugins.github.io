@@ -191,7 +191,7 @@ def _():
     b += sec("Kozmetik", p("Kazma görünümü, parıltı, sohbet ünvanı, yürüyüş izi ve kazı efekti. **Yalnız görünüştür**, kazanca etkisi yoktur.") +
              p("**Kırma efektleri ve sesleri** üç normal kasadan çıkar ve **30 gün** sürer; aynısı tekrar çıkarsa süresine 30 gün eklenir. Yakındaki herkes görür ve duyar. `/kozmetik` menüsünden takılır. Aynı anda normal oyuncu 1, VIP 2, MVIP 3, PVIP 4 efekt ve aynı sayıda ses takabilir.") +
              p("**Efektler:** Kristal Kırığı, Mercan Halka, Yıldız Sarmalı, Şimşek, Havai Fişek, Lav Patlaması, Gökkuşağı Kemeri, Hortum, Kara Delik, Ruh Küresi, Altın Yağmuru, Kar Fırtınası, Su Sıçraması, Aşk Patlaması.") +
-             p("**Sesler:** Arp Ezgisi, Ametist, Cam Kırığı, Baloncuk, Sikke Şıngırtısı, Kedi, Davul Ritmi, 8 Bit Ezgi, Banjo, Çan Sesi, Lazer, Demirci Örsü, Köpek, Yıldırım.") +
+             p("**Sesler:** Arp Ezgisi, Ametist, Cam Kırığı, Baloncuk, Sikke Şıngırtısı, Kedi, Davul Ritmi, 8 Bit Ezgi, Banjo, Çan Sesi, Lazer, Demirci Örsü, Köpek, Yıldırım. **Oyun sesleri:** Tecrübe Küresi, Tecrübe Şişesi, Seviye Atlama, Örs Düşüşü, Patlama, Işınlanma, Totem, Ok İsabeti, Kalkan, Alet Kırılması, Balçık, Sandık Kapağı.") +
              p("Kozmetik Sandığı anahtarı yalnız **VIP, MVIP ve PVIP** rütbelere, 2 haftada bir verilir. Bazı kozmetikler doğrudan rütbeye özeldir.") + gorsel("menu-kozmetik", "Kozmetik menüsü"))
     b += sec("Lonca", p("Skyblock'taki loncan Prison'da da geçer. Lonca seviyesi başına satış kazancı **+%1** artar (en çok +%20) ve her 30.000 blokta loncana 20 XP kazandırırsın. Lonca Skyblock'ta kurulur."))
     b += sec("Günlük görevler", table(["Görev", "Ne yapacaksın", "Puan"], [
