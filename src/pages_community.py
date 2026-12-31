@@ -192,7 +192,7 @@ def _():
 
 
 @page("duello", "Düello",
-      "1'e 1 PvP: 9 tip, ayarlanabilir kurallar, Shard ya da eşya bahsi, izleme ve sıralama.")
+      "1'e 1 PvP: 10 tip, ayarlanabilir kurallar, Shard ya da eşya bahsi, izleme ve sıralama.")
 def _():
     b = lead("`/duello <oyuncu>` yazarak birine meydan oku. Kısa adları `/duel`, `/1v1` ve `/1vs1`'dir. Maç ayrı bir arenada oynanır; bitince envanterin, canın ve yerin **aynen geri gelir**.")
     b += sec("Nasıl oynanır", kv([
@@ -210,8 +210,10 @@ def _():
         ["Sumo", "Hasar yok; platformdan düşen kaybeder"],
         ["UHC", "Doğal can yenilenmesi yok, lava ve su kovası"],
         ["Mace", "Gürz ve rüzgar topu"],
+        ["Mızrak Gürz", "Netherite zırh, mızrak, gürz, kılıç ve rüzgar topu; mızrakla atıl, rüzgarla yüksel, gürzle in"],
         ["Kendi Eşyan", "Kit verilmez, kendi envanterinle dövüşürsün; maç sonunda her şey aynen döner"],
-    ]) + p("Arenalar: **Çayır**, **Çöl** ve **Japon Bahçesi**. Sumo için ayrı küre arenaları var."))
+    ]) + p("Arenalar: **Çayır**, **Çöl** ve **Japon Bahçesi**. Sumo için ayrı küre arenaları var.") +
+             p("Mızrak Gürz'de mızrakla atılmak için oyun sürümün en az **1.21.11** olmalı."))
     b += sec("Bahis", kv([
         ("Neler konur", "Shard, Kırmızı Shard, Ruh Küpü ve envanterindeki eşyalar. Spawner, shulker ve bundle gibi bazı eşyalar konamaz."),
         ("Güvence", "Bahisler maç boyunca emanette durur. Teklif değişirse iki tarafın onayı sıfırlanır."),

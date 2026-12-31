@@ -6,6 +6,8 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "1 Ocak 2027", "title": "Düello: Mızrak Gürz Kiti", "desc": "Skyblock ve BoxPvP düellolarına yeni kit: mızrakla atıl, rüzgarla yüksel, gürzle in", "href": "duello/",
+     "ekle": ["10. PvP tipi: Mızrak Gürz", "Netherite zırh, mızrak, gürz, kılıç ve 64 rüzgar topu", "Mızrakla atılmak için oyun sürümün en az 1.21.11 olmalı"]},
     {"date": "31 Aralık 2026", "title": "Prison: Oyun Sesleri", "desc": "Kasalardan 12 yeni kırma sesi çıkıyor", "href": "prison-kasalar/",
      "ekle": ["Orb toplama, tecrübe şişesi, seviye atlama, örs düşüşü, patlama, ışınlanma sesleri", "Totem, ok isabeti, kalkan, alet kırılması, balçık ve sandık sesleri"]},
     {"date": "30 Aralık 2026", "title": "Prison: VIP'lere Birden Fazla Pet", "desc": "VIP'ler aynı anda birden fazla pet alabiliyor; kırma efektleri sadeleşti", "href": "prison-kasalar/",
