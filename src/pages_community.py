@@ -194,7 +194,12 @@ def _():
 @page("duello", "Düello",
       "1'e 1 PvP: 10 tip, ayarlanabilir kurallar, Shard ya da eşya bahsi, izleme ve sıralama.")
 def _():
-    b = lead("`/duello <oyuncu>` yazarak birine meydan oku. Kısa adları `/duel`, `/1v1` ve `/1vs1`'dir. Maç ayrı bir arenada oynanır; bitince envanterin, canın ve yerin **aynen geri gelir**.")
+    b = lead("`/duello <oyuncu>` yazarak birine meydan oku. Kısa adları `/duel`, `/1v1` ve `/1vs1`'dir. Maç arena sunucusunda oynanır; bitince geldiğin sunucuya dönersin, envanterin, canın ve yerin **aynen durur**.")
+    b += sec("Hangi sunucularda var", p("Skyblock, BoxPvP, Baron, Prison ve Lobi'de aynı komutla açılır. Rakibinle aynı sunucuda olmalısın. Galibiyetler her sunucuda ayrı sayılır.") + table(["Sunucu", "Bahis", "Kendi Eşyan tipi"], [
+        ["Skyblock", "Var", "Var"],
+        ["BoxPvP", "Yok", "Var"],
+        ["Baron, Prison, Lobi", "Yok", "Yok"],
+    ]))
     b += sec("Nasıl oynanır", kv([
         ("1. Ayarla", "Açılan menüden PvP tipini, arenayı, tur sayısını (**1 / 3 / 5**) ve tur süresini (**3 / 5 / 10 dakika**) seç. Kurallar sekmesinden altın elma, inci, totem, kalkan, blok koyma gibi mekanikleri aç ya da kapat."),
         ("2. Davet et", "Rakip **30 saniye** içinde kabul eder ya da reddeder."),
@@ -204,7 +209,7 @@ def _():
     b += sec("PvP tipleri", table(["Tip", "İçerik"], [
         ["Klasik", "Elmas zırh, keskin kılıç, altın elma"],
         ["Netherite Pot", "Netherite zırh, iyileştirme ve hız iksirleri"],
-        ["Kristal", "End kristali, obsidyen, totem"],
+        ["Kristal", "256 end kristali, 192 obsidyen, 16 totem, 64 canlanma çapası"],
         ["Balta / Kalkan", "Balta, kalkan, arbalet ve ok"],
         ["Okçu", "Yalnız yay ve ok, deri zırh"],
         ["Sumo", "Hasar yok; platformdan düşen kaybeder"],
@@ -214,7 +219,8 @@ def _():
         ["Kendi Eşyan", "Kit verilmez, kendi envanterinle dövüşürsün; maç sonunda her şey aynen döner"],
     ]) + p("Arenalar: **Çayır**, **Çöl** ve **Japon Bahçesi**. Sumo için ayrı küre arenaları var.") +
              p("Mızrak Gürz'de mızrakla atılmak için oyun sürümün en az **1.21.11** olmalı."))
-    b += sec("Bahis", kv([
+    b += sec("Botla dövüş", p("`/duello` yazıp **isim yazmazsan** rakibin arenada eğitilen bir bot olur; açılan menüden kiti, zorluğu ve tur sayısını seçersin. Menüdeki **Oyuncu** sekmesinden isim yazmadan bir oyuncuya da davet atabilirsin. Rakip bulamadığında antrenman yapmak için uygundur, bahis yoktur."))
+    b += sec("Bahis", p("Bahis yalnız Skyblock'ta vardır.") + kv([
         ("Neler konur", "Shard, Kırmızı Shard, Ruh Küpü ve envanterindeki eşyalar. Spawner, shulker ve bundle gibi bazı eşyalar konamaz."),
         ("Güvence", "Bahisler maç boyunca emanette durur. Teklif değişirse iki tarafın onayı sıfırlanır."),
         ("Kesinti", "Kazanılan paradan **%5** kesilir; eşyalardan kesinti yoktur."),
@@ -224,6 +230,8 @@ def _():
     b += callout("warn", None, "Maç sırasında oyundan çıkarsan o tur rakibe yazılır. **20 saniye** içinde dönmezsen maçı kaybedersin.")
     b += sec("Komutlar", table(["Komut", "Ne yapar"], [
         ["`/duello <oyuncu>`", "Davet menüsünü açar."],
+        ["`/duello`", "Botla dövüş menüsü; Oyuncu sekmesinden rakip de seçilir."],
+        ["`/duello yardim`", "Bütün düello komutları."],
         ["`/duello kabul` · `/duello reddet`", "Gelen daveti kabul eder ya da reddeder."],
         ["`/duello duzen`", "Kit eşyalarının envanterindeki dizilişini ayarlar."],
         ["`/duello izle <oyuncu>`", "Süren bir düelloyu izler."],
@@ -244,6 +252,7 @@ def _():
     b += sec("Sık sorulanlar", details("Kazandığım paradan kesinti var mı?", p("Kazanılan paradan %5 kesilir; eşyalardan kesinti yoktur.")) +
              details("Maç sırasında oyundan çıkarsam?", p("O tur rakibe yazılır. 20 saniye içinde dönmezsen maçı kaybedersin.")) +
              details("Beraberlikte bahisler?", p("Geri verilir.")) +
+             details("Arena sunucusu kapanırsa?", p("Maç iptal olur ve bahisler iki tarafa geri verilir.")) +
              details("Kendi eşyalarımı kaybeder miyim?", p("Bahse koymadıkça hayır. Kendi Eşyan tipinde de maç sonunda her şey aynen geri döner.")))
     return b
 

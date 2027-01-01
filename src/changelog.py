@@ -6,6 +6,11 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "1 Ocak 2027", "title": "Prison: Öldürme Mesajları", "desc": "Arenalarda yeni öldürme mesajları; giriş çıkış yazıları kalktı", "href": "prison/",
+     "ekle": ["Ffa, Ws, turnuva ve PvP madeninde değişen öldürme mesajları, öldürenin kalan canıyla", "Okla öldürmeye ayrı mesajlar"],
+     "cikar": ["Sunucuya giriş ve çıkış mesajları"]},
+    {"date": "1 Ocak 2027", "title": "Düello Tüm Sunucularda", "desc": "Skyblock, BoxPvP, Baron, Prison ve Lobi'de /duello; maçlar artık arena sunucusunda", "href": "duello/",
+     "ekle": ["Baron, Prison ve Lobi'ye düello geldi", "Maç bitince geldiğin sunucuya dönersin; bahis Skyblock'ta sürüyor", "/duello: isim yazmazsan arenada eğitilen botla dövüşürsün, menüden oyuncu da seçilir", "Kitler dolduruldu: Kristal'de 256 kristal, 192 obsidyen, 16 totem", "Kristal maçlarında patlamalar haritayı kırar, raund bitince harita eski haline döner", "Botlar kitteki eşyaların çoğunu kullanır: canlanma çapası, inci, iksir, yay, lav, su, ağ"]},
     {"date": "1 Ocak 2027", "title": "Düello: Mızrak Gürz Kiti", "desc": "Skyblock ve BoxPvP düellolarına yeni kit: mızrakla atıl, rüzgarla yüksel, gürzle in", "href": "duello/",
      "ekle": ["10. PvP tipi: Mızrak Gürz", "Netherite zırh, mızrak, gürz, kılıç ve 64 rüzgar topu", "Mızrakla atılmak için oyun sürümün en az 1.21.11 olmalı"]},
     {"date": "31 Aralık 2026", "title": "Prison: Oyun Sesleri", "desc": "Kasalardan 12 yeni kırma sesi çıkıyor", "href": "prison-kasalar/",
