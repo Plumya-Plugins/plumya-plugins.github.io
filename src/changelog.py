@@ -6,6 +6,9 @@ Her değişiklikte buraya bir satır ekle ve `python3 build.py` çalıştır:
 """
 
 CHANGELOG = [
+    {"date": "2 Ocak 2027", "title": "Desteklenen Sürüm Değişti", "desc": "Sunucuya artık Java 1.21.6 ve üstü sürümlerle girilebiliyor", "href": "giris-kayit/",
+     "ekle": ["Java 1.21.6 - 26.3 arası sürümler destekleniyor", "Daha eski sürüm kullanıyorsan başlatıcından 1.21.6 veya üstünü seç"],
+     "cikar": ["Java 1.21.4 ve 1.21.5 desteği"]},
     {"date": "1 Ocak 2027", "title": "Prison: Öldürme Mesajları", "desc": "Arenalarda yeni öldürme mesajları; giriş çıkış yazıları kalktı", "href": "prison/",
      "ekle": ["Ffa, Ws, turnuva ve PvP madeninde değişen öldürme mesajları, öldürenin kalan canıyla", "Okla öldürmeye ayrı mesajlar"],
      "cikar": ["Sunucuya giriş ve çıkış mesajları"]},

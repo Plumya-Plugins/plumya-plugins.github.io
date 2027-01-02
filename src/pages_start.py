@@ -197,7 +197,7 @@ def _():
     ]))
     b += callout("warn", "Kullanıcı adının yazımı", "Kullanıcı adın büyük/küçük harfiyle kayıtlıdır. **Xeppto** olarak kayıtlıysan **xeppto** yazarak giremezsin; doğru yazımı sana söylenir.")
     b += callout("info", "Şifreni değiştirmek ya da unutmak", "Şifre değiştirme ve sıfırlama oyunda değil, **sitemizde** yapılır. Sitede değiştirdiğin şifre oyunda anında geçerli olur.")
-    b += sec("Desteklenen sürümler", callout("note", None, "Sunucuya **Java 1.21.4 - 26.3** arası sürümlerle girebilirsin. En sorunsuz deneyim için güncel sürümü öneririz."))
+    b += sec("Desteklenen sürümler", callout("note", None, "Sunucuya **Java 1.21.6 - 26.3** arası sürümlerle girebilirsin. En sorunsuz deneyim için güncel sürümü öneririz."))
     # ZENGIN:giris-kayit
     b += sec("Sık sorulanlar", details("Şifremi unuttum.", p("Şifre değiştirme ve sıfırlama sitede yapılır. Sitede değiştirdiğin şifre oyunda anında geçerli olur.")) +
              details("'Kullanıcı adı yanlış' diyor.", p("Kullanıcı adın büyük/küçük harfiyle kayıtlıdır. Xeppto olarak kayıtlıysan xeppto yazarak giremezsin.")) +
